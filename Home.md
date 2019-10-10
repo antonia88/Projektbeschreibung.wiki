@@ -113,3 +113,11 @@ cafe speise:
 
 Im Code kann man erkennen dass der Name 
 ![image](https://user-images.githubusercontent.com/54152589/66565905-e94df200-eb63-11e9-914a-9e0f133a822c.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66566028-38942280-eb64-11e9-8c02-fb8cf4e8c45b.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66566089-5d889580-eb64-11e9-8bf1-3f31c0e2d86e.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66566144-814bdb80-eb64-11e9-9ad0-3cfbef709bf9.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66566201-9cb6e680-eb64-11e9-8635-992bbfaead2a.png)
