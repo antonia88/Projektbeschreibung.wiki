@@ -108,3 +108,8 @@ Danach kann der Link oben kopiert werden und in den Alexa Skill Kit /console als
 
 ![image](https://user-images.githubusercontent.com/54152589/66564647-c968ff00-eb60-11e9-87b0-f5faead25a6c.png)
 
+cafe speise:
+
+
+Im Code kann man erkennen dass der Name 
+![image](https://user-images.githubusercontent.com/54152589/66565905-e94df200-eb63-11e9-914a-9e0f133a822c.png)
