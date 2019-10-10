@@ -24,7 +24,7 @@ Der Smart Home Skill zum Beispiel wird genutzt zur Steuerung von Smart Home Ger�
 
 ![image](https://user-images.githubusercontent.com/54152589/66553330-2fe32280-eb4b-11e9-8d38-a4b53263f510.png)
 
-Neben der Auswahl eines Skill Modells muss auch der** Endpoint** verwaltet werden.
+Neben der Auswahl eines Skill Modells muss auch der **Endpoint** verwaltet werden.
 Ein Endpoint ist ein Kommunikationsendpunkt/Kommunikationsnetzknoten. Es ist eine Schnittstelle, die von einer kommunizierenden Partei oder von einem Kommunikationskanal offengelegt wird. (Sie können eine benutzerdefinierte Skill für Alexa erstellen, indem Sie einen Webservice implementieren, der Anfragen von Alexa entgegennimmt und Antworten an den Alexa-Service in der Cloud sendet. Sie können Ihren Webservice mit jeder beliebigen Programmiersprache erstellen, sofern der Service die folgenden Anforderungen erfüllt.Diese Anforderungen gelten nur für Fähigkeiten, die einen benutzerdefinierten Webservice verwenden. Alternativ können Sie Ihre Fähigkeiten als AWS Lambda-Funktion mit AWS Lambda von Amazon Web Services umsetzen. Weitere Informationen finden Sie unter Bereitstellen einer benutzerdefinierten Fertigkeit als AWS Lambda-Funktion.)
 
 Das Alexa Skill Kit gehört zu einen der öffentlichen Webservices von Amazon. Ein weiterer Webservice von Amazon ist der AWS Webservice, der als AWS Lambda Funktion als Endpoint bereitgestellt werden kann. Der Endpoint wird am Ende eine Rolle spielen, wenn man den Skill ferig gebaut hat und als Spracherkennung testen möchte.
@@ -46,12 +46,12 @@ Anschließend müssen mögliche Fragen formuliert werden,die der Benutzer stelle
 
 ![image](https://user-images.githubusercontent.com/54152589/66556390-6b342000-eb50-11e9-9bd9-6e7b6f10bb1b.png)
 
-Nachdem der Invocation name und die intents ertellt worden sind, kann man zum dritten Schritt kommen und das Modell bauen lassen. Dies kann einige Zeit dauern.
+Nachdem der Invocation Name und die Intents erstellt worden sind, kann man zum dritten Schritt kommen und das Modell bauen lassen. Dies kann einige Zeit dauern.
 
 ![image](https://user-images.githubusercontent.com/54152589/66556623-e564a480-eb50-11e9-9104-e5bd0a816565.png)
 
 
-Man kann jeder auf die Hauptkonsole zurückgreifen, um die Fortschritte zu beobachten. Es wird automatisch grün abgehakt ,wenn man einen Schritt fertig gestellt hat.
+Man kann jeder Zeit auf die Hauptkonsole zurückgreifen, um die Fortschritte zu beobachten. Es wird automatisch grün abgehakt ,wenn man einen Schritt fertig gestellt hat.
 
 ![image](https://user-images.githubusercontent.com/54152589/66556680-fe6d5580-eb50-11e9-917b-8cd099c8952a.png)
 
