@@ -78,3 +78,6 @@ Zum Schluss muss nur noch der Endpoint verwaltet werden. Mithilfe von vielen ver
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
 
 ![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png)
+
+Es ist wichtig den richtigen skillinator zu nehmen (übersetzung von json editor in lammbda).
+https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
