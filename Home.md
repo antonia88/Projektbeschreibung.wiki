@@ -14,4 +14,9 @@ Als wir uns überlegen sollten, was für ein Projekt wir dieses Halbjahr in Info
  ![image](https://user-images.githubusercontent.com/54152589/66549999-c7914280-eb44-11e9-8cff-d657cd61c035.png)
 
 ## Durchführung
-Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, benötigt man zunächst einen amazon.developer Account. Auf diesem Account kann man zu dem Alexa Skill Kit gelangen und dort einen neuen Skill zu entwickeln.
+Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, benötigt man zunächst einen Amazon Developer Account. Auf diesem Account kann man auf der eigenen Amazon Developer Console zu dem Alexa Skill Kit gelangen um dort einen neuen Skill zu entwickeln. 
+
+![image](https://user-images.githubusercontent.com/54152589/66551132-25268e80-eb47-11e9-8282-2829dd8db59a.png)
+
+Wenn man einen neuen Skill entwickelt, muss man dem Skill zunächst einen Namen geben und die Region/Land auswählen aus der man herkommt. Danach muss man die Art von Skill aussuchen, die man haben möchte.
+Es gibt 4 unterschiedliche skill Typen/Modelle, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen. Der Smart Home Skill zum Beispiel wird genutzt zur Steuerung von Smart Home Geräten (Kameras, Leuchten,Smart TVs). Bei dem Smart Home Skills werden Anfragen wie "Alexa, schalte die Wohnzimmerbeleuchtung ein" progrmmiert.  Wir haben einen Custom Skill genutzt, da wir 
