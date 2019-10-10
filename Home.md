@@ -28,5 +28,6 @@ Ein Endpoint ist ein Kommunikationsendpunkt/Kommunikationsnetzknoten. Es ist ein
 Das Alexa Skill Kit gehört zu einen der öffentlichen Webservices von Amazon. Ein weiterer Webservice von Amazon ist der AWS Webservice, der als AWS Lambda Funktion als Endpoint bereitgestellt werden kann. Der Endpoint wird am Ende eine Rolle spielen, wenn man den Skill ferig gebaut hat und als Spracherkennung testen möchte.
 ![image](https://user-images.githubusercontent.com/54152589/66553423-61f48480-eb4b-11e9-98e3-850e93be51e6.png)
 
+Jetzt kommt es zum bauen des eigenen Skills mithilfe des Alexa Skill Kits.
 
 
