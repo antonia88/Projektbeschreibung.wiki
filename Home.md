@@ -29,5 +29,7 @@ Das Alexa Skill Kit gehört zu einen der öffentlichen Webservices von Amazon. E
 ![image](https://user-images.githubusercontent.com/54152589/66553423-61f48480-eb4b-11e9-98e3-850e93be51e6.png)
 
 Jetzt kommt es zum bauen des eigenen Skills mithilfe des Alexa Skill Kits.
-
+![image](https://user-images.githubusercontent.com/54152589/66555037-4b036180-eb4e-11e9-9a1b-a51f4b61f354.png)
+Es braucht nur vier Schritte zur Erstellen eines Alexa Skills. Zuerst wird der Aufrufname (Invocation Name) erstellt. Den Namen kann man sich selbst aussuchen und wird später genutzt zum Aufrufen deines Skills. So wie z.B **Alexa**, sag mir...
+Unser Aufrufname heißt **Cafespeise**, was gibt es morgen ...
 
