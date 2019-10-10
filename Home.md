@@ -79,13 +79,15 @@ Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren 
 ![image](https://user-images.githubusercontent.com/54152589/66560160-147e1480-eb57-11e9-9c61-5c47ba07a23a.png)
 
 
-
-
 ![image](https://user-images.githubusercontent.com/54152589/66560356-89e9e500-eb57-11e9-8d41-55e6f75e0ed4.png)
 
+An dem Screenshot kann man die Funktion des Endpoints graphisch verstehen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer ****(auch als API ???)****
+
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
+****Der Funktionscode zeigt an????****
+Den Funktionscode werden wir aber löschen und stattdessen den **übersetzten Jason Editor Code einsetzen**. Dabei ist es wichtig die richtige Webseite zu nehmen (übersetzung von json editor in lammbda).
+https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
 
 ![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png)
+Danach kann der Link oben kopiert werden und in den Alexa Skill Kit /console als Endpoint eingefügt werden. Zuletzt can das Model nochmal gebaut werden und das ganze getestet werden.
 
-Es ist wichtig den richtigen skillinator zu nehmen (übersetzung von json editor in lammbda).
-https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
