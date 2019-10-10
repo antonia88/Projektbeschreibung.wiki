@@ -23,9 +23,10 @@ Es gibt vier unterschiedliche Skill Typen/Modelle, die man programmieren kann. D
 Der Smart Home Skill zum Beispiel wird genutzt zur Steuerung von Smart Home Geräten (Kameras, Leuchten,Smart TVs). Bei dem Smart Home Skills werden Anfragen wie "Alexa, schalte die Wohnzimmerbeleuchtung ein" progrmmiert.  Wir haben einen Custom Skill genutzt, da man am freiesten mit dem Skill arbeiten kann dadurch, dass es kein pre-build Modell ist, wie die anderen drei Skill Modelle. 
 ![image](https://user-images.githubusercontent.com/54152589/66553330-2fe32280-eb4b-11e9-8d38-a4b53263f510.png)
 Neben der Auswahl eines Skill Modells muss auch der Endpoint verwaltet werden.
-![image](https://user-images.githubusercontent.com/54152589/66553423-61f48480-eb4b-11e9-98e3-850e93be51e6.png)
 Ein Endpoint ist ein Kommunikationsendpunkt/Kommunikationsnetzknoten. Es ist eine Schnittstelle, die von einer kommunizierenden Partei oder von einem Kommunikationskanal offengelegt wird. (Sie können eine benutzerdefinierte Skill für Alexa erstellen, indem Sie einen Webservice implementieren, der Anfragen von Alexa entgegennimmt und Antworten an den Alexa-Service in der Cloud sendet. Sie können Ihren Webservice mit jeder beliebigen Programmiersprache erstellen, sofern der Service die folgenden Anforderungen erfüllt.Diese Anforderungen gelten nur für Fähigkeiten, die einen benutzerdefinierten Webservice verwenden. Alternativ können Sie Ihre Fähigkeiten als AWS Lambda-Funktion mit AWS Lambda von Amazon Web Services umsetzen. Weitere Informationen finden Sie unter Bereitstellen einer benutzerdefinierten Fertigkeit als AWS Lambda-Funktion.)->klar?
 
 Das Alexa Skill Kit gehört zu einen der öffentlichen Webservices von Amazon. Ein weiterer Webservice von Amazon ist der AWS Webservice, der als AWS Lambda Funktion als Endpoint bereitgestellt werden kann. Der Endpoint wird am Ende eine Rolle spielen, wenn man den Skill ferig gebaut hat und als Spracherkennung testen möchte.
+![image](https://user-images.githubusercontent.com/54152589/66553423-61f48480-eb4b-11e9-98e3-850e93be51e6.png)
+
 
 
