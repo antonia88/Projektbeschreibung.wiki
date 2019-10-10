@@ -93,6 +93,7 @@ Danach passieren nur noch 3 Sachen:
 1. der Code des Jason Editors wird in die AWS Funktion eingesetzt
 2. die Quaifikations ID wird in AWS eingesetzt (somit kennt AWS den Alexa Skill Kit Console)
 3. der AWS Link wird als Endpoint in die Developer Console eingesetzt (somit kennt die Alexa Skill Kit Console die Funktion AWS)
+
 ****Der Funktionscode zeigt an????****
 Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funtioncode. Stattdessen **löschen** wir den **Funktionscode** unserer AWS LAmbda Funktion und setzen den Code aus dem Jason Editor ein (übersetzter Jason Editor Code).
 
@@ -116,7 +117,6 @@ Der übersetzte/generierte COde wird nun **in** die serverlose AWS Lambda **Funk
 
 
 Damit die AWS Funktion und die Alexa Skill Kit Console miteinander kommunizieren können muss die **Qualifikations ID** der Alexa Skill Kit Console in die AWS Funktion eingefügt werden.  
-![image](https://user-images.githubusercontent.com/54152589/66563770-ccfb8680-eb5e-11e9-90d4-28218cb052c0.png) id aws
 
 Die Qualifikations ID findet man unter Bereich des Endpoints.
 ![image](https://user-images.githubusercontent.com/54152589/66564350-15677400-eb60-11e9-8ba6-e97226498442.png) id ask
@@ -126,13 +126,17 @@ Nachdem die Qualifikations ID und der Funktionscode eingesetzt wurde knn die Fun
 
 Wenn der kopierte Link von der AWS Funktion als Endpoint in den Alexa Skill Kit Console eingesetzt wurde, kann der Endpoint gesaved(gespeichert) werden und das Modell neu bearbeiten und auf den neusten Stand gebracht werden.
 Link kopieren.
-![image](https://user-images.githubusercontent.com/54152589/66563585-5c546a00-eb5e-11e9-89ec-fdb89f4ed03d.png) link
+
 In den Endpoint in der Alexa Skill Kit Console einsetzen und endpoint speichern.
 ![image](https://user-images.githubusercontent.com/54152589/66564350-15677400-eb60-11e9-8ba6-e97226498442.png)
 Model neu laden und bauen.
 ![image](https://user-images.githubusercontent.com/54152589/66564401-316b1580-eb60-11e9-885b-bca6e45c7e90.png) model b
+Alle vier Schritte beendet.
+![image](https://user-images.githubusercontent.com/54152589/66563770-ccfb8680-eb5e-11e9-90d4-28218cb052c0.png) id aws
 
 Als nächstes kann das Modell unter "Test" ausprobiert werden. Dabei wird der Invocation Name (Aufrufname) eingetragen(oder ausgesprochen wenn Mikrofon vorhanden) Wenn alles richtig gemacht wurde, gibt es eine kurze Antwort und der Programmiercode wird angezeigt. In dem Code können weitere Veränderungen vorgenommen werden, wie z.B die Fragen und Antworten.
+
+![image](https://user-images.githubusercontent.com/54152589/66565905-e94df200-eb63-11e9-914a-9e0f133a822c.png)test code
 ![image](https://user-images.githubusercontent.com/54152589/66564647-c968ff00-eb60-11e9-87b0-f5faead25a6c.png) test
 
 ### Der Invocation Name : cafe speise 
@@ -150,6 +154,11 @@ Wenn man weiter runter geht im Code sieht man auch die Antwort auf den invokatio
 ![image](https://user-images.githubusercontent.com/54152589/66566144-814bdb80-eb64-11e9-9ad0-3cfbef709bf9.png)aws
 
 ![image](https://user-images.githubusercontent.com/54152589/66566201-9cb6e680-eb64-11e9-8635-992bbfaead2a.png) ask
-![image](https://user-images.githubusercontent.com/54152589/66565905-e94df200-eb63-11e9-914a-9e0f133a822c.png)test code
+
 Im folgenden haben wir im Code die Antworten auf unseren gestellten Fragen ausgebessert und ein bisschen komplexer gemacht, damit am Ende ein richtiges Gespräch zwischen dem Nutzer und dem Cafe Speise entsteht.
 Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen gaben, sondern dass wir den Speiseplan von der Stormarnschule Webseite abgelesen wird.
+
+-------
+![image](https://user-images.githubusercontent.com/54152589/66565905-e94df200-eb63-11e9-914a-9e0f133a822c.png)test code
+![image](https://user-images.githubusercontent.com/54152589/66563770-ccfb8680-eb5e-11e9-90d4-28218cb052c0.png) id aws
+![image](https://user-images.githubusercontent.com/54152589/66563585-5c546a00-eb5e-11e9-89ec-fdb89f4ed03d.png) link
