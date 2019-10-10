@@ -91,3 +91,20 @@ https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
 ![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png)
 Danach kann der Link oben kopiert werden und in den Alexa Skill Kit /console als Endpoint eingefügt werden. Zuletzt can das Model nochmal gebaut werden und das ganze getestet werden.
 
+
+![image](https://user-images.githubusercontent.com/54152589/66563169-7ccff480-eb5d-11e9-8559-893261e94746.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66563585-5c546a00-eb5e-11e9-89ec-fdb89f4ed03d.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66563636-7f7f1980-eb5e-11e9-8a15-01a25d9f41a3.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66563770-ccfb8680-eb5e-11e9-90d4-28218cb052c0.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66564350-15677400-eb60-11e9-8ba6-e97226498442.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66564401-316b1580-eb60-11e9-885b-bca6e45c7e90.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66564647-c968ff00-eb60-11e9-87b0-f5faead25a6c.png)
+
