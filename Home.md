@@ -103,7 +103,7 @@ Der übersetzte/generierte COde wird nun in die serverlose AWS Lambda Funktion i
 
 
 
-![image](https://user-images.githubusercontent.com/54152589/66563585-5c546a00-eb5e-11e9-89ec-fdb89f4ed03d.png) 
+
 
 Wenn man auf die Hauptkonsole des Alexa Skill Kits zurückkehrt, sieht man, dass alle vier Schritte, der Endpoint mit eingeschlossen grün abgehakt sind.
 ![image](https://user-images.githubusercontent.com/54152589/66563636-7f7f1980-eb5e-11e9-8a15-01a25d9f41a3.png) konsole
@@ -118,6 +118,11 @@ Nachdem die Qualifikations ID und derFunktionscode eingesetzt wurde knn die Funk
 ![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png) graphik
 
 Wenn der kopierte Link von der AWS Funktion als Endpoint in den Alexa Skill Kit Console eingesetzt wurde, kann der Endpoint gesaved(gespeichert) werden und das Modell neu bearbeiten und auf den neusten Stand gebracht werden.
+Link kopieren.
+![image](https://user-images.githubusercontent.com/54152589/66563585-5c546a00-eb5e-11e9-89ec-fdb89f4ed03d.png) link
+In den Endpoint in der Alexa Skill Kit Console einsetzen und endpoint speichern.
+![image](https://user-images.githubusercontent.com/54152589/66564350-15677400-eb60-11e9-8ba6-e97226498442.png)
+Model neu laden und bauen.
 ![image](https://user-images.githubusercontent.com/54152589/66564401-316b1580-eb60-11e9-885b-bca6e45c7e90.png) model b
 
 Als nächstes kann das Modell unter "Test" ausprobiert werden. Dabei wird der Invocation Name (Aufrufname) eingetragen(oder ausgesprochen wenn Mikrofon vorhanden) Wenn alles richtig gemacht wurde, gibt es eine kurze Antwort und der Programmiercode wird angezeigt. In dem Code können weitere Veränderungen vorgenommen werden, wie z.B die Fragen und Antworten.
