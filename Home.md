@@ -39,28 +39,30 @@ Es braucht nur **vier Schritte** zur Erstellen eines Alexa Skills. Zuerst wird d
 Unser Aufrufname heißt **cafe speise**, was gibt es morgen ...
 ![image](https://user-images.githubusercontent.com/54152589/66555638-4be8c300-eb4f-11e9-8fe7-552670399a4b.png)
 
-Als nächstes muss man intents erstellen. Ein Intent ist eine Absicht und stellt eine Aktion dar, die die gesprochene Anforderung eines Benutzers erfüllt. Unser intent sollte die Frage beantworten, was es zum Essen in der Cafeteria gibt. Daher gaben wir dem Intent den namen Cafespeise. 
+Als nächstes muss man intents erstellen. Ein **Intent** ist eine **Absicht** und stellt eine Aktion dar, die die gesprochene Anforderung eines Benutzers erfüllt. Unser intent sollte die Frage beantworten, was es zum Essen in der Cafeteria gibt. Daher gaben wir dem Intent den namen Cafespeise. 
 ![image](https://user-images.githubusercontent.com/54152589/66556253-2c9e6580-eb50-11e9-93b3-581717ca75f0.png)
 
-Anschließend müssen mögliche Fragen formuliert werden,die der Benutzer stellen könnte. Aber aufpassen,da alle Fragen die in den Intents beschrieben werden nur die eine gestellte Frage /Absicht beantworten soll. Intents können optional Argumente haben, die als Slots bezeichnet werden. Slots könnten bei unserem Beispiel zum Beispiel die Wochentage sein oder die Uhrzeit. Wir haben die Slots aber zuerst einmal weggelassen. Die Beispielaussagen sind eine Reihe von wahrscheinlich gesprochenen Phrasen, die den Absichten zugeordnet sind.
+Anschließend müssen mögliche **Fragen formuliert** werden,die der Benutzer stellen könnte. Aber aufpassen,da alle Fragen die in den Intents beschrieben werden nur die eine gestellte Frage /Absicht beantworten soll. Intents können optional Argumente haben, die als Slots bezeichnet werden. Slots könnten bei unserem Beispiel zum Beispiel die Wochentage sein oder die Uhrzeit. Wir haben die Slots aber zuerst einmal weggelassen. Die Beispielaussagen sind eine Reihe von wahrscheinlich gesprochenen Phrasen, die den Absichten zugeordnet sind.
 
 ![image](https://user-images.githubusercontent.com/54152589/66556390-6b342000-eb50-11e9-9bd9-6e7b6f10bb1b.png)
 
-Nachdem der Invocation Name und die Intents erstellt worden sind, kann man zum dritten Schritt kommen und das Modell bauen lassen. Dies kann einige Zeit dauern.
+Nachdem der Invocation Name und die Intents erstellt worden sind, kann man zum dritten Schritt kommen und das **Modell bauen** lassen. Dies kann einige Zeit dauern.
 
 ![image](https://user-images.githubusercontent.com/54152589/66556623-e564a480-eb50-11e9-9104-e5bd0a816565.png)
 
 
-Man kann jeder Zeit auf die Hauptkonsole zurückgreifen, um die Fortschritte zu beobachten. Es wird automatisch grün abgehakt ,wenn man einen Schritt fertig gestellt hat.
+Man kann jeder Zeit auf die **Hauptkonsole** zurückgreifen, um die Fortschritte zu beobachten. Es wird automatisch grün abgehakt ,wenn man einen Schritt fertig gestellt hat.
 
 ![image](https://user-images.githubusercontent.com/54152589/66556680-fe6d5580-eb50-11e9-917b-8cd099c8952a.png)
 
-In dem Jason Editor ist
+Der **Jason Editor** zeigt die vorherig gemachten Schritte in Form von Code wieder. Wir haben selber einige Veränderungen im Jason Editor vorgenommen anstatt der vorgegebenen Einstellungen und gesehen, dass es kein Unterschied macht im Code zu arbeiten und Veränderungen vorzunehmen oder in den vorgegeben gut bildlich dargestellten Einstellungen.
 ![image](https://user-images.githubusercontent.com/54152589/66560564-f95fd480-eb57-11e9-9b04-2f4332ccf764.png)
 
-Zum Schluss muss nur noch der Endpoint verwaltet werden. Mithilfe von vielen verschiedenen Videos auf youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen AWS Account erstellen.
+Zum Schluss muss nur noch der Endpoint verwaltet werden. Mithilfe von vielen verschiedenen Videos auf youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen **AWS Account erstellen**.
 
 ![image](https://user-images.githubusercontent.com/54152589/66559713-21e6cf00-eb56-11e9-8f1a-3ab24e237808.png)
+
+Anschließend 
 
 ![image](https://user-images.githubusercontent.com/54152589/66559899-86a22980-eb56-11e9-8a63-9500cf2074bf.png)
 
