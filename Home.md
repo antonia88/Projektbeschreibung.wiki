@@ -55,6 +55,9 @@ Man kann jeder Zeit auf die Hauptkonsole zurückgreifen, um die Fortschritte zu 
 
 ![image](https://user-images.githubusercontent.com/54152589/66556680-fe6d5580-eb50-11e9-917b-8cd099c8952a.png)
 
+In dem Jason Editor ist
+![image](https://user-images.githubusercontent.com/54152589/66560564-f95fd480-eb57-11e9-9b04-2f4332ccf764.png)
+
 Zum Schluss muss nur noch der Endpoint verwaltet werden. Mithilfe von vielen verschiedenen Videos auf youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen AWS Account erstellen.
 
 ![image](https://user-images.githubusercontent.com/54152589/66559713-21e6cf00-eb56-11e9-8f1a-3ab24e237808.png)
@@ -66,3 +69,12 @@ Zum Schluss muss nur noch der Endpoint verwaltet werden. Mithilfe von vielen ver
 ![image](https://user-images.githubusercontent.com/54152589/66560060-e567a300-eb56-11e9-8cfc-c1c3f7cc99ff.png)
 
 ![image](https://user-images.githubusercontent.com/54152589/66560160-147e1480-eb57-11e9-9c61-5c47ba07a23a.png)
+
+
+
+
+![image](https://user-images.githubusercontent.com/54152589/66560356-89e9e500-eb57-11e9-8d41-55e6f75e0ed4.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
+
+![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png)
