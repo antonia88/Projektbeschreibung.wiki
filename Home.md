@@ -14,40 +14,46 @@ Als wir uns überlegen sollten, was für ein Projekt wir dieses Halbjahr in Info
  ![image](https://user-images.githubusercontent.com/54152589/66549999-c7914280-eb44-11e9-8cff-d657cd61c035.png)
 
 ## Durchführung
-Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, benötigt man zunächst einen Amazon Developer Account. Auf diesem Account kann man auf der eigenen Amazon Developer Console zu dem Alexa Skill Kit gelangen um dort einen neuen Skill zu entwickeln. 
+Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, benötigt man zunächst einen Amazon Developer Account. Auf diesem Account kann man auf der eigenen Amazon Developer Console zu dem Alexa Skill Kit gelangen um dort einen **neuen Skill zu entwickeln**. 
 
 ![image](https://user-images.githubusercontent.com/54152589/66551132-25268e80-eb47-11e9-8282-2829dd8db59a.png)
 
-Wenn man einen neuen Skill entwickelt, muss man dem Skill zunächst einen Namen geben und die Region/Land auswählen aus der man herkommt. Danach muss man die Art von Skill aussuchen, die man haben möchte.
-Es gibt vier unterschiedliche Skill Typen/Modelle, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen. Der Smart Home Skill, Flash Briefing Skill und Video Skill sind pre-built Modelle von amazon. Das Alexa Skills Kit bietet auch vorgefertigte Modelle  (pre-built Modelle), in denen die möglichen Anforderungen und Äußerungen für Sie vordefiniert sind.
+Wenn man einen neuen Skill entwickelt, muss man dem Skill zunächst einen **Namen geben** und die **Region/Land** auswählen aus der man herkommt. Danach muss man die Art von Skill aussuchen, die man haben möchte.
+Es gibt **vier unterschiedliche Skill Typen/Modelle**, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen. Der Smart Home Skill, Flash Briefing Skill und Video Skill sind pre-built Modelle von amazon. Das Alexa Skills Kit bietet auch vorgefertigte Modelle  (pre-built Modelle), in denen die möglichen Anforderungen und Äußerungen für Sie vordefiniert sind.
 Der Smart Home Skill zum Beispiel wird genutzt zur Steuerung von Smart Home Geräten (Kameras, Leuchten,Smart TVs). Bei dem Smart Home Skills werden Anfragen wie "Alexa, schalte die Wohnzimmerbeleuchtung ein" progrmmiert.  Wir haben einen Custom Skill genutzt, da man am freiesten mit dem Skill arbeiten kann dadurch, dass es kein pre-build Modell ist, wie die anderen drei Skill Modelle. 
 
 ![image](https://user-images.githubusercontent.com/54152589/66553330-2fe32280-eb4b-11e9-8d38-a4b53263f510.png)
 
-Neben der Auswahl eines Skill Modells muss auch der Endpoint verwaltet werden.
-Ein Endpoint ist ein Kommunikationsendpunkt/Kommunikationsnetzknoten. Es ist eine Schnittstelle, die von einer kommunizierenden Partei oder von einem Kommunikationskanal offengelegt wird. (Sie können eine benutzerdefinierte Skill für Alexa erstellen, indem Sie einen Webservice implementieren, der Anfragen von Alexa entgegennimmt und Antworten an den Alexa-Service in der Cloud sendet. Sie können Ihren Webservice mit jeder beliebigen Programmiersprache erstellen, sofern der Service die folgenden Anforderungen erfüllt.Diese Anforderungen gelten nur für Fähigkeiten, die einen benutzerdefinierten Webservice verwenden. Alternativ können Sie Ihre Fähigkeiten als AWS Lambda-Funktion mit AWS Lambda von Amazon Web Services umsetzen. Weitere Informationen finden Sie unter Bereitstellen einer benutzerdefinierten Fertigkeit als AWS Lambda-Funktion.)->klar?
+Neben der Auswahl eines Skill Modells muss auch der** Endpoint** verwaltet werden.
+Ein Endpoint ist ein Kommunikationsendpunkt/Kommunikationsnetzknoten. Es ist eine Schnittstelle, die von einer kommunizierenden Partei oder von einem Kommunikationskanal offengelegt wird. (Sie können eine benutzerdefinierte Skill für Alexa erstellen, indem Sie einen Webservice implementieren, der Anfragen von Alexa entgegennimmt und Antworten an den Alexa-Service in der Cloud sendet. Sie können Ihren Webservice mit jeder beliebigen Programmiersprache erstellen, sofern der Service die folgenden Anforderungen erfüllt.Diese Anforderungen gelten nur für Fähigkeiten, die einen benutzerdefinierten Webservice verwenden. Alternativ können Sie Ihre Fähigkeiten als AWS Lambda-Funktion mit AWS Lambda von Amazon Web Services umsetzen. Weitere Informationen finden Sie unter Bereitstellen einer benutzerdefinierten Fertigkeit als AWS Lambda-Funktion.)
 
 Das Alexa Skill Kit gehört zu einen der öffentlichen Webservices von Amazon. Ein weiterer Webservice von Amazon ist der AWS Webservice, der als AWS Lambda Funktion als Endpoint bereitgestellt werden kann. Der Endpoint wird am Ende eine Rolle spielen, wenn man den Skill ferig gebaut hat und als Spracherkennung testen möchte.
 
 ![image](https://user-images.githubusercontent.com/54152589/66553423-61f48480-eb4b-11e9-98e3-850e93be51e6.png)
 
-Jetzt kommt es zum bauen des eigenen Skills mithilfe des Alexa Skill Kits.
+Jetzt kommt es zum **bauen des eigenen Skills** mithilfe des Alexa Skill Kits.
 
 ![image](https://user-images.githubusercontent.com/54152589/66555037-4b036180-eb4e-11e9-9a1b-a51f4b61f354.png)
 
-Es braucht nur vier Schritte zur Erstellen eines Alexa Skills. Zuerst wird der Aufrufname (Invocation Name) erstellt. Den Namen kann man sich selbst aussuchen und wird später genutzt zum Aufrufen deines Skills. So wie z.B **Alexa**, sag mir...
+Es braucht nur **vier Schritte** zur Erstellen eines Alexa Skills. Zuerst wird der Aufrufname (Invocation Name) erstellt. Den Namen kann man sich selbst aussuchen und wird später genutzt zum Aufrufen deines Skills. So wie z.B **Alexa**, sag mir...
 Unser Aufrufname heißt **cafe speise**, was gibt es morgen ...
 ![image](https://user-images.githubusercontent.com/54152589/66555638-4be8c300-eb4f-11e9-8fe7-552670399a4b.png)
 
+Als nächstes muss man intents erstellen. Ein Intent ist eine Absicht und stellt eine Aktion dar, die die gesprochene Anforderung eines Benutzers erfüllt. Unser intent sollte die Frage beantworten, was es zum Essen in der Cafeteria gibt. Daher gaben wir dem Intent den namen Cafespeise. 
 ![image](https://user-images.githubusercontent.com/54152589/66556253-2c9e6580-eb50-11e9-93b3-581717ca75f0.png)
+
+Anschließend müssen mögliche Fragen formuliert werden,die der Benutzer stellen könnte. Aber aufpassen,da alle Fragen die in den Intents beschrieben werden nur die eine gestellte Frage /Absicht beantworten soll. Intents können optional Argumente haben, die als Slots bezeichnet werden. Slots könnten bei unserem Beispiel zum Beispiel die Wochentage sein oder die Uhrzeit. Wir haben die Slots aber zuerst einmal weggelassen. Die Beispielaussagen sind eine Reihe von wahrscheinlich gesprochenen Phrasen, die den Absichten zugeordnet sind.
+
 ![image](https://user-images.githubusercontent.com/54152589/66556390-6b342000-eb50-11e9-9bd9-6e7b6f10bb1b.png)
-![image](https://user-images.githubusercontent.com/54152589/66556623-e564a480-eb50-11e9-9104-e5bd0a816565.png)
 
 Nachdem der Invocation name und die intents ertellt worden sind, kann man zum dritten Schritt kommen und das Modell bauen lassen. Dies kann einige Zeit dauern.
 
-![image](https://user-images.githubusercontent.com/54152589/66556680-fe6d5580-eb50-11e9-917b-8cd099c8952a.png)
+![image](https://user-images.githubusercontent.com/54152589/66556623-e564a480-eb50-11e9-9104-e5bd0a816565.png)
+
 
 Man kann jeder auf die Hauptkonsole zurückgreifen, um die Fortschritte zu beobachten. Es wird automatisch grün abgehakt ,wenn man einen Schritt fertig gestellt hat.
 
-![image](https://user-images.githubusercontent.com/54152589/66556623-e564a480-eb50-11e9-9104-e5bd0a816565.png)
+![image](https://user-images.githubusercontent.com/54152589/66556680-fe6d5580-eb50-11e9-917b-8cd099c8952a.png)
+
+
 
