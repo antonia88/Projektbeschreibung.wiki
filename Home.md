@@ -62,13 +62,19 @@ Zum Schluss muss nur noch der Endpoint verwaltet werden. Mithilfe von vielen ver
 
 ![image](https://user-images.githubusercontent.com/54152589/66559713-21e6cf00-eb56-11e9-8f1a-3ab24e237808.png)
 
-Anschließend 
+Anschließend loggen wir uns ein und suchen den Lambda AWS Webservice auv, von wo wir eine Funktion erstellen können.
 
 ![image](https://user-images.githubusercontent.com/54152589/66559899-86a22980-eb56-11e9-8a63-9500cf2074bf.png)
 
+Als nächstes erstellen wir uns eine neue Funktion.
+
 ![image](https://user-images.githubusercontent.com/54152589/66559961-a9344280-eb56-11e9-9c04-c838157a7f0c.png)
 
+Man kann aus unterschiedlichen Funktionen wählen. Der serverlose ist am besten, da wir zum einen keinen Server haben und zum anderen da es eine serverlose alexa skill kit funktion gibt. Ein Blueprint hätte man auch nehmen können, aber es gab leider keinen Alexa skill kit blueprint, wie wir es in einen der Videos gesehen haben. Zuletzt gäbe es noch Funktionen ohne Vorgabe, aber diese müsste man selber programmieren und einrichten, wozu uns das Wissen und Zeit gefehlt hat. 
+
 ![image](https://user-images.githubusercontent.com/54152589/66560060-e567a300-eb56-11e9-8cfc-c1c3f7cc99ff.png)
+
+Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren Projektnamen zugeteilt und danach deployed. Das Deployen kann einige Minuten dauern.
 
 ![image](https://user-images.githubusercontent.com/54152589/66560160-147e1480-eb57-11e9-9c61-5c47ba07a23a.png)
 
