@@ -166,3 +166,10 @@ Wenn man weiter runter geht im Code sieht man auch die Antwort auf den invokatio
 Im folgenden haben wir im Code die Antworten auf unseren gestellten Fragen ausgebessert und ein bisschen komplexer gemacht, damit am Ende ein richtiges Gespräch zwischen dem Nutzer und dem Cafe Speise entsteht.
 Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen gaben, sondern dass wir den Speiseplan von der Stormarnschule Webseite abgelesen wird.
 
+```
+ if (player1.visible===true) {
+    if (mousePressedOver(playerselect11)) {
+      nini.setAnimation("elk");
+    }
+    BEispiel für Code...
+```
