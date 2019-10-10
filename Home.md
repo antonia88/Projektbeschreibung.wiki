@@ -83,38 +83,43 @@ Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren 
 
 ![image](https://user-images.githubusercontent.com/54152589/66560356-89e9e500-eb57-11e9-8d41-55e6f75e0ed4.png)
 
-An dem Screenshot kann man die **Funktion des Endpoints** graphisch gut darstellen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server ****(auch als API ???)****
+An dem Screenshot kann man die **Funktion des Endpoints** graphisch gut darstellen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server ****(auch als API ???)****  
+
+Danach passieren nur noch 3 Sachen:
+1. der Code des Jason Editors wird in die AWS Funktion eingesetzt
+2. die Quaifikations ID wird in AWS eingesetzt (somit kennt AWS den Alexa Skill Kit Console)
+3. der AWS Link wird als Endpoint in die Developer Console eingesetzt (somit kennt die Alexa Skill Kit Console die Funktion AWS)
 
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
+
 ****Der Funktionscode zeigt an????****
-Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funtioncode. Stattdessen löschen wir den Funktionscode unserer AWS LAmbda Funktion und setzen den Code aus dem Jason Editor ein (übersetzter Jason Editor Code).
+Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funtioncode. Stattdessen **löschen** wir den **Funktionscode** unserer AWS LAmbda Funktion und setzen den Code aus dem Jason Editor ein (übersetzter Jason Editor Code).
 
 ![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png) *AWScode*
 
-Wir gehen zurück in den Alexa Skill Kit und kopieren den Code des Jason Editors.
+Wir gehen zurück in den Alexa Skill Kit und **kopieren**den Code des **Jason Editor**s.
 
 ![image](https://user-images.githubusercontent.com/54152589/66563169-7ccff480-eb5d-11e9-8559-893261e94746.png) *jsoneditor
 
-Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der Webseite amazon aws eingesetzt und übersetzt. https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
+Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der Webseite **amazon aws eingesetzt** und übersetzt. https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
 Dabei ist es wichtig die richtige Webseite zu nehmen ansonsten kann es am Ende nicht funktionieren. Zuerst haben wir die Webseite skillinator genommen, welche aber den Code aus dem Jason Editor nicht richtig übersetzt hat.
 https://skillinator.io/
 Die Webseite amazon aws wird zumal von Amazon bereitgestellt.
-Der übersetzte/generierte COde wird nun in die serverlose AWS Lambda Funktion in den leeren Funktionscode eingefügt.
+
+Der übersetzte/generierte COde wird nun **in** die serverlose AWS Lambda **Funktion** in den leeren Funktionscode **eingefügt.**
 
 
 
 
 
-Wenn man auf die Hauptkonsole des Alexa Skill Kits zurückkehrt, sieht man, dass alle vier Schritte, der Endpoint mit eingeschlossen grün abgehakt sind.
-![image](https://user-images.githubusercontent.com/54152589/66563636-7f7f1980-eb5e-11e9-8a15-01a25d9f41a3.png) konsole
 
-Damit die AWS Funktion und die Alexa Skill Kit Console miteinander kommunizieren können muss die Qualifikations ID der Alexa Skill Kit Console in die AWS Funktion eingefügt werden.  
+Damit die AWS Funktion und die Alexa Skill Kit Console miteinander kommunizieren können muss die **Qualifikations ID** der Alexa Skill Kit Console in die AWS Funktion eingefügt werden.  
 ![image](https://user-images.githubusercontent.com/54152589/66563770-ccfb8680-eb5e-11e9-90d4-28218cb052c0.png) id aws
 
 Die Qualifikations ID findet man unter Bereich des Endpoints.
 ![image](https://user-images.githubusercontent.com/54152589/66564350-15677400-eb60-11e9-8ba6-e97226498442.png) id ask
 
-Nachdem die Qualifikations ID und derFunktionscode eingesetzt wurde knn die Funktion gespichert werden. Danach hat die Funktion ein Link oben rechts in der Ecke entwickelt. Diesen Link musste nur noch kopiert und als Endpoint
+Nachdem die Qualifikations ID und der Funktionscode eingesetzt wurde knn die Funktion gespichert werden. Danach hat die Funktion ein Link oben rechts in der Ecke entwickelt. Diesen Link musste nur noch kopiert und als Endpoint
 ![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png) graphik
 
 Wenn der kopierte Link von der AWS Funktion als Endpoint in den Alexa Skill Kit Console eingesetzt wurde, kann der Endpoint gesaved(gespeichert) werden und das Modell neu bearbeiten und auf den neusten Stand gebracht werden.
