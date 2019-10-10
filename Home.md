@@ -55,5 +55,5 @@ Man kann jeder Zeit auf die Hauptkonsole zurückgreifen, um die Fortschritte zu 
 
 ![image](https://user-images.githubusercontent.com/54152589/66556680-fe6d5580-eb50-11e9-917b-8cd099c8952a.png)
 
-
+Zum Schluss muss nur noch der Endpoint verwaltet werden. Mithilfe von vielen verschiedenen Videos auf youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen AWS Account erstellen.
 
