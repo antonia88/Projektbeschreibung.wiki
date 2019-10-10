@@ -21,5 +21,5 @@ Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, 
 Wenn man einen neuen Skill entwickelt, muss man dem Skill zunächst einen Namen geben und die Region/Land auswählen aus der man herkommt. Danach muss man die Art von Skill aussuchen, die man haben möchte.
 Es gibt vier unterschiedliche Skill Typen/Modelle, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen. Der Smart Home Skill, Flash Briefing Skill und Video Skill sind pre-built Modelle von amazon. Das Alexa Skills Kit bietet auch vorgefertigte Modelle  (pre-built Modelle), in denen die möglichen Anforderungen und Äußerungen für Sie vordefiniert sind.
 Der Smart Home Skill zum Beispiel wird genutzt zur Steuerung von Smart Home Geräten (Kameras, Leuchten,Smart TVs). Bei dem Smart Home Skills werden Anfragen wie "Alexa, schalte die Wohnzimmerbeleuchtung ein" progrmmiert.  Wir haben einen Custom Skill genutzt, da man am freiesten mit dem Skill arbeiten kann dadurch, dass es kein pre-build Modell ist, wie die anderen drei Skill Modelle. 
-
+![image](https://user-images.githubusercontent.com/54152589/66553330-2fe32280-eb4b-11e9-8d38-a4b53263f510.png)
 Neben der Auswahl eines Skill Modells muss auch der Endpoint verwaltet werden.
