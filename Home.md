@@ -5,7 +5,7 @@
 * [Vorwort](#Vorwort)
 * [Einführung](#Einführung)
 * [Durchführung](#Durchführung)
-* [Ziel](#Ziel)
+* [Ergebnis](#Ergebnis)
 
 ## Vorwort
 Als wir uns überlegen sollten, was für ein Projekt wir dieses Halbjahr in Informatik bearbeiten wollten, hatten wir zunächst die Idee einer Spracherkennung. Da wir beide nicht sehr viel Ahnung über Spracherkennung hatten und keine Vorstellung darüber hatten wie wir dies realisieren können, haben wir weitere Recherchen unternommen. In unsere Recherchen sind wir auf mehrere Möglichkeiten gestoßen eine Spracherkennung zu bauen und zu programmieren. Wir haben uns zuletzt dafür entschieden den von Amazon bereitgestellten Alexa Skill Kit zu nutzen um eine Spracherkennung zu bauen. (Alexa Skill Kit sah die besten Möglichkeiten eine Spracherkennung mit weniger Programmiererfahrung zu bauen.) 
@@ -19,4 +19,7 @@ Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, 
 ![image](https://user-images.githubusercontent.com/54152589/66551132-25268e80-eb47-11e9-8282-2829dd8db59a.png)
 
 Wenn man einen neuen Skill entwickelt, muss man dem Skill zunächst einen Namen geben und die Region/Land auswählen aus der man herkommt. Danach muss man die Art von Skill aussuchen, die man haben möchte.
-Es gibt 4 unterschiedliche skill Typen/Modelle, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen. Der Smart Home Skill zum Beispiel wird genutzt zur Steuerung von Smart Home Geräten (Kameras, Leuchten,Smart TVs). Bei dem Smart Home Skills werden Anfragen wie "Alexa, schalte die Wohnzimmerbeleuchtung ein" progrmmiert.  Wir haben einen Custom Skill genutzt, da wir 
+Es gibt vier unterschiedliche Skill Typen/Modelle, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen. Der Smart Home Skill, Flash Briefing Skill und Video Skill sind pre-built Modelle von amazon. Das Alexa Skills Kit bietet auch vorgefertigte Modelle  (pre-built Modelle), in denen die möglichen Anforderungen und Äußerungen für Sie vordefiniert sind.
+Der Smart Home Skill zum Beispiel wird genutzt zur Steuerung von Smart Home Geräten (Kameras, Leuchten,Smart TVs). Bei dem Smart Home Skills werden Anfragen wie "Alexa, schalte die Wohnzimmerbeleuchtung ein" progrmmiert.  Wir haben einen Custom Skill genutzt, da man am freiesten mit dem Skill arbeiten kann dadurch, dass es kein pre-build Modell ist, wie die anderen drei Skill Modelle. 
+
+Neben der Auswahl eines Skill Modells muss auch der Endpoint verwaltet werden.
