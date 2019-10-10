@@ -64,7 +64,7 @@ Zum Schluss muss nur noch der Endpoint verwaltet werden. Mithilfe von vielen ver
 
 ![image](https://user-images.githubusercontent.com/54152589/66559713-21e6cf00-eb56-11e9-8f1a-3ab24e237808.png)
 
-Anschließend loggen wir uns ein und suchen den Lambda AWS Webservice aus, von wo wir eine Funktion erstellen können.
+Anschließend loggen wir uns ein und **suchen den Lambda AWS Webservice aus**, von wo wir eine Funktion erstellen können.
 
 ![image](https://user-images.githubusercontent.com/54152589/66559899-86a22980-eb56-11e9-8a63-9500cf2074bf.png)
 
@@ -72,7 +72,7 @@ Als nächstes erstellen wir uns eine neue Funktion.
 
 ![image](https://user-images.githubusercontent.com/54152589/66559961-a9344280-eb56-11e9-9c04-c838157a7f0c.png)
 
-Man kann aus unterschiedlichen Funktionen wählen. Der serverlose ist am besten, da wir zum**** einen keinen Server??**** haben und zum anderen da es eine serverlose alexa skill kit funktion gibt. Ein Blueprint hätte man auch nehmen können, aber es gab leider keinen Alexa skill kit blueprint, wie wir es in einen der Videos gesehen haben. Zuletzt gäbe es noch Funktionen ohne Vorgabe, aber diese müsste man von null selber programmieren und einrichten, (wozu uns das Wissen und Zeit gefehlt hat. )
+Man kann aus unterschiedlichen **Funktionen wählen** . Der serverlose ist am besten, da wir zum**** einen keinen Server??**** haben und zum anderen da es eine serverlose alexa skill kit funktion gibt. Ein Blueprint hätte man auch nehmen können, aber es gab leider keinen Alexa skill kit blueprint, wie wir es in einen der Videos gesehen haben. Zuletzt gäbe es noch Funktionen ohne Vorgabe, aber diese müsste man von null selber programmieren und einrichten, (wozu uns das Wissen und Zeit gefehlt hat. )
 
 ![image](https://user-images.githubusercontent.com/54152589/66560060-e567a300-eb56-11e9-8cfc-c1c3f7cc99ff.png)
 
@@ -83,16 +83,17 @@ Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren 
 
 ![image](https://user-images.githubusercontent.com/54152589/66560356-89e9e500-eb57-11e9-8d41-55e6f75e0ed4.png)
 
-An dem Screenshot kann man die Funktion des Endpoints graphisch gut darstellen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server ****(auch als API ???)****
+An dem Screenshot kann man die **Funktion des Endpoints** graphisch gut darstellen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server ****(auch als API ???)****
 
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
 ****Der Funktionscode zeigt an????****
-Den Funktionscode werden wir aber löschen und stattdessen den **übersetzten Jason Editor Code einsetzen**. Dabei ist es wichtig die richtige Webseite zu nehmen (übersetzung von json editor in lammbda).
-https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
+
 
 ![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png)
 Danach kann der Link oben kopiert werden und in den Alexa Skill Kit /console als Endpoint eingefügt werden. Zuletzt can das Model nochmal gebaut werden und das ganze getestet werden.
 
+Den Funktionscode werden wir aber löschen und stattdessen den **übersetzten Jason Editor Code einsetzen**. Dabei ist es wichtig die richtige Webseite zu nehmen (übersetzung von json editor in lammbda).
+https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
 
 ![image](https://user-images.githubusercontent.com/54152589/66563169-7ccff480-eb5d-11e9-8559-893261e94746.png)
 
