@@ -34,3 +34,4 @@ Es braucht nur vier Schritte zur Erstellen eines Alexa Skills. Zuerst wird der A
 Unser Aufrufname heißt **cafe speise**, was gibt es morgen ...
 ![image](https://user-images.githubusercontent.com/54152589/66555638-4be8c300-eb4f-11e9-8fe7-552670399a4b.png)
 ![image](https://user-images.githubusercontent.com/54152589/66556253-2c9e6580-eb50-11e9-93b3-581717ca75f0.png)
+![image](https://user-images.githubusercontent.com/54152589/66556390-6b342000-eb50-11e9-9bd9-6e7b6f10bb1b.png)
