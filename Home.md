@@ -60,7 +60,7 @@ Man kann jeder Zeit auf die **Hauptkonsole** zurückgreifen, um die Fortschritte
 Der **Jason Editor** zeigt die vorherig gemachten Schritte in Form von Code wieder. Wir haben selber einige Veränderungen im Jason Editor vorgenommen anstatt der vorgegebenen Einstellungen und gesehen, dass es kein Unterschied macht im Code zu arbeiten und Veränderungen vorzunehmen oder in den vorgegeben gut bildlich dargestellten Einstellungen.
 ![image](https://user-images.githubusercontent.com/54152589/66560564-f95fd480-eb57-11e9-9b04-2f4332ccf764.png)
 
-Zum Schluss muss nur noch der Endpoint verwaltet werden. Mithilfe von vielen verschiedenen Videos auf youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen **AWS Account erstellen**.
+Zum Schluss muss nur noch der Endpoint verwaltet werden. Endpunkte sorgen für eine kontrollierte Kopplung zweier Systeme. In einen Endpunkt stellt ein System in einem Netzwerk (z.B Internet) seine Dienste zur Verfügung. Mithilfe von vielen verschiedenen Videos auf youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen **AWS Account erstellen**.
 
 ![image](https://user-images.githubusercontent.com/54152589/66559713-21e6cf00-eb56-11e9-8f1a-3ab24e237808.png)
 
@@ -72,7 +72,7 @@ Als nächstes erstellen wir uns eine neue Funktion.
 
 ![image](https://user-images.githubusercontent.com/54152589/66559961-a9344280-eb56-11e9-9c04-c838157a7f0c.png)
 
-Man kann aus unterschiedlichen **Funktionen wählen** . Der serverlose ist am besten, da wir zum**** einen keinen Server??**** haben und zum anderen da es eine serverlose alexa skill kit funktion gibt. Ein Blueprint hätte man auch nehmen können, aber es gab leider keinen Alexa skill kit blueprint, wie wir es in einen der Videos gesehen haben. Zuletzt gäbe es noch Funktionen ohne Vorgabe, aber diese müsste man von null selber programmieren und einrichten, (wozu uns das Wissen und Zeit gefehlt hat. )
+Man kann aus unterschiedlichen **Funktionen wählen** .  Wir haben uns für die Amazon Infrastruktur für das hosten unseres Skills genutzt, um nicht selbst einen Server mit NodeJS (Node Java Script) einrichten zu müssen, sowie Endpunkte konfigurieren zu müssen. NodeJs ist eine Laufzeitumgebung für JavaScript.(Der serverlose ist am besten, da wir zum**** einen keinen Server**** haben und zum anderen da es eine serverlose alexa skill kit funktion gibt.) Ein Blueprint hätte man auch nehmen können, aber es gab leider keinen Alexa skill kit blueprint, wie wir es in einen der Videos gesehen haben. Zuletzt gäbe es noch Funktionen ohne Vorgabe, aber diese müsste man von null selber programmieren und einrichten.
 
 ![image](https://user-images.githubusercontent.com/54152589/66560060-e567a300-eb56-11e9-8cfc-c1c3f7cc99ff.png)
 
@@ -83,8 +83,7 @@ Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren 
 
 ![image](https://user-images.githubusercontent.com/54152589/66560356-89e9e500-eb57-11e9-8d41-55e6f75e0ed4.png)
 
-An dem Screenshot kann man die **Funktion des Endpoints** graphisch gut darstellen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server ****(auch als API ???)****  
-
+An dem Screenshot kann man die **Funktion des Endpoints** graphisch gut darstellen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server. 
 
 
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
@@ -94,8 +93,8 @@ Danach passieren nur noch 3 Sachen:
 2. die Quaifikations ID wird in AWS eingesetzt (somit kennt AWS den Alexa Skill Kit Console)
 3. der AWS Link wird als Endpoint in die Developer Console eingesetzt (somit kennt die Alexa Skill Kit Console die Funktion AWS)
 
-****Der Funktionscode zeigt an????****
-Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funtioncode. 
+
+Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Der initiate **Funktionscode** bietet ein Gerüst in welchem man seinen Skill aufbauen kann. Amazon stellt einen Generator zur Verfügung mit den sich ein weitus spezifischeres Gerüst erstellen lässt. Wir nutzen diesen, um den initiaten Code zu ersetzen. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funktionscode. 
 
 ## **1.**
 Stattdessen **löschen** wir den **Funktionscode** unserer AWS LAmbda Funktion und setzen den Code aus dem Jason Editor ein (übersetzter Jason Editor Code).
