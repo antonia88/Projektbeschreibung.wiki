@@ -110,7 +110,7 @@ Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der We
 Dabei ist es wichtig die richtige Webseite zu nehmen ansonsten kann es am Ende nicht funktionieren. Zuerst haben wir die Webseite skillinator genommen, welche aber den Code aus dem Jason Editor nicht richtig übersetzt hat.
 https://skillinator.io/
 Die Webseite amazon aws wird zumal von Amazon bereitgestellt.
-![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png) graphik
+![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png) 
 
 Der übersetzte/generierte COde wird nun **in** die serverlose AWS Lambda **Funktion** in den leeren Funktionscode **eingefügt.**
 
@@ -123,7 +123,7 @@ Der übersetzte/generierte COde wird nun **in** die serverlose AWS Lambda **Funk
 Damit die AWS Funktion und die Alexa Skill Kit Console miteinander kommunizieren können muss die **Qualifikations ID** der Alexa Skill Kit Console in die AWS Funktion eingefügt werden.  
 
 Die Qualifikations ID findet man unter Bereich des Endpoints.
-![image](https://user-images.githubusercontent.com/54152589/66564350-15677400-eb60-11e9-8ba6-e97226498442.png) id ask
+![image](https://user-images.githubusercontent.com/54152589/66564350-15677400-eb60-11e9-8ba6-e97226498442.png) 
 
 Nachdem die Qualifikations ID und der Funktionscode eingesetzt wurde kann die Funktion gespeichert werden. 
 
@@ -134,7 +134,11 @@ Wenn der kopierte Link von der AWS Funktion als Endpoint in den Alexa Skill Kit 
 Link kopieren.
 
 In den Endpoint in der Alexa Skill Kit Console einsetzen und **endpoint speichern**.
-![image](https://user-images.githubusercontent.com/54152589/66564350-15677400-eb60-11e9-8ba6-e97226498442.png)
+
+![image](https://user-images.githubusercontent.com/54152589/67042108-76c2b080-f127-11e9-8afb-ecf93dcb86ed.png) 
+
+![image](https://user-images.githubusercontent.com/54152589/67042196-a83b7c00-f127-11e9-851a-805864f899d7.png) 
+
 
 Zuletzt kann das **Model** neu ge**laden** und gebaut werden.
 ![image](https://user-images.githubusercontent.com/54152589/66564647-c968ff00-eb60-11e9-87b0-f5faead25a6c.png) 
@@ -144,7 +148,7 @@ Auf der Hauptkonsole kann man sehen, dass alle vier Schritte beendet und abgehak
 
 Als nächstes kann das Modell unter **"Test"**ausprobiert werden. Dabei wird der Invocation Name (Aufrufname) eingetragen(oder ausgesprochen wenn Mikrofon vorhanden) Wenn alles richtig gemacht wurde, gibt es eine kurze Antwort und der Programmiercode wird angezeigt. In dem Code können weitere Veränderungen vorgenommen werden, wie z.B die Fragen und Antworten.
 
-![image](https://user-images.githubusercontent.com/54152589/66565905-e94df200-eb63-11e9-914a-9e0f133a822c.png)test code
+![image](https://user-images.githubusercontent.com/54152589/66565905-e94df200-eb63-11e9-914a-9e0f133a822c.png)
 
 
 ### Der Invocation Name : cafe speise 
@@ -152,16 +156,16 @@ Als nächstes kann das Modell unter **"Test"**ausprobiert werden. Dabei wird der
 Der Aufrufname hat uns länger beschäft und wir fanden ihn sehr interessant also sind wir dem Invocation Code auf die Schliche gekommen
 
 Als erstes taucht der Invocation Name nach der Genration des Jason Editor in die Lambda Funktion auf. Die Webseite erkennt beim Übersetzen des Codes den Invocation Name und die Anzahl der Intents
-![image](https://user-images.githubusercontent.com/54152589/66566028-38942280-eb64-11e9-8c02-fb8cf4e8c45b.png)skilinvo
+![image](https://user-images.githubusercontent.com/54152589/66566028-38942280-eb64-11e9-8c02-fb8cf4e8c45b.png)
 
 Der übersetzte und eingesetzte Code in die AWS Funktion hat den invocation name auch im code .
-![image](https://user-images.githubusercontent.com/54152589/66566089-5d889580-eb64-11e9-8bf1-3f31c0e2d86e.png)aws
+![image](https://user-images.githubusercontent.com/54152589/66566089-5d889580-eb64-11e9-8bf1-3f31c0e2d86e.png)
 
 Wenn man weiter runter geht im Code sieht man auch die Antwort auf den invokation name. Dies kann man auch gut in den nächsten graphiken sehen.
 
-![image](https://user-images.githubusercontent.com/54152589/66566144-814bdb80-eb64-11e9-9ad0-3cfbef709bf9.png)aws
+![image](https://user-images.githubusercontent.com/54152589/66566144-814bdb80-eb64-11e9-9ad0-3cfbef709bf9.png)
 
-![image](https://user-images.githubusercontent.com/54152589/66566201-9cb6e680-eb64-11e9-8635-992bbfaead2a.png) ask
+![image](https://user-images.githubusercontent.com/54152589/66566201-9cb6e680-eb64-11e9-8635-992bbfaead2a.png) 
 
 Im folgenden haben wir im Code die Antworten auf unseren gestellten Fragen ausgebessert und ein bisschen komplexer gemacht, damit am Ende ein richtiges Gespräch zwischen dem Nutzer und dem Cafe Speise entsteht.
 Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen gaben, sondern dass wir den Speiseplan von der Stormarnschule Webseite abgelesen wird.
