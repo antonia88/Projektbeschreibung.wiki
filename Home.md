@@ -94,16 +94,17 @@ Danach passieren nur noch 3 Sachen:
 3. der AWS Link wird als Endpoint in die Developer Console eingesetzt (somit kennt die Alexa Skill Kit Console die Funktion AWS)
 
 
-Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Der initiate **Funktionscode** bietet ein Gerüst in welchem man seinen Skill aufbauen kann. Amazon stellt einen Generator zur Verfügung mit den sich ein weitus spezifischeres Gerüst erstellen lässt. Wir nutzen diesen, um den initiaten Code zu ersetzen. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funktionscode. 
 
 ## **1.**
-Stattdessen **löschen** wir den **Funktionscode** unserer AWS LAmbda Funktion und setzen den Code aus dem Jason Editor ein (übersetzter Jason Editor Code).
 
-![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png) *AWScode*
+Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Der initiate **Funktionscode** bietet ein Gerüst in welchem man seinen Skill aufbauen kann. Amazon stellt einen Generator zur Verfügung(https://s3.amazonaws.com/webappvui/skillcode/v2/index.html) mit den sich ein weitaus spezifischeres Gerüst erstellen lässt. Wir nutzen diesen, um den initiaten Code zu ersetzen. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funktionscode. 
+Stattdessen **löschen** wir den **Funktionscode** unserer AWS LAmbda Funktion und ersetzen den Code mit dem Code aus dem Jason Editor aus der Amazon developer console.
+
+![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png) 
 
 Wir gehen zurück in den Alexa Skill Kit und **kopieren**den Code des **Jason Editor**s.
 
-![image](https://user-images.githubusercontent.com/54152589/66563169-7ccff480-eb5d-11e9-8559-893261e94746.png) *jsoneditor
+![image](https://user-images.githubusercontent.com/54152589/66563169-7ccff480-eb5d-11e9-8559-893261e94746.png) 
 
 Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der Webseite **amazon aws eingesetzt** und übersetzt. https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
 Dabei ist es wichtig die richtige Webseite zu nehmen ansonsten kann es am Ende nicht funktionieren. Zuerst haben wir die Webseite skillinator genommen, welche aber den Code aus dem Jason Editor nicht richtig übersetzt hat.
