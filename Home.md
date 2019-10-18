@@ -1,4 +1,4 @@
-# Bedienungsanleitung - eigenen Alexa skill programmieren- der Cafeteriaspeiseplan
+# Bedienungsanleitung - einen eigenen Alexa skill programmieren- der Cafeteriaspeiseplan
   Charlotte Arens & Antonia Pieper
   12g
 
@@ -8,7 +8,7 @@
 * [Ergebnis](#Ergebnis)
 
 ## Vorwort
-Als wir uns überlegen sollten, was für ein Projekt wir dieses Halbjahr in Informatik bearbeiten wollten, hatten wir zunächst die Idee einer Spracherkennung. Da wir beide nicht sehr viel Ahnung über Spracherkennung hatten und keine Vorstellung darüber hatten wie wir dies realisieren können, haben wir weitere Recherchen unternommen. In unsere Recherchen sind wir auf mehrere Möglichkeiten gestoßen eine Spracherkennung zu bauen und zu programmieren. Wir haben uns zuletzt dafür entschieden den von Amazon bereitgestellten Alexa Skill Kit zu nutzen um eine Spracherkennung zu bauen. Genau genommen bauen wir keine Spracherkennung, sondern wir nutzen die von Amazon bereitgestellte Spracherkennung und programmieren dazu unseren eigenen Alexa Skill. Wir nutzen Alexa, aber bauen uns unsere eigene Funktion. Alexa weiß zwar wie das Wetter ist und wo die Stadt Riga liegt, aber wir programmieren etwas was Alexa nicht wissen kann wie zum Beispiel den Speiseplan der Cafeteria der Stormarnschule. (Alexa Skill Kit sah die besten Möglichkeiten eine Spracherkennung mit weniger Programmiererfahrung zu bauen.) 
+Als wir uns überlegen sollten, was für ein Projekt wir dieses Halbjahr in Informatik bearbeiten wollten, hatten wir zunächst die Idee einer Spracherkennung. Da wir beide nicht sehr viel Ahnung über Spracherkennung hatten und keine Vorstellung darüber hatten wie wir dies realisieren können, haben wir weitere Recherchen unternommen. In unseren Recherchen sind wir auf mehrere Möglichkeiten gestoßen eine Spracherkennung zu bauen und zu programmieren. Wir haben uns zuletzt dafür entschieden den von Amazon bereitgestellten Alexa Skill Kit zu nutzen um eine Spracherkennung zu bauen. Genau genommen bauen wir keine Spracherkennung, sondern wir nutzen die von Amazon bereitgestellte Spracherkennung und programmieren dazu unseren eigenen Alexa Skill. Wir nutzen Alexa, aber bauen uns unsere eigene Funktion. Alexa weiß zwar wie das Wetter ist und wo die Stadt Riga liegt, aber wir programmieren etwas was Alexa nicht wissen kann wie zum Beispiel den Speiseplan der Cafeteria der Stormarnschule.
 
 
  ![image](https://user-images.githubusercontent.com/54152589/66549999-c7914280-eb44-11e9-8cff-d657cd61c035.png)
@@ -20,8 +20,8 @@ Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, 
 
 ![image](https://user-images.githubusercontent.com/54152589/66551132-25268e80-eb47-11e9-8282-2829dd8db59a.png)
 
-Wenn man einen neuen Skill entwickelt, muss man dem Skill zunächst einen **Namen geben** und die **Region/Land** auswählen aus der man progrmmiert. Danach wird das Skill Modell ausgesucht, welches man entwickeln möchte.
-Es gibt **vier unterschiedliche Skill Typen/Modelle**, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen.  Das Alexa Skills Kit bietet auch vorgefertigte Modelle  (pre-built Modelle), in denen die möglichen Anforderungen und Äußerungen für Sie vordefiniert sind.Der Smart Home Skill, Flash Briefing Skill und Video Skill sind pre-built Modelle von amazon.
+Wenn man einen neuen Skill entwickelt, muss man dem Skill zunächst einen **Namen geben** und die **Region/Land** auswählen aus der man programmiert. Danach wird das Skill Modell ausgesucht, welches man entwickeln möchte.
+Es gibt **vier unterschiedliche Skill Typen/Modelle**, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen.  Das Alexa Skills Kit bietet auch vorgefertigte Modelle  (pre-built Modelle), in denen die möglichen Anforderungen und Äußerungen für Sie vordefiniert sind. Der Smart Home Skill, Flash Briefing Skill und Video Skill sind pre-built Modelle von amazon.
 Der Smart Home Skill zum Beispiel wird genutzt zur Steuerung von Smart Home Geräten (Kameras, Leuchten,Smart TVs). Bei dem Smart Home Skills werden Anfragen wie "Alexa, schalte die Wohnzimmerbeleuchtung ein" programmiert.  Wir haben einen Custom Skill genutzt, da man am freiesten mit dem Skill arbeiten kann dadurch, dass es kein vordefiniertes (pre-built) Modell ist, wie die anderen drei Skill Modelle. 
 
 ![image](https://user-images.githubusercontent.com/54152589/66553330-2fe32280-eb4b-11e9-8d38-a4b53263f510.png)
@@ -112,7 +112,7 @@ https://skillinator.io/
 Die Webseite amazon aws wird zumal von Amazon bereitgestellt.
 ![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png) 
 
-Der übersetzte/generierte COde wird nun **in** die serverlose AWS Lambda **Funktion** in den leeren Funktionscode **eingefügt.**
+Der übersetzte/generierte Code wird nun **in** die serverlose AWS Lambda **Funktion** in den leeren Funktionscode **eingefügt.**
 
 
 
@@ -165,12 +165,15 @@ Wenn man weiter runter geht im Code sieht man auch die Antwort auf den invokatio
 
 ![image](https://user-images.githubusercontent.com/54152589/66566144-814bdb80-eb64-11e9-9ad0-3cfbef709bf9.png)
 
+```
 ![image](https://user-images.githubusercontent.com/54152589/66566201-9cb6e680-eb64-11e9-8635-992bbfaead2a.png) 
-
+```
 Im folgenden haben wir im Code die Antworten auf unseren gestellten Fragen ausgebessert und ein bisschen komplexer gemacht, damit am Ende ein richtiges Gespräch zwischen dem Nutzer und dem Cafe Speise entsteht.
 Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen gaben, sondern dass wir den Speiseplan von der Stormarnschule Webseite abgelesen wird.
 
+```
 ![image](https://user-images.githubusercontent.com/54152589/67042474-40396580-f128-11e9-8c4a-feb41e37e784.png)
+```
 
 ```
  if (player1.visible===true) {
