@@ -186,6 +186,9 @@ Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestell
 ***
 ![image](https://user-images.githubusercontent.com/54152589/67042474-40396580-f128-11e9-8c4a-feb41e37e784.png)
 ***
+***
+![image](https://user-images.githubusercontent.com/54152589/67117128-2eb49400-f1e2-11e9-915f-4be9d9b7b5ad.png)
+***
 ```
  if (player1.visible===true) {
     if (mousePressedOver(playerselect11)) {
