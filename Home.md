@@ -127,8 +127,9 @@ Der übersetzte/generierte Code wird nun **in** die serverlose AWS Lambda **Funk
 Damit die AWS Funktion und die Alexa Skill Kit Console miteinander kommunizieren können muss die **Qualifikations ID** der Alexa Skill Kit Console in die AWS Funktion eingefügt werden.  
 
 Die Qualifikations ID findet man unter Bereich des Endpoints.
+***
 ![image](https://user-images.githubusercontent.com/54152589/66564350-15677400-eb60-11e9-8ba6-e97226498442.png) 
-
+***
 Nachdem die Qualifikations ID und der Funktionscode eingesetzt wurde kann die Funktion gespeichert werden. 
 
 ## **3.**
@@ -163,8 +164,9 @@ Als nächstes kann das Modell unter **"Test"**ausprobiert werden. Dabei wird der
 Der Aufrufname hat uns länger beschäft und wir fanden ihn sehr interessant also sind wir dem Invocation Code auf die Schliche gekommen
 
 Als erstes taucht der Invocation Name nach der Genration des Jason Editor in die Lambda Funktion auf. Die Webseite erkennt beim Übersetzen des Codes den Invocation Name und die Anzahl der Intents.
+***
 ![image](https://user-images.githubusercontent.com/54152589/66566028-38942280-eb64-11e9-8c02-fb8cf4e8c45b.png)
-
+***
 Der übersetzte und eingesetzte Code in die AWS Funktion hat den invocation name auch im code .
 ```
 cafe speisen
