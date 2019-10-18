@@ -10,84 +10,87 @@
 ## Vorwort
 Als wir uns überlegen sollten, was für ein Projekt wir dieses Halbjahr in Informatik bearbeiten wollten, hatten wir zunächst die Idee einer Spracherkennung. Da wir beide nicht sehr viel Ahnung über Spracherkennung hatten und keine Vorstellung darüber hatten wie wir dies realisieren können, haben wir weitere Recherchen unternommen. In unseren Recherchen sind wir auf mehrere Möglichkeiten gestoßen eine Spracherkennung zu bauen und zu programmieren. Wir haben uns zuletzt dafür entschieden den von Amazon bereitgestellten Alexa Skill Kit zu nutzen um eine Spracherkennung zu bauen. Genau genommen bauen wir keine Spracherkennung, sondern wir nutzen die von Amazon bereitgestellte Spracherkennung und programmieren dazu unseren eigenen Alexa Skill. Wir nutzen Alexa, aber bauen uns unsere eigene Funktion. Alexa weiß zwar wie das Wetter ist und wo die Stadt Riga liegt, aber wir programmieren etwas was Alexa nicht wissen kann wie zum Beispiel den Speiseplan der Cafeteria der Stormarnschule.
 
-
+***
  ![image](https://user-images.githubusercontent.com/54152589/66549999-c7914280-eb44-11e9-8cff-d657cd61c035.png)
-
+***
 ## Einführung
 
 ## Durchführung
 Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, benötigt man zunächst einen Amazon Developer Account. Auf diesem Account kann man auf der eigenen Amazon Developer Console zu dem Alexa Skill Kit gelangen, um dort einen **neuen Skill zu entwickeln**. 
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66551132-25268e80-eb47-11e9-8282-2829dd8db59a.png)
-
+***
 Wenn man einen neuen Skill entwickelt, muss man dem Skill zunächst einen **Namen geben** und die **Region/Land** auswählen aus der man programmiert. Danach wird das Skill Modell ausgesucht, welches man entwickeln möchte.
 Es gibt **vier unterschiedliche Skill Typen/Modelle**, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen.  Das Alexa Skills Kit bietet auch vorgefertigte Modelle  (pre-built Modelle), in denen die möglichen Anforderungen und Äußerungen für Sie vordefiniert sind. Der Smart Home Skill, Flash Briefing Skill und Video Skill sind pre-built Modelle von amazon.
 Der Smart Home Skill zum Beispiel wird genutzt zur Steuerung von Smart Home Geräten (Kameras, Leuchten,Smart TVs). Bei dem Smart Home Skills werden Anfragen wie "Alexa, schalte die Wohnzimmerbeleuchtung ein" programmiert.  Wir haben einen Custom Skill genutzt, da man am freiesten mit dem Skill arbeiten kann dadurch, dass es kein vordefiniertes (pre-built) Modell ist, wie die anderen drei Skill Modelle. 
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66553330-2fe32280-eb4b-11e9-8d38-a4b53263f510.png)
-
+***
 Neben der Auswahl eines Skill Modells muss auch der **Endpoint** verwaltet werden.
 Ein Endpoint ist ein Kommunikationsendpunkt/Kommunikationsnetzknoten. Es ist eine Schnittstelle, die von einer kommunizierenden Partei oder von einem Kommunikationskanal offengelegt wird. (Sie können eine benutzerdefinierte Skill für Alexa erstellen, indem Sie einen Webservice implementieren, der Anfragen von Alexa entgegennimmt und Antworten an den Alexa-Service in der Cloud sendet. Sie können Ihren Webservice mit jeder beliebigen Programmiersprache erstellen, sofern der Service die folgenden Anforderungen erfüllt.Diese Anforderungen gelten nur für Fähigkeiten, die einen benutzerdefinierten Webservice verwenden. Alternativ können Sie Ihre Fähigkeiten als AWS Lambda-Funktion mit AWS Lambda von Amazon Web Services umsetzen.)
 
 Das Alexa Skill Kit gehört zu einen der öffentlichen Webservices von Amazon. Ein weiterer Webservice von Amazon ist der AWS Webservice, der als AWS Lambda Funktion als Endpoint bereitgestellt werden kann. Der Endpoint wird am Ende eine Rolle spielen, wenn man den Skill ferig gebaut hat und als Spracherkennung testen möchte.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66553423-61f48480-eb4b-11e9-98e3-850e93be51e6.png)
-
+***
 Jetzt kommt es zum **bauen des eigenen Skills** mithilfe des Alexa Skill Kits.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66555037-4b036180-eb4e-11e9-9a1b-a51f4b61f354.png)
-
+***
 Es braucht nur **vier Schritte** zur Erstellen eines Alexa Skills. Zuerst wird der Aufrufname (Invocation Name) erstellt. Den Namen kann man sich selbst aussuchen und wird später genutzt zum Aufrufen deines Skills. So wie z.B **Alexa**, sag mir...
 Unser Aufrufname heißt **cafe speise**, was gibt es morgen ...
+***
 ![image](https://user-images.githubusercontent.com/54152589/66555638-4be8c300-eb4f-11e9-8fe7-552670399a4b.png)
-
+***
 Als nächstes muss man Intents erstellen. Ein **Intent** ist eine **Absicht** und stellt eine Aktion dar, die die gesprochene Anforderung eines Benutzers erfüllt. Unser intent sollte die Frage beantworten, was es zum Essen in der Cafeteria gibt. Daher gaben wir dem Intent den namen Cafespeise. 
+***
 ![image](https://user-images.githubusercontent.com/54152589/66556253-2c9e6580-eb50-11e9-93b3-581717ca75f0.png)
-
+***
 Anschließend müssen mögliche **Fragen formuliert** werden, die der Benutzer stellen könnte. Aber aufpassen, da alle Fragen die in den Intents beschrieben werden nur die eine gestellte Frage /Absicht beantworten soll. Intents können optional Argumente haben, die als Slots bezeichnet werden. Slots könnten bei unserem Beispiel zum Beispiel die Wochentage sein oder die Uhrzeit. Wir haben die Slots aber zuerst einmal weggelassen. Die Beispielaussagen sind eine Reihe von wahrscheinlich gesprochenen Phrasen, die den Absichten zugeordnet sind.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66556390-6b342000-eb50-11e9-9bd9-6e7b6f10bb1b.png)
-
+***
 Nachdem der Invocation Name und die Intents erstellt worden sind, kann man zum dritten Schritt kommen und das **Modell bauen** lassen. Dies kann einige Zeit dauern.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66556623-e564a480-eb50-11e9-9104-e5bd0a816565.png)
-
+***
 
 Man kann jeder Zeit auf die **Hauptkonsole** zurückgreifen, um die Fortschritte zu beobachten. Es wird automatisch grün abgehakt, wenn man einen Schritt fertig gestellt hat.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66556680-fe6d5580-eb50-11e9-917b-8cd099c8952a.png)
-
+***
 Der **Jason Editor** zeigt die vorherig gemachten Schritte in Form von Code wieder. Wir haben selber einige Veränderungen im Jason Editor vorgenommen anstatt der vorgegebenen Einstellungen und gesehen, dass es kein Unterschied macht im Code zu arbeiten und Veränderungen vorzunehmen oder in den vorgegeben gut bildlich dargestellten Einstellungen.
+***
 ![image](https://user-images.githubusercontent.com/54152589/66560564-f95fd480-eb57-11e9-9b04-2f4332ccf764.png)
-
+***
 Zum Schluss muss nur noch der Endpoint verwaltet werden. Endpunkte sorgen für eine kontrollierte Kopplung zweier Systeme. In einen Endpunkt stellt ein System in einem Netzwerk (z.B Internet) seine Dienste zur Verfügung. Mithilfe von vielen verschiedenen Videos auf youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen **AWS Account erstellen**.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66559713-21e6cf00-eb56-11e9-8f1a-3ab24e237808.png)
-
+***
 Anschließend loggen wir uns ein und **suchen den Lambda AWS Webservice aus**, von wo wir eine Funktion erstellen können.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66559899-86a22980-eb56-11e9-8a63-9500cf2074bf.png)
-
+***
 Als nächstes erstellen wir uns eine neue Funktion.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66559961-a9344280-eb56-11e9-9c04-c838157a7f0c.png)
-
+***
 Man kann aus unterschiedlichen **Funktionen wählen** .  Wir haben uns für die Amazon Infrastruktur für das hosten unseres Skills genutzt, um nicht selbst einen Server mit NodeJS (Node Java Script) einrichten zu müssen, sowie Endpunkte konfigurieren zu müssen. NodeJs ist eine Laufzeitumgebung für JavaScript.(Der serverlose ist am besten, da wir zum**** einen keinen Server**** haben und zum anderen da es eine serverlose alexa skill kit funktion gibt.) Ein Blueprint hätte man auch nehmen können, aber es gab leider keinen Alexa skill kit blueprint, wie wir es in einen der Videos gesehen haben. Zuletzt gäbe es noch Funktionen ohne Vorgabe, aber diese müsste man von null selber programmieren und einrichten.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66560060-e567a300-eb56-11e9-8cfc-c1c3f7cc99ff.png)
-
+***
 Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren Projektnamen zugeteilt und danach bereitgestellt (**deployed**). Das Bereitstellen kann einige Minuten dauern.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66560160-147e1480-eb57-11e9-9c61-5c47ba07a23a.png)
-
-
+***
+***
 ![image](https://user-images.githubusercontent.com/54152589/66560356-89e9e500-eb57-11e9-8d41-55e6f75e0ed4.png)
-
+***
 An dem Screenshot kann man die **Funktion des Endpoints** graphisch gut darstellen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server. 
 
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
-
+***
 Danach passieren nur noch 3 Sachen:
 1. der Code des Jason Editors wird in die AWS Funktion eingesetzt
 2. die Quaifikations ID wird in AWS eingesetzt (somit kennt AWS den Alexa Skill Kit Console)
@@ -99,19 +102,20 @@ Danach passieren nur noch 3 Sachen:
 
 Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Der initiate **Funktionscode** bietet ein Gerüst in welchem man seinen Skill aufbauen kann. Amazon stellt einen Generator zur Verfügung(https://s3.amazonaws.com/webappvui/skillcode/v2/index.html) mit den sich ein weitaus spezifischeres Gerüst erstellen lässt. Wir nutzen diesen, um den initiaten Code zu ersetzen. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funktionscode. 
 Stattdessen **löschen** wir den **Funktionscode** unserer AWS LAmbda Funktion und ersetzen den Code mit dem Code aus dem Jason Editor aus der Amazon developer console.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png) 
-
+***
 Wir gehen zurück in den Alexa Skill Kit und **kopieren**den Code des **Jason Editor**s.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66563169-7ccff480-eb5d-11e9-8559-893261e94746.png) 
-
+***
 Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der Webseite **amazon aws eingesetzt** und übersetzt. https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
 Dabei ist es wichtig die richtige Webseite zu nehmen ansonsten kann es am Ende nicht funktionieren. Zuerst haben wir die Webseite skillinator genommen, welche aber den Code aus dem Jason Editor nicht richtig übersetzt hat.
 https://skillinator.io/
 Die Webseite amazon aws wird zumal von Amazon bereitgestellt.
+***
 ![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png) 
-
+***
 Der übersetzte/generierte Code wird nun **in** die serverlose AWS Lambda **Funktion** in den leeren Funktionscode **eingefügt.**
 
 
@@ -134,22 +138,25 @@ Wenn der kopierte Link von der AWS Funktion als Endpoint in den Alexa Skill Kit 
 Link kopieren.
 
 In den Endpoint in der Alexa Skill Kit Console einsetzen und **endpoint speichern**.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/67042108-76c2b080-f127-11e9-8afb-ecf93dcb86ed.png) 
-
+***
+***
 ![image](https://user-images.githubusercontent.com/54152589/67042196-a83b7c00-f127-11e9-851a-805864f899d7.png) 
+***
 
-
-Zuletzt kann das **Model** neu ge**laden** und gebaut werden.
+Zuletzt kann das **Model** neu **geladen** und gebaut werden.
+***
 ![image](https://user-images.githubusercontent.com/54152589/66564647-c968ff00-eb60-11e9-87b0-f5faead25a6c.png) 
-
+***
 Auf der Hauptkonsole kann man sehen, dass alle vier Schritte beendet und abgehakt sind.
+***
 ![image](https://user-images.githubusercontent.com/54152589/66563770-ccfb8680-eb5e-11e9-90d4-28218cb052c0.png) 
-
+***
 Als nächstes kann das Modell unter **"Test"**ausprobiert werden. Dabei wird der Invocation Name (Aufrufname) eingetragen(oder ausgesprochen wenn Mikrofon vorhanden) Wenn alles richtig gemacht wurde, gibt es eine kurze Antwort und der Programmiercode wird angezeigt. In dem Code können weitere Veränderungen vorgenommen werden, wie z.B die Fragen und Antworten.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66565905-e94df200-eb63-11e9-914a-9e0f133a822c.png)
-
+***
 
 ### Der Invocation Name : cafe speise 
 
@@ -162,20 +169,21 @@ Der übersetzte und eingesetzte Code in die AWS Funktion hat den invocation name
 ```
 cafe speisen
 ``` 
+***
 ![image](https://user-images.githubusercontent.com/54152589/66566089-5d889580-eb64-11e9-8bf1-3f31c0e2d86e.png)
-
+***
 Wenn man weiter runter geht im Code sieht man auch die Antwort auf den invokation name. Dies kann man auch gut in den nächsten graphiken sehen.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/66566144-814bdb80-eb64-11e9-9ad0-3cfbef709bf9.png)
-
-
+***
+***
 ![image](https://user-images.githubusercontent.com/54152589/66566201-9cb6e680-eb64-11e9-8635-992bbfaead2a.png) 
-
+***
 Im folgenden haben wir im Code die Antworten auf unseren gestellten Fragen ausgebessert und ein bisschen komplexer gemacht, damit am Ende ein richtiges Gespräch zwischen dem Nutzer und dem Cafe Speise entsteht.
 Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen gaben, sondern dass wir den Speiseplan von der Stormarnschule Webseite abgelesen wird.
-
+***
 ![image](https://user-images.githubusercontent.com/54152589/67042474-40396580-f128-11e9-8c4a-feb41e37e784.png)
-
+***
 ```
  if (player1.visible===true) {
     if (mousePressedOver(playerselect11)) {
