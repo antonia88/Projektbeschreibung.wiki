@@ -155,25 +155,26 @@ Als nächstes kann das Modell unter **"Test"**ausprobiert werden. Dabei wird der
 
 Der Aufrufname hat uns länger beschäft und wir fanden ihn sehr interessant also sind wir dem Invocation Code auf die Schliche gekommen
 
-Als erstes taucht der Invocation Name nach der Genration des Jason Editor in die Lambda Funktion auf. Die Webseite erkennt beim Übersetzen des Codes den Invocation Name und die Anzahl der Intents
+Als erstes taucht der Invocation Name nach der Genration des Jason Editor in die Lambda Funktion auf. Die Webseite erkennt beim Übersetzen des Codes den Invocation Name und die Anzahl der Intents.
 ![image](https://user-images.githubusercontent.com/54152589/66566028-38942280-eb64-11e9-8c02-fb8cf4e8c45b.png)
 
 Der übersetzte und eingesetzte Code in die AWS Funktion hat den invocation name auch im code .
+```
+cafe speisen
+``` 
 ![image](https://user-images.githubusercontent.com/54152589/66566089-5d889580-eb64-11e9-8bf1-3f31c0e2d86e.png)
 
 Wenn man weiter runter geht im Code sieht man auch die Antwort auf den invokation name. Dies kann man auch gut in den nächsten graphiken sehen.
 
 ![image](https://user-images.githubusercontent.com/54152589/66566144-814bdb80-eb64-11e9-9ad0-3cfbef709bf9.png)
 
-```
+
 ![image](https://user-images.githubusercontent.com/54152589/66566201-9cb6e680-eb64-11e9-8635-992bbfaead2a.png) 
-```
+
 Im folgenden haben wir im Code die Antworten auf unseren gestellten Fragen ausgebessert und ein bisschen komplexer gemacht, damit am Ende ein richtiges Gespräch zwischen dem Nutzer und dem Cafe Speise entsteht.
 Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen gaben, sondern dass wir den Speiseplan von der Stormarnschule Webseite abgelesen wird.
 
-```
 ![image](https://user-images.githubusercontent.com/54152589/67042474-40396580-f128-11e9-8c4a-feb41e37e784.png)
-```
 
 ```
  if (player1.visible===true) {
