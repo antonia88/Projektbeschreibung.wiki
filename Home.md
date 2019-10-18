@@ -112,7 +112,7 @@ Wir gehen zurück in den Alexa Skill Kit und **kopieren**den Code des **Jason Ed
 Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der Webseite **amazon aws eingesetzt** und übersetzt. https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
 Dabei ist es wichtig die richtige Webseite zu nehmen ansonsten kann es am Ende nicht funktionieren. Zuerst haben wir die Webseite skillinator genommen, welche aber den Code aus dem Jason Editor nicht richtig übersetzt hat.
 https://skillinator.io/
-Die Webseite amazon aws wird zumal von Amazon bereitgestellt.
+Die Webseite amazon aws wird zumal von Amazon bereitgestellt. Der JSon Code wird in ambda verständliche Sprache also in NodeJS (Node Java Script) übersetzt. Der NodeJS Code wird anschließend kopiert und in die AWS Lambda Funktion eingesetzt.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png) 
 ***
