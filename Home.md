@@ -190,9 +190,21 @@ Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestell
 ![image](https://user-images.githubusercontent.com/54152589/67117128-2eb49400-f1e2-11e9-915f-4be9d9b7b5ad.png)
 ***
 ```
- if (player1.visible===true) {
-    if (mousePressedOver(playerselect11)) {
-      nini.setAnimation("elk");
-    }
+  handle(handlerInput) {
+        const responseBuilder = handlerInput.responseBuilder;
+
+        let say = 'Willkomen zu deinem Stundenplan. ' + ' Wie kann ich behilflich sein? ' + invocationName + ' ! Sag Hilfe um mehr zu erfahren';
+
+        let skillTitle = capitalize(invocationName);
+
+
+        return responseBuilder
+            .speak(say)
+            .reprompt('try again, ' + say)
+            .withStandardCard('Welcome!', 
+              'Hello!\nThis is a card for your skill, ' + skillTitle,
+               welcomeCardImg.smallImageUrl, welcomeCardImg.largeImageUrl)
+            .getResponse();
+    },
     BEispiel für Code...
 ```
