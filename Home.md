@@ -206,5 +206,27 @@ Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestell
                welcomeCardImg.smallImageUrl, welcomeCardImg.largeImageUrl)
             .getResponse();
     },
-    BEispiel für Code...
+    
+```
+```
+function leseSpeiseplan(tag){
+var request = new XMLHttpRequest();
+request.open("GET",
+"https://www.stormarnschule.de/aktuelles/speiseplan", false); request.send(); var el = document.createElement( 'html' ); el.innerHTML = request.response; var a; if(tag == "Montag") { a = el.getElementsByTagName('p')[2].innerText;
+}
+else if (tag == "Dienstag"){
+a = el.getElementsByTagName('p')[5].innerText;
+}
+else if (tag == "Mittwoch"){
+a = el.getElementsByTagName('p')[8].innerText;
+}
+else if (tag == "Donnerstag"){
+a = el.getElementsByTagName('p')[11].innerText;
+}
+else if (tag == "Freitag"){
+a = el.getElementsByTagName('p')[14].innerText;
+}
+
+return a;
+}
 ```
