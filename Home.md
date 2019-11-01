@@ -352,5 +352,9 @@ Die Funktion (leseSpeiseplan) funktionierte nur mit dem HTML Parser Modul von No
 ***
 Der Alexa Cafeteria Speiseplan mit dem Invocation Name stormarn speise ist unser fertiger Alexa Skill. Mithilfe von einer Spracherkennungssoftware von Amazon kann man Alexa nach dem Speiseplan der Cafeteria von Montag bis Sonntag fragen. 
 
+##Das Testen des Skills auf anderen Geräten
+
+
+
 https://www.pluralsight.com/guides/amazon-alexa-skill-tutorial
 https://developer.amazon.com/de/docs/devconsole/test-your-skill.html#ways-to-test-an-alexa-skill
