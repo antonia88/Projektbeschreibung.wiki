@@ -1,4 +1,4 @@
-# Bedienungsanleitung - einen eigenen Alexa skill programmieren- der Cafeteriaspeiseplan
+# Bedienungsanleitung - Programmierung eines eigenen Alexa Skills - Cafeteriaspeiseplan
   Charlotte Arens & Antonia Pieper
   12g
 
