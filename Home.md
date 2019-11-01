@@ -344,6 +344,9 @@ Unsere neu erstellte Funktion (leseSpeiseplan), die den Stundenplan von der Stor
 3. Der Umweg des Herunterladen des NodeJS auf den Computer
 Die Funktion (leseSpeiseplan) funktionierte nur mit dem HTML Parser Modul von NodeJS, weshalb wir daher NodeJS heruntergeladen haben und dazu den HTML Parser Modul. Wir wussten nicht ob man auch ein Node JS Modul in AWS LAmbda hinzufügen konnten. Im Internet sind wir nur auf die Weise gestoßen Node JS herunterzuladen.
 
+4. Fehlermeldungen
+Natürlich hat unsere Funktion nicht beim ersten Mal schon funktioniert. Nach vielen Versuchen und Anläufen hat er uns endlich mal keine Fehlermeldung gezeigt. Zum Ende hin haben wir herausgefunden, wo wir die Gründe der Fehlermeldung auf AWS Lambda nachschauen können. screenshot!
+
 # Ergebnis
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68023559-c8cb1080-fca7-11e9-9418-21628e3a968d.png)
@@ -353,8 +356,3 @@ Die Funktion (leseSpeiseplan) funktionierte nur mit dem HTML Parser Modul von No
 Der Alexa Cafeteria Speiseplan mit dem Invocation Name stormarn speise ist unser fertiger Alexa Skill. Mithilfe von einer Spracherkennungssoftware von Amazon kann man Alexa nach dem Speiseplan der Cafeteria von Montag bis Sonntag fragen. 
 
 ##Das Testen des Skills auf anderen Geräten
-
-
-
-https://www.pluralsight.com/guides/amazon-alexa-skill-tutorial
-https://developer.amazon.com/de/docs/devconsole/test-your-skill.html#ways-to-test-an-alexa-skill
