@@ -341,4 +341,8 @@ Diese Funktion haben wir dann gespeichert. Als nächstes wollten wir ausprobiere
 3.) Funktion funktioniert nicht in AWS sondern nur wenn hochgeladen im Zip ordner - nodejs. 
 
 # Ergebnis
-
+***
+![image](https://user-images.githubusercontent.com/54152589/68023559-c8cb1080-fca7-11e9-9418-21628e3a968d.png)
+***
+![image](https://user-images.githubusercontent.com/54152589/68023590-dda7a400-fca7-11e9-9c5b-4c2c3355cb2b.png)
+***
