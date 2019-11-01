@@ -14,7 +14,7 @@ Als wir uns überlegen sollten, was für ein Projekt wir dieses Halbjahr in Info
 ***
  ![image](https://user-images.githubusercontent.com/54152589/66549999-c7914280-eb44-11e9-8cff-d657cd61c035.png)
 ***
-## Einführung
+
 
 ## Durchführung
 Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, benötigt man zunächst einen Amazon Developer Account. Auf diesem Account kann man auf der eigenen Amazon Developer Console zu dem Alexa Skill Kit gelangen, um dort einen **neuen Skill zu entwickeln**. 
