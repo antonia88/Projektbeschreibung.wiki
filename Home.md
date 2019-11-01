@@ -214,9 +214,12 @@ Zusammengefasst haben wir jetzt einen Skill bei Amazon Alexa mithilfe des Alexa 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68012889-a9be8580-fc8b-11e9-8570-27961106afd9.png)
 ***
+
+# Ablesen des Speiseplans von der Stormarnschule-Webseite
+
 Wir haben uns entschieden nochmal ein Alexa Skill zu bauen, aber diesmal mit Slots. Was bedeutet dass wir die Frage stellen : "Was gibt es am (Tag) zu essen in der Cafeteria?"
 Den (Tag) definieren wir uns unter den Slots als Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag und Sonntag. Jetzt können wir nicht nur die Frage stellen was gibt es morgen zu essen, sondern wir können es auf jeden Tag definieren.
-Da sich der Cafeteria Speiseplan jedoch jede Woche aktualisiert, hatten wir die Idee den Speiseplan von der stormarnschule.de Webseite ablesen zu lassen. Somit ist er immer aktuell. Zuvor haben wir die NodeJs console auf AWS (Lambda-Funktion-bearbeten) um Veränderungen am Code vorzunehmen. Wir haben ganz zu Anfang den übersetzten Jason Code in die AWS Funktion eingesetzt. Von dort konnten wir die Antworten definieren zu der Frage was gibt es morgen zu essen?. Siehe Beispiel aus unserer Stundenplan Funktion.(Antwort auf - stunden und plan; Antwort auf- Hilfe; Antwort auf - wie ist mein Stundenplan morgen)
+Da sich der Cafeteria Speiseplan jedoch jede Woche aktualisiert, hatten wir die Idee den Speiseplan von der stormarnschule.de Webseite ablesen zu lassen. Somit ist er immer aktuell. Zuvor haben wir die NodeJs console auf AWS (Lambda-Funktion-bearbeten) um Veränderungen am Code vorzunehmen.  Von dort konnten wir die Antworten definieren zu der Frage was gibt es morgen zu essen?. Siehe Beispiel aus unserer Stundenplan Funktion.(Antwort auf - stunden und plan; Antwort auf- Hilfe; Antwort auf - wie ist mein Stundenplan morgen)
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68013273-c3140180-fc8c-11e9-811b-8bf1ab05ff1f.png)
 ***
@@ -261,6 +264,7 @@ Wir benötigen aber nicht alle Daten der Stormarnschule-Webseite, sondern nur ei
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68016861-ba73f900-fc95-11e9-9a78-6a2dd681f1b3.png)
 ***
+
 Zunächst haben wir ein Video auf Youtube gefunden (https://www.youtube.com/watch?v=rKbc6voQnHw) , wo ein Programmierer nicht in der NodeJs console auf der Webseite AWS Lambda gearbeitet hat, sondern sich Node Js heruntergeladen hat. In seinen Videos erklärt er wie die Programmiersprache NodeJs funktioniert und wie man mit Node JS einen Alexa Skill baut. Zudem erklärt er, dass es auch Node JS Module gibt, die von Programmierern überall auf der Welt programmiert werden. In Node Modules werden Funktionen zusammengefasst und definiert und danach für alle veröffentlicht. BSP: Atom ordner stormarn speise !!!! Screenshot..
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68019009-daf28200-fc9a-11e9-8dff-8780cd55229c.png)
@@ -324,7 +328,7 @@ Dort gibt der Code an, was er antworten soll. Zunächst prüft der Code nach dem
           paragraphs = "an diesem Tag kein Essen in der Cafeteria";
           }
 ```
-
+Diese Funktion haben wir dann gespeichert. Als nächstes wollten wir ausprobieren, ob unsere neu bearbeitete Funktion funktioniert. Wir haben unsere Funktion wieder einmal in einen Zip-komprimierten Ordner umgewandelt, damit dieser auf AWS hochgeladen werden kann. Wenn dieser hochgeladen wurde und die Funktion in AWS gespeichert wurde, kann der Skill in der Amazon Developer Console getestet werden.
 
 
 
@@ -335,3 +339,6 @@ Dort gibt der Code an, was er antworten soll. Zunächst prüft der Code nach dem
 1.) help intent
 2.) Montag vom Speiseplan funktioniert nicht bzw. & kann Alexa nicht lesen und bricht ab, aber dienstag funktioniert...
 3.) Funktion funktioniert nicht in AWS sondern nur wenn hochgeladen im Zip ordner - nodejs. 
+
+# Ergebnis
+
