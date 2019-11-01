@@ -219,8 +219,11 @@ Da sich der Cafeteria Speiseplan jedoch jede Woche aktualisiert, hatten wir die 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68013273-c3140180-fc8c-11e9-811b-8bf1ab05ff1f.png)
 ***
- All diese Antworten haben wir im Code (AWS Lambda Funktion NodeJS Console) programmiert. Jetzt haben wir also einen ganz neuen Alexa Skill mit slots für die Wochentage gebaut. ****Screenshot?**** 
-
+ All diese Antworten haben wir im Code (AWS Lambda Funktion NodeJS Console) programmiert. Jetzt haben wir also einen ganz neuen Alexa Skill mit slots für die Wochentage gebaut. 
+***
+![image](https://user-images.githubusercontent.com/54152589/68016694-610bca00-fc95-11e9-98be-f4ef8c346959.png)
+![image](https://user-images.githubusercontent.com/54152589/68016735-754fc700-fc95-11e9-8e2c-56b8aa39bc07.png)
+***
 Als nächstes bauen wir eine eigene Funktion, die auf den Server zugreift, wo die Stormarnschul-Webseite (gespeichert)/liegt ist. Und von dieser Webseite wird nur der Cafeteria Speiseplan gebraucht und vorgelesen werden. Wie machen wir das jetzt? Bei unseren Recherchen sind wir zunächst auf eine Website gekommen, die erklärt wie Server und Computer interagieren und wie es zustande kommt, dass eine Webseite aufgerufen wird.(https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works).
 Bei den Recherchen haben wir herausgefunden, dass wir ein http request brauchen. Denn der Webserver verarbeitet die Informationen und sendet einen HTTP-Statuscode. Bei erfolgreicher Anforderung sendet der Server ein Datenpaket mit allen für die Seite erforderlichen Informationen an den Webbrowser. Wir versuchen also einen Datenaustausch mithilfe von http zu machen.
 Webseiten bestehen im Allgemeinen aus HTML-, CSS- und JavaScript-Dateien, deren Codezeilen detaillierte Informationen darüber enthalten, wie die Webseite dargestellt werden soll. Während HTML-Dokumente die Struktur und Kontrolle einer Webseite definieren, werden die Designinformationen in Cascading Style Sheets (CSS-Dateien) angegeben. Elemente, die die Benutzerinteraktion auf der Webseite unterstützen, werden in der Regel mit JavaScript implementiert. Die Rendering-Engine des Webbrowsers bestimmt, wie der Code interpretiert wird. Je nach verwendetem Webbrowser können Webseiten ein anderes Erscheinungsbild haben. (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/)
