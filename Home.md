@@ -225,8 +225,34 @@ Da sich der Cafeteria Speiseplan jedoch jede Woche aktualisiert, hatten wir die 
 ![image](https://user-images.githubusercontent.com/54152589/68016694-610bca00-fc95-11e9-98be-f4ef8c346959.png)
 ![image](https://user-images.githubusercontent.com/54152589/68016735-754fc700-fc95-11e9-8e2c-56b8aa39bc07.png)
 ***
+##FUNKTION
+
+``` 
+function leseSpeiseplan(tag){
+var request = new XMLHttpRequest();
+request.open("GET",
+"https://www.stormarnschule.de/aktuelles/speiseplan", false); request.send(); var el = document.createElement( 'html' ); el.innerHTML = request.response; var a; if(tag == "Montag") { a = el.getElementsByTagName('p')[2].innerText;
+}
+else if (tag == "Dienstag"){
+a = el.getElementsByTagName('p')[5].innerText;
+}
+else if (tag == "Mittwoch"){
+a = el.getElementsByTagName('p')[8].innerText;
+}
+else if (tag == "Donnerstag"){
+a = el.getElementsByTagName('p')[11].innerText;
+}
+else if (tag == "Freitag"){
+a = el.getElementsByTagName('p')[14].innerText;
+}
+
+return a;
+}
+
+```
 Als nächstes bauen wir eine eigene Funktion, die auf den Server zugreift, wo die Stormarnschul-Webseite (gespeichert)/liegt ist. Und von dieser Webseite wird nur der Cafeteria Speiseplan gebraucht und vorgelesen werden. Wie machen wir das jetzt? Bei unseren Recherchen sind wir zunächst auf eine Website gekommen, die erklärt wie Server und Computer interagieren und wie es zustande kommt, dass eine Webseite aufgerufen wird.(https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works).
 Bei den Recherchen haben wir herausgefunden, dass wir ein http request brauchen. Denn der Webserver verarbeitet die Informationen und sendet einen HTTP-Statuscode. Bei erfolgreicher Anforderung sendet der Server ein Datenpaket mit allen für die Seite erforderlichen Informationen an den Webbrowser. Wir versuchen also einen Datenaustausch mithilfe von http zu machen.
+
 Webseiten bestehen im Allgemeinen aus HTML-, CSS- und JavaScript-Dateien, deren Codezeilen detaillierte Informationen darüber enthalten, wie die Webseite dargestellt werden soll. Während HTML-Dokumente die Struktur und Kontrolle einer Webseite definieren, werden die Designinformationen in Cascading Style Sheets (CSS-Dateien) angegeben. Elemente, die die Benutzerinteraktion auf der Webseite unterstützen, werden in der Regel mit JavaScript implementiert. Die Rendering-Engine des Webbrowsers bestimmt, wie der Code interpretiert wird. Je nach verwendetem Webbrowser können Webseiten ein anderes Erscheinungsbild haben. (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/)
 
  (Die Daten die dabei angefordert werden sind HTML Dateien. Die Hypertext Markup Language, abgekürzt HTML, ist eine textbasierte Auszeichnungssprache zur Strukturierung elektronischer Dokumente wie Texte mit Hyperlinks, Bildern und anderen Inhalten. HTML und CSS wird genutzt um Webseiten zu strukturieren und zu gestalten.) (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/). 
@@ -253,32 +279,57 @@ Um sicher zu gehen, dass wir das neueste Modell haben oder wenn wir Node JS aktu
 Jetzt haben wir NodeJS heruntergeladen. Wir wollen aber nicht einen ganzen neuen Alexa Skill programmieren, sondern den neu programmierten Alexa skill mit slots. Dafür benötigen wir den Node JS Code des Skills von der AWS Webseite. Wir öffnen die AWS Lambda gehen auf Funktionen und suchen uns die serverless-alexa-skill-kit... funktion aus. Anschließend gehen wir auf Exportfunktion und klicken auf Bereitstellungspaket herunterladen. Der Code wird in Form eines Downloads heruntergeladen. In den Downloads wird dann die serverless-alexa-skill-kit kopiert und in einen neu erstellten Order eingefügt. Das Paket wird anschließend noch gezippt. (ZIP- kompromierter Ordner). Der ZIP-kompromierte Ordner wird später wichtig, wenn der NodeJs Code wieder zu AWS Lambda hochgeladen werden. Jetzt haben wir ein Ordner namens Code welches Node.js, node module, node parser html modul, NodeJS Code vom Alexa Skill beeinhaltet.
 => Jetzt kann mit dem Programm Atom der Ordner Code geöffnet werden und wir können am Computer unser Projekt fortführen.
 
-
-
-
-´´´
-function leseSpeiseplan(tag){
-var request = new XMLHttpRequest();
-request.open("GET",
-"https://www.stormarnschule.de/aktuelles/speiseplan", false); request.send(); var el = document.createElement( 'html' ); el.innerHTML = request.response; var a; if(tag == "Montag") { a = el.getElementsByTagName('p')[2].innerText;
-}
-else if (tag == "Dienstag"){
-a = el.getElementsByTagName('p')[5].innerText;
-}
-else if (tag == "Mittwoch"){
-a = el.getElementsByTagName('p')[8].innerText;
-}
-else if (tag == "Donnerstag"){
-a = el.getElementsByTagName('p')[11].innerText;
-}
-else if (tag == "Freitag"){
-a = el.getElementsByTagName('p')[14].innerText;
-}
-
-return a;
-}
+Jetzt können wir unsere Funktion schreiben.
+Die erste und zweite Zeile waren schon vorgegeben. Die erste Zeile sagt soviel aus wie, dass Alexa mit eingebunden ist und benötigt wird, die zweite Zeile sagt, dass die http von unsere Webseite stormarnschule.de benötigt wird und zuletzt wird noch das Node Modul HTML parser mit eingebunden, welches die zurückkomenden Daten sortiert, sodass nur der Speiseplan übrig bleibt. 
+```
+const Alexa = require("ask-sdk");
+const https = require("https");
+const HTMLParser = require("node-html-parser");
+```
+https://entwickler.de/online/javascript/html-parser-184537.html
+Wenn du Alexa die Frage stellst: " Was gibt es Mittwoch zu essen" , dann springt der Code zum Essen handler.
 
 ```
+const Essen_Handler =  {
+```
+Dort gibt der Code an, was er antworten soll. Zunächst prüft der Code nach dem slotvalue.Tag.herdAs (in diesem Fall Mittwoch). Wenn [if (slotValues.Tag.heardAs)] er Mittwoch verstanden hat, wird gewartet (await) bis die Stormarnschul-Webseite wo der Speiseplan ist, erreicht worden ist und die Informationen mithilfe von const html = HTMLParser.parse(speise); strukturiert und herausgefiltert wurde, indem nur der Mittwoch vorgelesen wird. Falls keine Internetverbindung besteht oder man Mittwoch falsch geschrieben hat, tritt die else Funktion ein und es wird eine andere Antwort herausgegeben. 
+ (else {paragraphs = "an diesem Tag kein Essen in der Cafeteria";})
+```
+  let say = 'Hello from Stormarn Cafeteria. Es gibt ';
+
+   
+
+        if (slotValues.Tag.heardAs) {
+          const speise = await leseSpeiseplan();
+          const html = HTMLParser.parse(speise);
+          const tag = slotValues.Tag.heardAs;
+
+          var paragraphs;
+          if(tag == "montag") {
+          paragraphs = html.querySelectorAll("p")[2].structuredText;
+          }
+          else if (tag == "dienstag"){
+          paragraphs = html.querySelectorAll("p")[5].structuredText;
+          }
+          else if (tag == "mittwoch"){
+          paragraphs = html.querySelectorAll("p")[8].structuredText;
+          }
+          else if (tag == "donnerstag"){
+          paragraphs = html.querySelectorAll("p")[11].structuredText;
+          }
+          else if (tag == "freitag"){
+          paragraphs = html.querySelectorAll("p")[14].structuredText;
+          }
+          else {
+          paragraphs = "an diesem Tag kein Essen in der Cafeteria";
+          }
+```
+
+
+
+
+
+
 ## Schwierigkeiten
 
 1.) help intent
