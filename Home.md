@@ -5,6 +5,7 @@
 * [Vorwort](#Vorwort)
 * [Einführung](#Einführung)
 * [Durchführung](#Durchführung)
+* [Schwierigkeiten](#Schwierigkeiten)
 * [Ergebnis](#Ergebnis)
 
 ## Vorwort
@@ -278,3 +279,8 @@ return a;
 }
 
 ```
+## Schwierigkeiten
+
+1.) help intent
+2.) Montag vom Speiseplan funktioniert nicht bzw. & kann Alexa nicht lesen und bricht ab, aber dienstag funktioniert...
+3.) Funktion funktioniert nicht in AWS sondern nur wenn hochgeladen im Zip ordner - nodejs. 
