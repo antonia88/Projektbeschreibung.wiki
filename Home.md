@@ -209,8 +209,10 @@ Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestell
     },
     
 ```
-Zusammengefasst haben wir jetzt einen Skill bei Amazon Alexa mithilfe des Alexa Skill Kit gebaut. Als Endpoint/Host-Programmierung haben wir wiederum eine von Alexa bereitgestellten Webservices (AWS) benutzt. Nachdem wir unseren Skill in der Console unter Test getestet haben, haben wir weitere Funktionen erstellt um 
-
+Zusammengefasst haben wir jetzt einen Skill bei Amazon Alexa mithilfe des Alexa Skill Kit gebaut. Als Endpoint/Host-Programmierung haben wir wiederum eine von Alexa bereitgestellten Webservices (AWS) benutzt. Nachdem wir unseren Skill in der Console unter Test getestet haben, haben wir weitere Funktionen erstellt um unterschiedliche Funktionen auszuprobieren. 
+***
+![image](https://user-images.githubusercontent.com/54152589/68012889-a9be8580-fc8b-11e9-8570-27961106afd9.png)
+***
 Wir haben uns entschieden nochmal ein Alexa Skill zu bauen, aber diesmal mit Slots. Was bedeutet dass wir die Frage stellen : "Was gibt es am (Tag) zu essen in der Cafeteria?"
 Den (Tag) definieren wir uns unter den Slots als Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag und Sonntag. Jetzt können wir nicht nur die Frage stellen was gibt es morgen zu essen, sondern wir können es auf jeden Tag definieren.
 Da sich der Cafeteria Speiseplan jedoch jede Woche aktualisiert, hatten wir die Idee den Speiseplan von der stormarnschule.de Webseite ablesen zu lassen. Somit ist er immer aktuell. Zuvor haben wir die NodeJs console auf AWS (Lambda-Funktion-bearbeten) um Veränderungen am Code vorzunehmen. Wir haben ganz zu Anfang den übersetzten Jason Code in die AWS Funktion eingesetzt. Von dort konnten wir die Antworten definieren zu der Frage was gibt es morgen zu essen?. Siehe Beispiel aus unserer Stundenplan Funktion.(Antwort auf - stunden und plan; Antwort auf- Hilfe; Antwort auf - was muss ich morgen für die Schule einpacken) All diese Antworten haben wir im Code (AWS Lambda Funktion NodeJS Console) programmiert.
