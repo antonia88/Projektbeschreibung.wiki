@@ -228,11 +228,23 @@ Als nächstes bauen wir eine eigene Funktion, die auf den Server zugreift, wo di
 Bei den Recherchen haben wir herausgefunden, dass wir ein http request brauchen. Denn der Webserver verarbeitet die Informationen und sendet einen HTTP-Statuscode. Bei erfolgreicher Anforderung sendet der Server ein Datenpaket mit allen für die Seite erforderlichen Informationen an den Webbrowser. Wir versuchen also einen Datenaustausch mithilfe von http zu machen.
 Webseiten bestehen im Allgemeinen aus HTML-, CSS- und JavaScript-Dateien, deren Codezeilen detaillierte Informationen darüber enthalten, wie die Webseite dargestellt werden soll. Während HTML-Dokumente die Struktur und Kontrolle einer Webseite definieren, werden die Designinformationen in Cascading Style Sheets (CSS-Dateien) angegeben. Elemente, die die Benutzerinteraktion auf der Webseite unterstützen, werden in der Regel mit JavaScript implementiert. Die Rendering-Engine des Webbrowsers bestimmt, wie der Code interpretiert wird. Je nach verwendetem Webbrowser können Webseiten ein anderes Erscheinungsbild haben. (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/)
 
- (Die Daten die dabei angefordert werden sind HTML Dateien. Die Hypertext Markup Language, abgekürzt HTML, ist eine textbasierte Auszeichnungssprache zur Strukturierung elektronischer Dokumente wie Texte mit Hyperlinks, Bildern und anderen Inhalten. HTML und CSS wird genutzt um Webseiten zu strukturieren und zu gestalten.) 
+ (Die Daten die dabei angefordert werden sind HTML Dateien. Die Hypertext Markup Language, abgekürzt HTML, ist eine textbasierte Auszeichnungssprache zur Strukturierung elektronischer Dokumente wie Texte mit Hyperlinks, Bildern und anderen Inhalten. HTML und CSS wird genutzt um Webseiten zu strukturieren und zu gestalten.) (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/). 
 
-Wir benötigen aber nicht alle Daten der Stormarnschule-Webseite, sondern nur ein Teil und zwar den Speiseplan. (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/). 
-Zunächst sind wir auf ein Video auf Youtube(https://www.youtube.com/watch?v=rKbc6voQnHw), wo ein Programmierer nicht in der NodeJs console auf der Webseite AWS Lambda gearbeitet hat, sondern sich Node Js heruntergeladen hat. In seinen Videos erklärt er wie die Programmiersprache NOdeJs funktioniert und wie man mit NOde JS einen Alexa Skill bauen kann. Diese Videos waren sehr hilfreich, um sich zurechtzufinden.
-Das haben wir auch einmal ausprobiert. (https://www.guru99.com/download-install-node-js.htmljs.html)(https://nodejs.org/de/download/) Wir haben NodeJs heruntergeladen und in unserer Eingabeaufforderung (cmd)/Kommandozeilenbefehle 
+Wir benötigen aber nicht alle Daten der Stormarnschule-Webseite, sondern nur ein Teil und zwar den Speiseplan. 
+***
+![image](https://user-images.githubusercontent.com/54152589/68016861-ba73f900-fc95-11e9-9a78-6a2dd681f1b3.png)
+***
+Zunächst haben wir ein Video auf Youtube gefunden (https://www.youtube.com/watch?v=rKbc6voQnHw) , wo ein Programmierer nicht in der NodeJs console auf der Webseite AWS Lambda gearbeitet hat, sondern sich Node Js heruntergeladen hat. In seinen Videos erklärt er wie die Programmiersprache NodeJs funktioniert und wie man mit Node JS einen Alexa Skill baut. Zudem erklärt er, dass es auch Node JS Module gibt, die von Programmierern überall auf der Welt programmiert werden. In Node Modules werden Funktionen zusammengefasst und definiert und danach für alle veröffentlicht. BSP: Atom ordner stormarn speise !!!! Screenshot..
+Node Module : https://www.w3schools.com/nodejs/nodejs_modules.asp
+Diese Videos waren sehr hilfreich, um sich zurechtzufinden.
+Das haben wir auch einmal ausprobiert. (https://www.guru99.com/download-install-node-js.htmljs.html)(https://nodejs.org/de/download/)
+
+ Wir haben NodeJs heruntergeladen. Danach haben wir unter den Downloads NodeJS in einen Ordner extrahiert und gezippt damit es nicht ein txt. Document, sondern ein Node.js Dokument ist. Ein txt.Dokument ist ein Textprogramm. Wir wollen aber nicht das Node.js ein Textprogramm (wie z.B Word) oder zu einer Datei wird, damit wir in dem Atom ( ist ein Open-Source-Texteditor auf Basis von Electron, der von dem Projekt-Hosting-Dienst GitHub für Windows, macOS und Linux entwickelt wird. Electron besteht aus dem Webbrowser Chromium und dem JavaScript-Framework Node.js und erlaubt es, beliebige Anwendungen mit JavaScript, HTML und CSS zu erstellen)programmieren können. Daher haben wir der Datei den Namen index.js gegeben.  .... Als wir NodeJS heruntergeladen haben, wurden die Node Modules automatisch mit heruntergeladen. 
+
+ZUvor haben wir gesagt, dass wir nur ein Teil der Daten der Stormarnschul-Webseite benötigen. Man braucht also nur ein Teil der HTML Daten. Wir schreiben jetzt aber eine Funktion in NodeJS. Vielleicht gibt es ja auch ein Node Js Modul um HTML Text zu ordern bzw. herauszufiltern. 
+Es gibt ein node.js Modul, welches 
+Um sicher zu gehen, dass wir das neueste Modell haben oder wenn wir Node JS aktualisieren möchten muss man nur in die Eingabeaufforderung /(cmd)/Kommandozeilenbefehle gehen und cd documents - dir- code- dir- npm install eingeben (alles nacheinander zuerst cd documents- dann warten und dann in den Documents die datei code holen und dann diesen npm installieren und es wird aktuallisiert auf den neuesten Stand).
+
 
 ```
 function leseSpeiseplan(tag){
