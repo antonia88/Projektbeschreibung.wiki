@@ -337,9 +337,9 @@ Der HelpIntent hat ab und zu funktioniert, aber ist im Endeffekt nicht sehr zuve
 
 2. Limitierte Funktion
 Unsere neu erstellte Funktion (leseSpeiseplan), die den Stundenplan von der Stormarnschule Webseite abliest funktioniert nicht, wenn ein nicht bekanntes Zeichen wie ein & auf dem Speiseplan steht. Da Alexa das Zeichen nicht kennt, bricht es den Vorgang ab.
-```
+***
 ![image](https://user-images.githubusercontent.com/54152589/68030426-bce84a00-fcb9-11e9-950c-620b1ffa28bf.png)
-```
+***
 
 3. Der Umweg des Herunterladen des NodeJS auf den Computer
 Die Funktion (leseSpeiseplan) funktionierte nur mit dem HTML Parser Modul von NodeJS, weshalb wir daher NodeJS heruntergeladen haben und dazu den HTML Parser Modul. Wir wussten nicht ob man auch ein Node JS Modul in AWS LAmbda hinzufügen konnten. Im Internet sind wir nur auf die Weise gestoßen Node JS herunterzuladen.
