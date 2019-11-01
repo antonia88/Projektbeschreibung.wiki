@@ -271,12 +271,16 @@ Um sicher zu gehen, dass wir das neueste Modell haben oder wenn wir Node JS aktu
 (alles nacheinander zuerst cd documents- dann warten und dann in den Documents die Datei Code holen und dann diesen npm installieren und es wird aktualisiert auf den neuesten Stand).
 
 Jetzt haben wir NodeJS heruntergeladen. Wir wollen aber nicht einen ganz neuen Alexa Skill programmieren, sondern den neu programmierten Alexa skill mit slots nutzen. Dafür benötigen wir den Node JS Code des Skills von der AWS Webseite. Wir öffnen die AWS Lambda gehen auf Funktionen und suchen uns die serverless-alexa-skill-kit... funktion aus.
-
+***
+![image](https://user-images.githubusercontent.com/54152589/68029138-e489e300-fcb6-11e9-9321-66bcf048bd84.png) 
+***
+![image](https://user-images.githubusercontent.com/54152589/68029201-08e5bf80-fcb7-11e9-857d-88790cb5498c.png) 
+***
 Anschließend gehen wir auf Exportfunktion und klicken auf Bereitstellungspaket herunterladen. Der Code wird in Form eines Downloads heruntergeladen. In den Downloads wird dann die serverless-alexa-skill-kit kopiert und in einen neu erstellten Order eingefügt. Das Paket wird anschließend noch gezippt. (ZIP- kompromierter Ordner). Der ZIP-kompromierte Ordner wird später wichtig, wenn der NodeJs Code wieder zu AWS Lambda hochgeladen werden. Jetzt haben wir ein Ordner namens Code welches Node.js, node module, node parser html modul, NodeJS Code vom Alexa Skill beeinhaltet.
-=> Jetzt kann mit dem Programm Atom der Ordner Code geöffnet werden und wir können am Computer unser Projekt fortführen.
+=> Jetzt kann in dem Programm Atom der Ordner Code geöffnet werden und wir können am Computer unser Projekt fortführen.
 
 Jetzt können wir unsere Funktion schreiben.
-Die erste und zweite Zeile waren schon vorgegeben. Die erste Zeile sagt soviel aus wie, dass Alexa mit eingebunden ist und benötigt wird, die zweite Zeile sagt, dass die http von unsere Webseite stormarnschule.de benötigt wird und zuletzt wird noch das Node Modul HTML parser mit eingebunden, welches die zurückkomenden Daten sortiert, sodass nur der Speiseplan übrig bleibt. 
+Die erste und zweite Zeile waren schon vorgegeben. Die erste Zeile sagt soviel aus wie, dass Alexa mit eingebunden ist und benötigt wird, die zweite Zeile sagt, dass die http von unsere Webseite stormarnschule.de benötigt wird und zuletzt wird noch das Node Modul HTML parser mit eingebunden, welches die zurückkommenden Daten sortiert, sodass nur der Speiseplan übrig bleibt. 
 ```
 const Alexa = require("ask-sdk");
 const https = require("https");
@@ -328,9 +332,14 @@ Diese Funktion haben wir dann gespeichert. Als nächstes wollten wir ausprobiere
 
 ## Schwierigkeiten
 
-1.) help intent
-2.) Montag vom Speiseplan funktioniert nicht bzw. & kann Alexa nicht lesen und bricht ab, aber dienstag funktioniert...
-3.) Funktion funktioniert nicht in AWS sondern nur wenn hochgeladen im Zip ordner - nodejs. 
+1. HelpIntent
+Der HelpIntent hat ab und zu funktioniert, aber ist im Endeffekt nicht sehr zuverlässig. 
+
+2. Limitierte Funktion
+Unsere neu erstellte Funktion (leseSpeiseplan), die den Stundenplan von der Stormarnschule Webseite abliest fünktioniert nicht wenn ein nicht bekanntes Zeichen wie ein & auf dem Speiseplan steht. Da Alexa das Zeichen nicht kennt, bricht es den Vorgang ab.
+
+3. Der Umweg des Herunterladen des NodeJS auf den Computer
+Die Funktion (leseSpeiseplan) funktionierte nur mit dem HTML Parser Modul von NodeJS, weshalb wir daher NodeJS heruntergeladen haben und dazu den HTML Parser Modul. Wir wussten nicht ob man auch ein Node JS Modul in AWS LAmbda hinzufügen konnten. Im Internet sind wir nur auf die Weise gestoßen Node JS herunterzuladen.
 
 # Ergebnis
 ***
@@ -338,3 +347,4 @@ Diese Funktion haben wir dann gespeichert. Als nächstes wollten wir ausprobiere
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68023590-dda7a400-fca7-11e9-9c5b-4c2c3355cb2b.png)
 ***
+Insgesamt haben wir fünf Alexa Skills gebaut.
