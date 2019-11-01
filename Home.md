@@ -9,7 +9,7 @@
 * [Ergebnis](#Ergebnis)
 
 ## Vorwort
-Als wir uns überlegen sollten, was für ein Projekt wir dieses Halbjahr in Informatik bearbeiten wollten, hatten wir zunächst die Idee einer Spracherkennung. Da wir beide nicht sehr viel Erfahrung über Spracherkennung aufweisen konnten/hatten und keine Vorstellung darüber hatten wie wir dies realisieren können, haben wir weitere Recherchen unternommen. In unseren Recherchen sind wir auf mehrere Möglichkeiten gestoßen eine Spracherkennung zu bauen und zu programmieren. Wir haben uns zuletzt dafür entschieden den von Amazon bereitgestellten Alexa Skill Kit zu nutzen um eine Spracherkennung zu bauen. Genau genommen bauen wir keine Spracherkennung, sondern wir nutzen die von Amazon bereitgestellte Spracherkennung und programmieren dazu unseren eigenen Alexa Skill. Wir nutzen Alexa, aber bauen uns unsere eigene Funktion. Alexa weiß zwar wie das Wetter ist und wo die Stadt Riga liegt, aber wir programmieren etwas, was Alexa nicht wissen kann wie zum Beispiel den Speiseplan der Cafeteria der Stormarnschule.
+Als wir uns überlegen sollten, was für ein Projekt wir dieses Halbjahr in Informatik bearbeiten wollten, hatten wir zunächst die Idee einer Spracherkennung. Da wir beide nicht sehr viel Erfahrung über Spracherkennung aufweisen konnten/hatten und keine Vorstellung darüber hatten wie wir dies realisieren können, haben wir weitere Recherchen unternommen. In unseren Recherchen sind wir auf mehrere Möglichkeiten gestoßen eine Spracherkennung zu bauen und zu programmieren. Wir haben uns zuletzt dafür entschieden, den von Amazon bereitgestellten Alexa Skill Kit zu nutzen, um eine Spracherkennung zu bauen. Genau genommen bauen wir keine Spracherkennung, sondern wir nutzen die von Amazon bereitgestellte Spracherkennung und programmieren dazu unseren eigenen Alexa Skill. Wir nutzen Alexa, aber bauen uns unsere eigene Funktion. Alexa weiß zwar wie das Wetter ist und wo die Stadt Riga liegt, aber wir programmieren etwas, was Alexa nicht wissen kann wie zum Beispiel den Speiseplan der Cafeteria der Stormarnschule.
 
 ***
  ![image](https://user-images.githubusercontent.com/54152589/66549999-c7914280-eb44-11e9-8cff-d657cd61c035.png)
@@ -22,13 +22,15 @@ Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, 
 ![image](https://user-images.githubusercontent.com/54152589/66551132-25268e80-eb47-11e9-8282-2829dd8db59a.png)
 ***
 Wenn man einen neuen Skill entwickelt, muss man dem Skill zunächst einen **Namen geben** und die **Region/Land** auswählen aus der man programmiert. Danach wird das Skill Modell ausgesucht, welches man entwickeln möchte.
-Es gibt **vier unterschiedliche Skill Typen/Modelle**, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen.  Das Alexa Skills Kit bietet auch vorgefertigte Modelle  (pre-built Modelle), in denen die möglichen Anforderungen und Äußerungen für Sie vordefiniert sind. Der Smart Home Skill, Flash Briefing Skill und Video Skill sind pre-built Modelle von amazon.
+Es gibt **vier unterschiedliche Skill Typen/Modelle**, die man programmieren kann. Der Unterschied zwischen den vier Modellen ist, deren Funktion und was sie am Ende ausführen. Das Alexa Skills Kit bietet auch vorgefertigte Modelle  (pre-built Modelle), in denen die möglichen Anforderungen und Äußerungen für Sie vordefiniert sind. Der Smart Home Skill, Flash Briefing Skill und Video Skill sind pre-built Modelle von amazon.
 Der Smart Home Skill zum Beispiel wird genutzt zur Steuerung von Smart Home Geräten (Kameras, Leuchten,Smart TVs). Bei dem Smart Home Skills werden Anfragen wie "Alexa, schalte die Wohnzimmerbeleuchtung ein" programmiert.  Wir haben einen Custom Skill genutzt, da man am freiesten mit dem Skill arbeiten kann dadurch, dass es kein vordefiniertes (pre-built) Modell ist, wie die anderen drei Skill Modelle. 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66553330-2fe32280-eb4b-11e9-8d38-a4b53263f510.png)
 ***
 Neben der Auswahl eines Skill Modells muss auch der **Endpoint** verwaltet werden.
-Ein Endpoint ist ein Kommunikationsendpunkt/Kommunikationsnetzknoten. Es ist eine Schnittstelle, die von einer kommunizierenden Partei oder von einem Kommunikationskanal offengelegt wird. Amazon stellt für die Kommunikation mit Alexa für Java und Node.JS Frameworks zur Verfügung. Möchte man also ein eigenes Backend hosten, ist ein Trusted-Zertifikat notwendig(https://entwickler.de/online/iot/alexa-skill-579756370.html).Sie können eine benutzerdefinierte Skill für Alexa erstellen, indem Sie einen Webservice implementieren, der Anfragen von Alexa entgegennimmt und Antworten an den Alexa-Service in der Cloud sendet. Sie können Ihren Webservice mit jeder beliebigen Programmiersprache erstellen, sofern der Service die folgenden Anforderungen erfüllt.Diese Anforderungen gelten nur für Fähigkeiten, die einen benutzerdefinierten Webservice verwenden. Alternativ können Sie Ihre Fähigkeiten als AWS Lambda-Funktion mit AWS Lambda von Amazon Web Services umsetzen.Als Endpoint/Host-Programmierung haben wir wiederum eine von Alexa bereitgestellten Webservices (AWS) benutzt.
+Ein Endpoint ist ein Kommunikationsendpunkt/Kommunikationsnetzknoten. Es ist eine Schnittstelle, die von einer kommunizierenden Partei oder von einem Kommunikationskanal offengelegt wird. Amazon stellt für die Kommunikation mit Alexa für Java und Node.JS Frameworks zur Verfügung. Möchte man also ein eigenes Backend hosten, ist ein Trusted-Zertifikat notwendig(https://entwickler.de/online/iot/alexa-skill-579756370.html).Man kann einen benutzerdefinierten Skill für Alexa erstellen, indem man einen Webservice implementiert, der Anfragen von Alexa entgegennimmt und Antworten an den Alexa-Service in der Cloud sendet. Der Webservice kann mit jeder beliebigen Programmiersprache erstellt werden, sofern der Service die folgenden Anforderungen erfüllt. Diese Anforderungen gelten nur für Fähigkeiten, die einen benutzerdefinierten Webservice verwenden. Alternativ können Sie Ihre Fähigkeiten als AWS Lambda-Funktion mit AWS Lambda von Amazon Web Services umsetzen.
+
+Als Endpoint/Host-Programmierung haben wir uns entschieden eine von Alexa bereitgestellten Webservices (AWS) benutzt.
 
 
 Das Alexa Skill Kit gehört zu einen der öffentlichen Webservices von Amazon. Ein weiterer Webservice von Amazon ist der AWS Webservice, der als AWS Lambda Funktion als Endpoint bereitgestellt werden kann. Der Endpoint wird am Ende eine Rolle spielen, wenn man den Skill ferig gebaut hat und als Spracherkennung testen möchte.
@@ -44,7 +46,7 @@ Unser Aufrufname heißt **cafe speise**, was gibt es morgen ...
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66555638-4be8c300-eb4f-11e9-8fe7-552670399a4b.png)
 ***
-Als nächstes muss man Intents erstellen. Ein **Intent** ist eine **Absicht** und stellt eine Aktion dar, die die gesprochene Anforderung eines Benutzers erfüllt. Unser intent sollte die Frage beantworten, was es zum Essen in der Cafeteria gibt. Daher gaben wir dem Intent den namen Cafespeise. 
+Als nächstes muss man Intents erstellen. Ein **Intent** ist eine **Absicht** und stellt eine Aktion dar, die die gesprochene Anforderung eines Benutzers erfüllt. Unser intent soll die Frage beantworten, was es zum Essen in der Cafeteria gibt. Daher geben wir dem Intent den namen Cafespeise. 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66556253-2c9e6580-eb50-11e9-93b3-581717ca75f0.png)
 ***
@@ -61,15 +63,15 @@ Man kann jeder Zeit auf die **Hauptkonsole** zurückgreifen, um die Fortschritte
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66556680-fe6d5580-eb50-11e9-917b-8cd099c8952a.png)
 ***
-Der **Jason Editor** zeigt die vorherig gemachten Schritte in Form von Code wieder. Wir haben selber einige Veränderungen im Jason Editor vorgenommen anstatt der vorgegebenen Einstellungen und gesehen, dass es kein Unterschied macht im Code zu arbeiten und Veränderungen vorzunehmen oder in den vorgegeben gut bildlich dargestellten Einstellungen.
+Der **Jason Editor** zeigt die vorherig gemachten Schritte in Form von Code wieder. Wir haben selber einige Veränderungen im Jason Editor vorgenommen anstatt der graphisch vorgegebenen Einstellungen und gesehen, dass es kein Unterschied macht im Code zu arbeiten und Veränderungen vorzunehmen oder in den vorgegeben gut bildlich dargestellten Einstellungen.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560564-f95fd480-eb57-11e9-9b04-2f4332ccf764.png)
 ***
-Zum Schluss muss nur noch der Endpoint verwaltet werden. Endpunkte sorgen für eine kontrollierte Kopplung zweier Systeme. In einen Endpunkt stellt ein System in einem Netzwerk (z.B Internet) seine Dienste zur Verfügung. Mithilfe von vielen verschiedenen Videos auf youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen **AWS Account erstellen**.
+Zum Schluss muss nur noch der Endpoint verwaltet werden. Endpunkte sorgen für eine kontrollierte Kopplung zweier Systeme. In einen Endpunkt stellt ein System in einem Netzwerk (z.B Internet) seine Dienste zur Verfügung. Mithilfe von vielen verschiedenen Videos auf Youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen **AWS Account erstellen**. (https://www.youtube.com/watch?v=BB3wwxgqPOU)
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66559713-21e6cf00-eb56-11e9-8f1a-3ab24e237808.png)
 ***
-Anschließend loggen wir uns ein und **suchen den Lambda AWS Webservice aus**, von wo wir eine Funktion erstellen können.
+Anschließend loggen wir uns ein und **suchen den Lambda AWS Webservice aus** von wo wir eine Funktion erstellen können.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66559899-86a22980-eb56-11e9-8a63-9500cf2074bf.png)
 ***
@@ -88,7 +90,7 @@ Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560356-89e9e500-eb57-11e9-8d41-55e6f75e0ed4.png)
 ***
-An dem Screenshot kann man die **Funktion des Endpoints** graphisch gut darstellen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server. 
+An dem Screenshot kann man die **Funktion des Endpoints** graphisch gut darstellen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server. ...
 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
@@ -103,18 +105,18 @@ Danach passieren nur noch 3 Sachen:
 ## **1.**
 
 Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Der initiate **Funktionscode** bietet ein Gerüst in welchem man seinen Skill aufbauen kann. Amazon stellt einen Generator zur Verfügung(https://s3.amazonaws.com/webappvui/skillcode/v2/index.html) mit den sich ein weitaus spezifischeres Gerüst erstellen lässt. Wir nutzen diesen, um den initiaten Code zu ersetzen. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funktionscode. 
-Stattdessen **löschen** wir den **Funktionscode** unserer AWS LAmbda Funktion und ersetzen den Code mit dem Code aus dem Jason Editor aus der Amazon developer console.
+Stattdessen **löschen** wir den **Funktionscode** unserer AWS Lambda Funktion und ersetzen den Code mit dem Code aus dem Jason Editor aus der Amazon Developer Console.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png) 
 ***
-Wir gehen zurück in den Alexa Skill Kit und **kopieren**den Code des **Jason Editor**s.
+Wir gehen zurück in den Alexa Skill Kit und **kopieren** den Code des **Jason Editors**.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66563169-7ccff480-eb5d-11e9-8559-893261e94746.png) 
 ***
-Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der Webseite **amazon aws eingesetzt** und übersetzt. https://s3.amazonaws.com/webappvui/skillcode/v2/index.html
+Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der Webseite **amazon aws eingesetzt** und übersetzt. (https://s3.amazonaws.com/webappvui/skillcode/v2/index.html)
 Dabei ist es wichtig die richtige Webseite zu nehmen ansonsten kann es am Ende nicht funktionieren. Zuerst haben wir die Webseite skillinator genommen, welche aber den Code aus dem Jason Editor nicht richtig übersetzt hat.
-https://skillinator.io/
-Die Webseite amazon aws wird zumal von Amazon bereitgestellt. Der JSon Code wird in ambda verständliche Sprache also in NodeJS (Node Java Script) übersetzt. Der NodeJS Code wird anschließend kopiert und in die AWS Lambda Funktion eingesetzt.
+(https://skillinator.io/)
+Die Webseite amazon aws wird zumal von Amazon bereitgestellt. Der Jason Code wird in Lambda verständliche Sprache also in NodeJS (Node Java Script) übersetzt. Der NodeJS Code wird anschließend kopiert und in die AWS Lambda Funktion eingesetzt.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png) 
 ***
@@ -140,7 +142,7 @@ Danach hat die Funktion ein Link oben rechts in der Ecke entwickelt. Diesen **Li
 Wenn der kopierte Link von der AWS Funktion als Endpoint in den Alexa Skill Kit Console eingesetzt wurde, kann der Endpoint gesaved(gespeichert) werden und das Modell neu bearbeiten und auf den neusten Stand gebracht werden.
 Link kopieren.
 
-In den Endpoint in der Alexa Skill Kit Console einsetzen und **endpoint speichern**.
+In den Endpoint in der Alexa Skill Kit Console einsetzen und **Endpoint speichern**.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/67042108-76c2b080-f127-11e9-8afb-ecf93dcb86ed.png) 
 ***
@@ -219,68 +221,58 @@ Zusammengefasst haben wir jetzt einen Skill bei Amazon Alexa mithilfe des Alexa 
 
 Wir haben uns entschieden nochmal ein Alexa Skill zu bauen, aber diesmal mit Slots. Was bedeutet dass wir die Frage stellen : "Was gibt es am (Tag) zu essen in der Cafeteria?"
 Den (Tag) definieren wir uns unter den Slots als Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag und Sonntag. Jetzt können wir nicht nur die Frage stellen was gibt es morgen zu essen, sondern wir können es auf jeden Tag definieren.
-Da sich der Cafeteria Speiseplan jedoch jede Woche aktualisiert, hatten wir die Idee den Speiseplan von der stormarnschule.de Webseite ablesen zu lassen. Somit ist er immer aktuell. Zuvor haben wir die NodeJs console auf AWS (Lambda-Funktion-bearbeten) um Veränderungen am Code vorzunehmen.  Von dort konnten wir die Antworten definieren zu der Frage was gibt es morgen zu essen?. Siehe Beispiel aus unserer Stundenplan Funktion.(Antwort auf - stunden und plan; Antwort auf- Hilfe; Antwort auf - wie ist mein Stundenplan morgen)
+Da sich der Cafeteria Speiseplan jedoch jede Woche aktualisiert, hatten wir die Idee den Speiseplan von der (stormarnschule.de) Stormarnschule Webseite ablesen zu lassen. Somit ist der Speiseplan immer aktuell. Zuvor haben wir die NodeJs console auf AWS genutzt ,um Veränderungen am Code vorzunehmen. Von dort konnten wir die Antworten definieren zu der Frage was gibt es morgen zu essen?. Siehe Beispiel aus unserer Stundenplan Funktion.(Antwort auf - stunden und plan; Antwort auf- Hilfe; Antwort auf - wie ist mein Stundenplan morgen)
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68013273-c3140180-fc8c-11e9-811b-8bf1ab05ff1f.png)
 ***
- All diese Antworten haben wir im Code (AWS Lambda Funktion NodeJS Console) programmiert. Jetzt haben wir also einen ganz neuen Alexa Skill mit slots für die Wochentage gebaut. 
+ All diese Antworten haben wir im Code (AWS Lambda Funktion NodeJS Console) programmiert. Wir wollen jetzt aber das eine Funktion die Stormarnschule Webseite nach dem Speiseplan fragt.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68016694-610bca00-fc95-11e9-98be-f4ef8c346959.png)
 ![image](https://user-images.githubusercontent.com/54152589/68016735-754fc700-fc95-11e9-8e2c-56b8aa39bc07.png)
 ***
-##FUNKTION
 
-``` 
-function leseSpeiseplan(tag){
-var request = new XMLHttpRequest();
-request.open("GET",
-"https://www.stormarnschule.de/aktuelles/speiseplan", false); request.send(); var el = document.createElement( 'html' ); el.innerHTML = request.response; var a; if(tag == "Montag") { a = el.getElementsByTagName('p')[2].innerText;
-}
-else if (tag == "Dienstag"){
-a = el.getElementsByTagName('p')[5].innerText;
-}
-else if (tag == "Mittwoch"){
-a = el.getElementsByTagName('p')[8].innerText;
-}
-else if (tag == "Donnerstag"){
-a = el.getElementsByTagName('p')[11].innerText;
-}
-else if (tag == "Freitag"){
-a = el.getElementsByTagName('p')[14].innerText;
-}
-
-return a;
-}
-
-```
-Als nächstes bauen wir eine eigene Funktion, die auf den Server zugreift, wo die Stormarnschul-Webseite (gespeichert)/liegt ist. Und von dieser Webseite wird nur der Cafeteria Speiseplan gebraucht und vorgelesen werden. Wie machen wir das jetzt? Bei unseren Recherchen sind wir zunächst auf eine Website gekommen, die erklärt wie Server und Computer interagieren und wie es zustande kommt, dass eine Webseite aufgerufen wird.(https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works).
+Als nächstes bauen wir eine eigene Funktion, die auf den Server zugreift, wo die Stormarnschule-Webseite (gespeichert)/liegt ist. Und von dieser Webseite wird nur der Cafeteria Speiseplan gebraucht und vorgelesen werden. Wie machen wir das jetzt? Bei unseren Recherchen sind wir zunächst auf eine Website gekommen, die erklärt wie Server und Computer interagieren und wie es zustande kommt, dass eine Webseite aufgerufen wird.(https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works).
 Bei den Recherchen haben wir herausgefunden, dass wir ein http request brauchen. Denn der Webserver verarbeitet die Informationen und sendet einen HTTP-Statuscode. Bei erfolgreicher Anforderung sendet der Server ein Datenpaket mit allen für die Seite erforderlichen Informationen an den Webbrowser. Wir versuchen also einen Datenaustausch mithilfe von http zu machen.
 
 Webseiten bestehen im Allgemeinen aus HTML-, CSS- und JavaScript-Dateien, deren Codezeilen detaillierte Informationen darüber enthalten, wie die Webseite dargestellt werden soll. Während HTML-Dokumente die Struktur und Kontrolle einer Webseite definieren, werden die Designinformationen in Cascading Style Sheets (CSS-Dateien) angegeben. Elemente, die die Benutzerinteraktion auf der Webseite unterstützen, werden in der Regel mit JavaScript implementiert. Die Rendering-Engine des Webbrowsers bestimmt, wie der Code interpretiert wird. Je nach verwendetem Webbrowser können Webseiten ein anderes Erscheinungsbild haben. (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/)
 
  (Die Daten die dabei angefordert werden sind HTML Dateien. Die Hypertext Markup Language, abgekürzt HTML, ist eine textbasierte Auszeichnungssprache zur Strukturierung elektronischer Dokumente wie Texte mit Hyperlinks, Bildern und anderen Inhalten. HTML und CSS wird genutzt um Webseiten zu strukturieren und zu gestalten.) (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/). 
 
-Wir benötigen aber nicht alle Daten der Stormarnschule-Webseite, sondern nur ein Teil und zwar den Speiseplan. 
+Wir benötigen aber nicht alle Daten der Stormarnschule-Webseite, sondern nur ein Teil und zwar den Speiseplan. Die Funktion muss auf die Webseite zugreifen und nicht alles vorlesen, sondern nur den Speiseplan für den einen Tag.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68016861-ba73f900-fc95-11e9-9a78-6a2dd681f1b3.png)
 ***
 
 Zunächst haben wir ein Video auf Youtube gefunden (https://www.youtube.com/watch?v=rKbc6voQnHw) , wo ein Programmierer nicht in der NodeJs console auf der Webseite AWS Lambda gearbeitet hat, sondern sich Node Js heruntergeladen hat. In seinen Videos erklärt er wie die Programmiersprache NodeJs funktioniert und wie man mit Node JS einen Alexa Skill baut. Zudem erklärt er, dass es auch Node JS Module gibt, die von Programmierern überall auf der Welt programmiert werden. In Node Modules werden Funktionen zusammengefasst und definiert und danach für alle veröffentlicht. BSP: Atom ordner stormarn speise !!!! Screenshot..
+npm = https://www.w3schools.com/whatis/whatis_npm.asp
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68019009-daf28200-fc9a-11e9-8dff-8780cd55229c.png)
 ***
 
 Node Module : https://www.w3schools.com/nodejs/nodejs_modules.asp
 Diese Videos waren sehr hilfreich, um sich zurechtzufinden.
-Das haben wir auch einmal ausprobiert. (https://www.guru99.com/download-install-node-js.htmljs.html)(https://nodejs.org/de/download/)
+Das haben wir auch einmal ausprobiert. (https://www.guru99.com/download-install-node-js.htmljs.html)(https://nodejs.org/de/download/) (https://www.w3schools.com/whatis/whatis_npm.asp)
 
- Wir haben NodeJs heruntergeladen. Danach haben wir unter den Downloads NodeJS in einen Ordner extrahiert und gezippt damit es nicht ein txt. Document, sondern ein Node.js Dokument ist. Ein txt.Dokument ist ein Textprogramm. Wir wollen aber nicht das Node.js ein Textprogramm (wie z.B Word) oder zu einer Datei wird, damit wir in dem Atom ( ist ein Open-Source-Texteditor auf Basis von Electron, der von dem Projekt-Hosting-Dienst GitHub für Windows, macOS und Linux entwickelt wird. Electron besteht aus dem Webbrowser Chromium und dem JavaScript-Framework Node.js und erlaubt es, beliebige Anwendungen mit JavaScript, HTML und CSS zu erstellen)programmieren können. Daher haben wir der Datei den Namen index.js gegeben.  .... Als wir NodeJS heruntergeladen haben, wurden die Node Modules automatisch mit heruntergeladen. 
+ Wir haben NodeJs heruntergeladen. Danach haben wir unter den Downloads NodeJS in einen Ordner extrahiert und gezippt damit es nicht ein txt. Document, sondern ein Node.js Dokument ist. Ein txt.Dokument ist ein Textprogramm. Wir wollen aber nicht das Node.js ein Textprogramm (wie z.B Word) oder zu einer Datei wird, damit wir in dem Atom ( ist ein Open-Source-Texteditor auf Basis von Electron, der von dem Projekt-Hosting-Dienst GitHub für Windows, macOS und Linux entwickelt wird. Electron besteht aus dem Webbrowser Chromium und dem JavaScript-Framework Node.js und erlaubt es, beliebige Anwendungen mit JavaScript, HTML und CSS zu erstellen)programmieren können. Daher haben wir der Datei den Namen index.js gegeben.  .... Als wir Nonpm install --save node-html-parserdeJS heruntergeladen haben, wurden die Node Modules automatisch mit heruntergeladen. (https://www.w3schools.com/whatis/whatis_npm.asp)
 
 Zuvor haben wir gesagt, dass wir nur ein Teil der Daten der Stormarnschul-Webseite benötigen. Man braucht also nur ein Teil der HTML Daten. Wir schreiben jetzt aber eine Funktion in NodeJS. Vielleicht gibt es ja auch ein Node Js Modul, um HTML Text zu ordern bzw. herauszufiltern. (https://www.npmjs.com/package/node-html-parser)
-Es gibt ein node.js Modul, welches 
-Um sicher zu gehen, dass wir das neueste Modell haben oder wenn wir Node JS aktualisieren möchten muss man nur in die Eingabeaufforderung /(cmd)/Kommandozeilenbefehle gehen und cd documents - dir- code- dir- npm install eingeben (alles nacheinander zuerst cd documents- dann warten und dann in den Documents die datei code holen und dann diesen npm installieren und es wird aktuallisiert auf den neuesten Stand).
+Es gibt ein node.js Modul, welches genau dies tut namens HTML parser. Diesen kann man ganz einfach installieren, indem man den Code (siehe unten) in die Kommandozeilenbefehle (cmd) eingibt.(https://www.npmjs.com/package/node-html-parser) 
+```
+npm install --save node-html-parser
+```
+Um sicher zu gehen, dass wir das neueste Modell haben oder wenn wir Node JS aktualisieren möchten, muss man nur in die Eingabeaufforderung /(cmd)/Kommandozeilenbefehle gehen und cd documents - dir- code- dir- npm install eingeben.
+```
+ cd documents 
+ dir 
+ cd code
+ dir
+ npm install--save node-html-parser
+```
+(alles nacheinander zuerst cd documents- dann warten und dann in den Documents die Datei Code holen und dann diesen npm installieren und es wird aktualisiert auf den neuesten Stand).
 
-Jetzt haben wir NodeJS heruntergeladen. Wir wollen aber nicht einen ganzen neuen Alexa Skill programmieren, sondern den neu programmierten Alexa skill mit slots. Dafür benötigen wir den Node JS Code des Skills von der AWS Webseite. Wir öffnen die AWS Lambda gehen auf Funktionen und suchen uns die serverless-alexa-skill-kit... funktion aus. Anschließend gehen wir auf Exportfunktion und klicken auf Bereitstellungspaket herunterladen. Der Code wird in Form eines Downloads heruntergeladen. In den Downloads wird dann die serverless-alexa-skill-kit kopiert und in einen neu erstellten Order eingefügt. Das Paket wird anschließend noch gezippt. (ZIP- kompromierter Ordner). Der ZIP-kompromierte Ordner wird später wichtig, wenn der NodeJs Code wieder zu AWS Lambda hochgeladen werden. Jetzt haben wir ein Ordner namens Code welches Node.js, node module, node parser html modul, NodeJS Code vom Alexa Skill beeinhaltet.
+Jetzt haben wir NodeJS heruntergeladen. Wir wollen aber nicht einen ganz neuen Alexa Skill programmieren, sondern den neu programmierten Alexa skill mit slots nutzen. Dafür benötigen wir den Node JS Code des Skills von der AWS Webseite. Wir öffnen die AWS Lambda gehen auf Funktionen und suchen uns die serverless-alexa-skill-kit... funktion aus.
+
+Anschließend gehen wir auf Exportfunktion und klicken auf Bereitstellungspaket herunterladen. Der Code wird in Form eines Downloads heruntergeladen. In den Downloads wird dann die serverless-alexa-skill-kit kopiert und in einen neu erstellten Order eingefügt. Das Paket wird anschließend noch gezippt. (ZIP- kompromierter Ordner). Der ZIP-kompromierte Ordner wird später wichtig, wenn der NodeJs Code wieder zu AWS Lambda hochgeladen werden. Jetzt haben wir ein Ordner namens Code welches Node.js, node module, node parser html modul, NodeJS Code vom Alexa Skill beeinhaltet.
 => Jetzt kann mit dem Programm Atom der Ordner Code geöffnet werden und wir können am Computer unser Projekt fortführen.
 
 Jetzt können wir unsere Funktion schreiben.
