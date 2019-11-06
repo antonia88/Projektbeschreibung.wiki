@@ -253,19 +253,19 @@ Node Module : https://www.w3schools.com/nodejs/nodejs_modules.asp
 Diese Videos waren sehr hilfreich, um sich zurechtzufinden.
 Das haben wir auch einmal ausprobiert. (https://www.guru99.com/download-install-node-js.htmljs.html)(https://nodejs.org/de/download/) (https://www.w3schools.com/whatis/whatis_npm.asp)
 
- Wir haben NodeJs heruntergeladen. Danach haben wir unter den Downloads NodeJS in einen Ordner extrahiert und gezippt damit es nicht ein txt. Document, sondern ein Node.js Dokument ist. Ein txt.Dokument ist ein Textprogramm. Wir wollen aber nicht das Node.js ein Textprogramm (wie z.B Word) oder zu einer Datei wird, damit wir in dem Atom ( ist ein Open-Source-Texteditor auf Basis von Electron, der von dem Projekt-Hosting-Dienst GitHub für Windows, macOS und Linux entwickelt wird. Electron besteht aus dem Webbrowser Chromium und dem JavaScript-Framework Node.js und erlaubt es, beliebige Anwendungen mit JavaScript, HTML und CSS zu erstellen)programmieren können. Daher haben wir der Datei den Namen index.js gegeben.  .... Als wir Nonpm install --save node-html-parserdeJS heruntergeladen haben, wurden die Node Modules automatisch mit heruntergeladen. (https://www.w3schools.com/whatis/whatis_npm.asp)
+ Wir haben NodeJs heruntergeladen und installiert. Durch das Herunterladen von Node JS ermöglicht das verwalten von Node Code Bausteinen (modulen). Im Anschluss haben wir den Alexa skill herunter geladen und in einen anderen Ordner extrahiert. Die Inhalte hiervon konnten wir uns im Atom editor angucken. Dies konnten damit wir in dem Atom ( ist ein Open-Source-Texteditor auf Basis von Electron, der von dem Projekt-Hosting-Dienst GitHub für Windows, macOS und Linux entwickelt wird. Electron besteht aus dem Webbrowser Chromium und dem JavaScript-Framework Node.js und erlaubt es, beliebige Anwendungen mit JavaScript, HTML und CSS zu erstellen)programmieren können. Daher haben wir der Datei den Namen index.js gegeben.  .... Als wir Nonpm install --save node-html-parserdeJS heruntergeladen haben, wurden die Node Modules automatisch mit heruntergeladen. (https://www.w3schools.com/whatis/whatis_npm.asp)
 
 Zuvor haben wir gesagt, dass wir nur ein Teil der Daten der Stormarnschul-Webseite benötigen. Man braucht also nur ein Teil der HTML Daten. Wir schreiben jetzt aber eine Funktion in NodeJS. Vielleicht gibt es ja auch ein Node Js Modul, um HTML Text zu ordern bzw. herauszufiltern. (https://www.npmjs.com/package/node-html-parser)
-Es gibt ein node.js Modul, welches genau dies tut namens HTML parser. Diesen kann man ganz einfach installieren, indem man den Code (siehe unten) in die Kommandozeilenbefehle (cmd) eingibt.(https://www.npmjs.com/package/node-html-parser) 
+Es gibt ein node.js Modul, welches genau dies tut namens HTML parser. Diesen kann man ganz einfach installieren, indem man den Code (siehe unten) in die Kommandozeilenbefehle (cmd) eingibt.(https://www.npmjs.com/package/node-html-parser) (ganz simpel gegoogelt node js module html das erste war parser, der erste suchvorschlag von googel)
 ```
 npm install --save node-html-parser
 ```
-Um sicher zu gehen, dass wir das neueste Modell haben oder wenn wir Node JS aktualisieren möchten, muss man nur in die Eingabeaufforderung /(cmd)/Kommandozeilenbefehle gehen und cd documents - dir- code- dir- npm install eingeben.
+Um sicher zu gehen, dass Node Js Module in den gewünschten Ordner installiert werden können, muss man in der Eingabeaufforderung /(cmd)/Kommandozeilenbefehle zunächst mit dem cd-(Change Directory)-Befehl zu dem Projektordner des zuvor heruntergeladenen Alexa Skills navigieren. 
+In diesem kann man anschließend mit dem Befehl ‚npm install—save node-html-parser‘ das Modul zum Editieren von HTML Inhalten zu dem Projekt hinzufügen. Folgend ist die Befehlfolge für unseren skill aufgezeigt:
+
 ```
  cd documents 
- dir 
  cd code
- dir
  npm install--save node-html-parser
 ```
 (alles nacheinander zuerst cd documents- dann warten und dann in den Documents die Datei Code holen und dann diesen npm installieren und es wird aktualisiert auf den neuesten Stand).
@@ -328,7 +328,7 @@ Diese Funktion haben wir dann gespeichert. Als nächstes wollten wir ausprobiere
 
 
 
-
+https://www.w3schools.com/nodejs/nodejs_modules.asp
 
 ## Schwierigkeiten
 
