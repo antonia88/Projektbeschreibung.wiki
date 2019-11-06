@@ -243,7 +243,7 @@ Wir benötigen aber nicht alle Daten der Stormarnschule-Webseite, sondern nur ei
 ![image](https://user-images.githubusercontent.com/54152589/68016861-ba73f900-fc95-11e9-9a78-6a2dd681f1b3.png)
 ***
 
-Zunächst haben wir ein Video auf Youtube gefunden (https://www.youtube.com/watch?v=rKbc6voQnHw) , wo ein Programmierer nicht in der NodeJs console auf der Webseite AWS Lambda gearbeitet hat, sondern sich Node Js heruntergeladen hat. In seinen Videos erklärt er wie die Programmiersprache NodeJs funktioniert und wie man mit Node JS einen Alexa Skill baut. Zudem erklärt er, dass es auch Node JS Module gibt, die von Programmierern überall auf der Welt programmiert werden. In Node Modules werden Funktionen zusammengefasst und definiert und danach für alle veröffentlicht. BSP: Atom ordner stormarn speise !!!! Screenshot..
+Zunächst haben wir ein Video auf Youtube gefunden (https://www.youtube.com/watch?v=rKbc6voQnHw) , wo ein Programmierer nicht in der NodeJs console auf der Webseite AWS Lambda gearbeitet hat, sondern sich Node Js heruntergeladen hat. In seinen Videos erklärt er wie die Laufzeitumgebung NodeJs funktioniert und wie man mit Node JS einen Alexa Skill baut. Zudem erklärt er, dass es auch Node JS Module gibt, die von Programmierern überall auf der Welt programmiert werden. In Node Modules werden Funktionen zusammengefasst und definiert und danach für alle veröffentlicht. 
 npm = https://www.w3schools.com/whatis/whatis_npm.asp
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68019009-daf28200-fc9a-11e9-8dff-8780cd55229c.png)
