@@ -361,6 +361,8 @@ async function leseSpeiseplan(){
 
 ```
 
+https://entwickler.de/online/javascript-ueberall-webserverprogrammierung-mit-node-js-159630.html
+
 Diese Funktion haben wir dann gespeichert. Als nächstes wollten wir ausprobieren, ob unsere neu bearbeitete Funktion funktioniert. Wir haben unsere Funktion wieder einmal in einen Zip-komprimierten Ordner umgewandelt, damit dieser auf AWS hochgeladen werden kann. Wenn dieser hochgeladen wurde und die Funktion in AWS gespeichert wurde, kann der Skill in der Amazon Developer Console getestet werden.
 
 
