@@ -219,19 +219,23 @@ Zusammengefasst haben wir jetzt einen Skill bei Amazon Alexa mithilfe des Alexa 
 
 # Ablesen des Speiseplans von der Stormarnschule-Webseite
 
+
+
 Wir haben uns entschieden nochmal ein Alexa Skill zu bauen, aber diesmal mit Slots. Was bedeutet dass wir die Frage stellen : "Was gibt es am (Tag) zu essen in der Cafeteria?"
 Den (Tag) definieren wir uns unter den Slots als Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag und Sonntag. Jetzt können wir nicht nur die Frage stellen was gibt es morgen zu essen, sondern wir können es auf jeden Tag definieren.
 Da sich der Cafeteria Speiseplan jedoch jede Woche aktualisiert, hatten wir die Idee den Speiseplan von der (stormarnschule.de) Stormarnschule Webseite ablesen zu lassen. Somit ist der Speiseplan immer aktuell. Zuvor haben wir die NodeJs console auf AWS genutzt ,um Veränderungen am Code vorzunehmen. Von dort konnten wir die Antworten definieren zu der Frage was gibt es morgen zu essen?. Siehe Beispiel aus unserer Stundenplan Funktion.(Antwort auf - stunden und plan; Antwort auf- Hilfe; Antwort auf - wie ist mein Stundenplan morgen)
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68013273-c3140180-fc8c-11e9-811b-8bf1ab05ff1f.png)
 ***
- All diese Antworten haben wir im Code (AWS Lambda Funktion NodeJS Console unter index.js) programmiert. Wir wollen jetzt aber das eine Funktion die Stormarnschule Webseite nach dem Speiseplan fragt.
+ All diese Antworten haben wir im Code (AWS Lambda Funktion NodeJS Console unter index.js)
+![image](https://user-images.githubusercontent.com/54152589/68399778-36c77a00-0177-11ea-8f06-8d2a48a47bee.png) index js
+ programmiert. Wir wollen jetzt aber das eine Funktion die Stormarnschule Webseite nach dem Speiseplan fragt.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68016694-610bca00-fc95-11e9-98be-f4ef8c346959.png)
 ![image](https://user-images.githubusercontent.com/54152589/68016735-754fc700-fc95-11e9-8e2c-56b8aa39bc07.png)
 ***
 
-Als nächstes bauen wir eine eigene Funktion, die auf den Server zugreift, wo die Stormarnschule-Webseite (gespeichert)/liegt ist. Und von dieser Webseite wird nur der Cafeteria Speiseplan gebraucht und vorgelesen werden. Wie machen wir das jetzt? Bei unseren Recherchen sind wir zunächst auf eine Website gekommen, die erklärt wie Server und Computer interagieren und wie es zustande kommt, dass eine Webseite aufgerufen wird.(https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works).
+Als nächstes bauen wir eine eigene Funktion, die auf den Server zugreift, wo die Stormarnschule-Webseite !(gespeichert)/liegt ist. Und von dieser Webseite wird nur der Cafeteria Speiseplan gebraucht und vorgelesen werden. Wie machen wir das jetzt? Bei unseren Recherchen sind wir zunächst auf eine Website gekommen, die erklärt wie Server und Computer interagieren und wie es zustande kommt, dass eine Webseite aufgerufen wird.(https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works).
 Bei den Recherchen haben wir herausgefunden, dass wir ein http request brauchen. Denn der Webserver verarbeitet die Informationen und sendet einen HTTP-Statuscode. Bei erfolgreicher Anforderung sendet der Server ein Datenpaket mit allen für die Seite erforderlichen Informationen an den Webbrowser. Wir versuchen also einen Datenaustausch mithilfe von http zu machen.
 
 Webseiten bestehen im Allgemeinen aus HTML-, CSS- und JavaScript-Dateien, deren Codezeilen detaillierte Informationen darüber enthalten, wie die Webseite dargestellt werden soll. Während HTML-Dokumente die Struktur und Kontrolle einer Webseite definieren, werden die Designinformationen in Cascading Style Sheets (CSS-Dateien) angegeben. Elemente, die die Benutzerinteraktion auf der Webseite unterstützen, werden in der Regel mit JavaScript implementiert. Die Rendering-Engine des Webbrowsers bestimmt, wie der Code interpretiert wird. Je nach verwendetem Webbrowser können Webseiten ein anderes Erscheinungsbild haben. (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/)
@@ -271,6 +275,9 @@ Es gibt ein node.js Modul, welches genau dies tut namens HTML parser. Diesen kan
 ```
 npm install --save node-html-parser
 ```
+
+![image](https://user-images.githubusercontent.com/54152589/68400110-c4a36500-0177-11ea-8ba2-73f01b85479c.png) 
+
 Um sicher zu gehen, dass Node Js Module in den gewünschten Ordner installiert werden können, muss man in der Eingabeaufforderung /(cmd)/Kommandozeilenbefehle zunächst mit dem cd-(Change Directory)-Befehl zu dem Projektordner des zuvor heruntergeladenen Alexa Skills navigieren. 
 In diesem kann man anschließend mit dem Befehl ,npm install—save node-html-parser‘ das Modul zum Editieren von HTML Inhalten zu dem Projekt hinzufügen. Folgend ist die Befehlfolge für unseren skill aufgezeigt:
 
@@ -290,6 +297,10 @@ const Alexa = require("ask-sdk");
 const https = require("https");
 const HTMLParser = require("node-html-parser");
 ```
+![image](https://user-images.githubusercontent.com/54152589/68399878-624a6480-0177-11ea-9af1-2d9b8c26fb62.png) 
+![image](https://user-images.githubusercontent.com/54152589/68399965-873ed780-0177-11ea-8df5-48d09d548990.png) http reason
+
+
 https://entwickler.de/online/javascript/html-parser-184537.html
 (https://www.youtube.com/watch?v=LoziivfAAjE)
 
@@ -363,6 +374,7 @@ async function leseSpeiseplan(){
 
 https://entwickler.de/online/javascript-ueberall-webserverprogrammierung-mit-node-js-159630.html
 https://www.ionos.de/digitalguide/websites/web-entwicklung/einfuehrung-in-nodejs/
+Videos zum Lernen von NodeJS https://www.youtube.com/watch?v=U57kU311-nE ; https://www.youtube.com/watch?v=BBOUfdUZIVo
 
 Diese Funktion haben wir dann gespeichert. Als nächstes wollten wir ausprobieren, ob unsere neu bearbeitete Funktion funktioniert. Wir haben unsere Funktion wieder einmal in einen Zip-komprimierten Ordner umgewandelt, damit dieser auf AWS hochgeladen werden kann. Wenn dieser hochgeladen wurde und die Funktion in AWS gespeichert wurde, kann der Skill in der Amazon Developer Console getestet werden.
 
