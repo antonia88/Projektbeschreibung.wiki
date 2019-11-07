@@ -348,8 +348,10 @@ Als nächstes muss aber auch noch die leseSpeiseplan abgelesen werden.
 Die Funktion für den Speiseplan ist asynchron, da das http Protokoll von der Stormarnschul webseite auch asynchron ist. Asynchron bedeuted, dass der Server nicht Bescheid sagt, wenn das http Protokoll da ist. Deshalb muss auch die Funktion lese Speiseplan gewartet werden. (await leseSpeiseplan)
 Die Funktion leseSpeisepln gibt ein Versprechen, den Webseiteninhalt zu holen.
 
-(erster eintrag von google wennn man nach alexa http request sucht unter step 2)
-
+(erster eintrag von google wennn man nach alexa http request sucht unter step 2) https://developer.amazon.com/de/blogs/alexa/post/a9ef18b2-ef68-44d4-86eb-dbdb293853bb/alexa-skill-recipe-making-http-requests-to-get-data-from-an-external-api
+***
+![image](https://user-images.githubusercontent.com/54152589/68405387-4b5c4000-0180-11ea-9d3c-5fe87285697a.png)
+***
 ```
 async function leseSpeiseplan(){
 
