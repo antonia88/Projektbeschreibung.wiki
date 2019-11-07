@@ -347,6 +347,9 @@ Der html.querySelectorAll ("p")[2].structuredText; gibt an in welchem p Text (Ht
 Als nächstes muss aber auch noch die leseSpeiseplan abgelesen werden.
 Die Funktion für den Speiseplan ist asynchron, da das http Protokoll von der Stormarnschul webseite auch asynchron ist. Asynchron bedeuted, dass der Server nicht Bescheid sagt, wenn das http Protokoll da ist. Deshalb muss auch die Funktion lese Speiseplan gewartet werden. (await leseSpeiseplan)
 Die Funktion leseSpeisepln gibt ein Versprechen, den Webseiteninhalt zu holen.
+
+(erster eintrag von google wennn man nach alexa http request sucht unter step 2)
+
 ```
 async function leseSpeiseplan(){
 
