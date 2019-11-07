@@ -311,6 +311,9 @@ const Essen_Handler =  {
 ```
 Dort gibt der Code an, was er antworten soll. Zunächst prüft der Code nach dem slotvalue.Tag.herdAs (in diesem Fall Mittwoch). Wenn [if (slotValues.Tag.heardAs)] er Mittwoch verstanden hat, wird gewartet (await) bis die Stormarnschul-Webseite wo der Speiseplan ist, erreicht worden ist und die Informationen mithilfe von const html = HTMLParser.parse(speise); strukturiert und herausgefiltert wurde, indem nur der Mittwoch vorgelesen wird. Falls Samstag oder Sonntag erfragt wird oder man Mittwoch falsch geschrieben hat, tritt die else Funktion ein und es wird eine andere Antwort herausgegeben. 
  (else {paragraphs = "an diesem Tag kein Essen in der Cafeteria";})
+Genauer:
+Nach let/var/const kann jeder beliebige Name stehen. Denn Namen definiert man für sich selber. var ist eine Variable und kann sich verändern, während eine const eine Konstante ist, die immer gleich/konstant bleibt. Der Essen Handler gibt..an.
+Der html.querySelectorAll ("p")[2].structuredText; gibt an in welchem p Text (Html Text) der Inhalt des Speiseplans für den Tag z.B Montag angibt. Das konnten wir nur durch ausprobieren herausfinden. Wir haben zuerst die Zahlen 0 eingesetzt ,wonach Alexa mit der Überschrift antwortete. Und erst die 2 gb den Inhalt des Gerichtes/Speiseplans für Montag an. Nach 8 haben wir ein Muster erkannt und haben festgestellt das die Tage/der p Text immer mit einem Unterschied von +3 zwischeneinander agieren(unterscheiden).
 ```
   let say = 'Hello from Stormarn Cafeteria. Es gibt ';
 
@@ -342,7 +345,8 @@ Dort gibt der Code an, was er antworten soll. Zunächst prüft der Code nach dem
           }
 ```
 Als nächstes muss aber auch noch die leseSpeiseplan abgelesen werden.
-
+Die Funktion für den Speiseplan ist asynchron, da das http Protokoll von der Stormarnschul webseite auch asynchron ist. Asynchron bedeuted, dass der Server nicht Bescheid sagt, wenn das http Protokoll da ist. Deshalb muss auch die Funktion lese Speiseplan gewartet werden. (await leseSpeiseplan)
+Die Funktion leseSpeisepln gibt ein Versprechen, den Webseiteninhalt zu holen.
 ```
 async function leseSpeiseplan(){
 
