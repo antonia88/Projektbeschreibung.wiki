@@ -225,7 +225,7 @@ Da sich der Cafeteria Speiseplan jedoch jede Woche aktualisiert, hatten wir die 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68013273-c3140180-fc8c-11e9-811b-8bf1ab05ff1f.png)
 ***
- All diese Antworten haben wir im Code (AWS Lambda Funktion NodeJS Console) programmiert. Wir wollen jetzt aber das eine Funktion die Stormarnschule Webseite nach dem Speiseplan fragt.
+ All diese Antworten haben wir im Code (AWS Lambda Funktion NodeJS Console unter index.js) programmiert. Wir wollen jetzt aber das eine Funktion die Stormarnschule Webseite nach dem Speiseplan fragt.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68016694-610bca00-fc95-11e9-98be-f4ef8c346959.png)
 ![image](https://user-images.githubusercontent.com/54152589/68016735-754fc700-fc95-11e9-8e2c-56b8aa39bc07.png)
@@ -236,14 +236,13 @@ Bei den Recherchen haben wir herausgefunden, dass wir ein http request brauchen.
 
 Webseiten bestehen im Allgemeinen aus HTML-, CSS- und JavaScript-Dateien, deren Codezeilen detaillierte Informationen darüber enthalten, wie die Webseite dargestellt werden soll. Während HTML-Dokumente die Struktur und Kontrolle einer Webseite definieren, werden die Designinformationen in Cascading Style Sheets (CSS-Dateien) angegeben. Elemente, die die Benutzerinteraktion auf der Webseite unterstützen, werden in der Regel mit JavaScript implementiert. Die Rendering-Engine des Webbrowsers bestimmt, wie der Code interpretiert wird. Je nach verwendetem Webbrowser können Webseiten ein anderes Erscheinungsbild haben. (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/)
 
- (Die Daten die dabei angefordert werden sind HTML Dateien. Die Hypertext Markup Language, abgekürzt HTML, ist eine textbasierte Auszeichnungssprache zur Strukturierung elektronischer Dokumente wie Texte mit Hyperlinks, Bildern und anderen Inhalten. HTML und CSS wird genutzt um Webseiten zu strukturieren und zu gestalten.) (https://www.ionos.com/digitalguide/websites/web-development/how-are-websites-accessed/). 
 
 Wir benötigen aber nicht alle Daten der Stormarnschule-Webseite, sondern nur ein Teil und zwar den Speiseplan. Die Funktion muss auf die Webseite zugreifen und nicht alles vorlesen, sondern nur den Speiseplan für den einen Tag.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68016861-ba73f900-fc95-11e9-9a78-6a2dd681f1b3.png)
 ***
 
-Zunächst haben wir ein Video auf Youtube gefunden (https://www.youtube.com/watch?v=rKbc6voQnHw) , wo ein Programmierer nicht in der NodeJs console auf der Webseite AWS Lambda gearbeitet hat, sondern sich Node Js heruntergeladen hat. In seinen Videos erklärt er wie die Laufzeitumgebung NodeJs funktioniert und wie man mit Node JS einen Alexa Skill baut. Zudem erklärt er, dass es auch Node JS Module gibt, die von Programmierern überall auf der Welt programmiert werden. In Node Modules werden Funktionen zusammengefasst und definiert und danach für alle veröffentlicht. 
+Als nächstes haben wir ein Video auf Youtube gefunden (https://www.youtube.com/watch?v=rKbc6voQnHw) , wo ein Programmierer nicht in der NodeJs console auf der Webseite AWS Lambda gearbeitet hat, sondern sich Node Js heruntergeladen hat. In seinen Videos erklärt er wie die Laufzeitumgebung NodeJs funktioniert und wie man mit Node JS einen Alexa Skill baut. Zudem erklärt er, dass es auch Node JS Module gibt, die von Programmierern überall auf der Welt programmiert werden. In Node Modules werden Funktionen zusammengefasst und definiert und danach für alle veröffentlicht. 
 npm = https://www.w3schools.com/whatis/whatis_npm.asp
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68019009-daf28200-fc9a-11e9-8dff-8780cd55229c.png)
@@ -253,31 +252,36 @@ Node Module : https://www.w3schools.com/nodejs/nodejs_modules.asp
 Diese Videos waren sehr hilfreich, um sich zurechtzufinden.
 Das haben wir auch einmal ausprobiert. (https://www.guru99.com/download-install-node-js.htmljs.html)(https://nodejs.org/de/download/) (https://www.w3schools.com/whatis/whatis_npm.asp)
 
- Wir haben NodeJs heruntergeladen und installiert. Durch das Herunterladen von Node JS ermöglicht das verwalten von Node Code Bausteinen (modulen). Im Anschluss haben wir den Alexa skill herunter geladen und in einen anderen Ordner extrahiert. Die Inhalte hiervon konnten wir uns im Atom editor angucken. Dies konnten damit wir in dem Atom ( ist ein Open-Source-Texteditor auf Basis von Electron, der von dem Projekt-Hosting-Dienst GitHub für Windows, macOS und Linux entwickelt wird. Electron besteht aus dem Webbrowser Chromium und dem JavaScript-Framework Node.js und erlaubt es, beliebige Anwendungen mit JavaScript, HTML und CSS zu erstellen)programmieren können. Daher haben wir der Datei den Namen index.js gegeben.  .... Als wir Nonpm install --save node-html-parserdeJS heruntergeladen haben, wurden die Node Modules automatisch mit heruntergeladen. (https://www.w3schools.com/whatis/whatis_npm.asp)
+ Wir haben NodeJs heruntergeladen und installiert. Durch das Herunterladen von Node JS ermöglicht das verwalten von Node Code Bausteinen (modulen). Im Anschluss haben wir den Alexa **Skill heruntergeladen** und in einen anderen Ordner extrahiert. 
 
-Zuvor haben wir gesagt, dass wir nur ein Teil der Daten der Stormarnschul-Webseite benötigen. Man braucht also nur ein Teil der HTML Daten. Wir schreiben jetzt aber eine Funktion in NodeJS. Vielleicht gibt es ja auch ein Node Js Modul, um HTML Text zu ordern bzw. herauszufiltern. (https://www.npmjs.com/package/node-html-parser)
-Es gibt ein node.js Modul, welches genau dies tut namens HTML parser. Diesen kann man ganz einfach installieren, indem man den Code (siehe unten) in die Kommandozeilenbefehle (cmd) eingibt.(https://www.npmjs.com/package/node-html-parser) (ganz simpel gegoogelt node js module html das erste war parser, der erste suchvorschlag von googel)
-```
-npm install --save node-html-parser
-```
-Um sicher zu gehen, dass Node Js Module in den gewünschten Ordner installiert werden können, muss man in der Eingabeaufforderung /(cmd)/Kommandozeilenbefehle zunächst mit dem cd-(Change Directory)-Befehl zu dem Projektordner des zuvor heruntergeladenen Alexa Skills navigieren. 
-In diesem kann man anschließend mit dem Befehl ‚npm install—save node-html-parser‘ das Modul zum Editieren von HTML Inhalten zu dem Projekt hinzufügen. Folgend ist die Befehlfolge für unseren skill aufgezeigt:
-
-```
- cd documents 
- cd code
- npm install--save node-html-parser
-```
-(alles nacheinander zuerst cd documents- dann warten und dann in den Documents die Datei Code holen und dann diesen npm installieren und es wird aktualisiert auf den neuesten Stand).
-
-Jetzt haben wir NodeJS heruntergeladen. Wir wollen aber nicht einen ganz neuen Alexa Skill programmieren, sondern den neu programmierten Alexa skill mit slots nutzen. Dafür benötigen wir den Node JS Code des Skills von der AWS Webseite. Wir öffnen die AWS Lambda gehen auf Funktionen und suchen uns die serverless-alexa-skill-kit... funktion aus.
+Wir wollen aber nicht einen ganz neuen Alexa Skill programmieren, sondern den neu programmierten Alexa skill mit slots nutzen. Dafür benötigen wir den Node JS Code des Skills von der AWS Webseite. Wir öffnen die AWS Lambda gehen auf Funktionen und suchen uns die serverless-alexa-skill-kit... funktion aus.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68029138-e489e300-fcb6-11e9-9321-66bcf048bd84.png) 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68029201-08e5bf80-fcb7-11e9-857d-88790cb5498c.png) 
 ***
-Anschließend gehen wir auf Exportfunktion und klicken auf Bereitstellungspaket herunterladen. Der Code wird in Form eines Downloads heruntergeladen. In den Downloads wird dann die serverless-alexa-skill-kit kopiert und in einen neu erstellten Order eingefügt. Das Paket wird anschließend noch gezippt. (ZIP- kompromierter Ordner). Der ZIP-kompromierte Ordner wird später wichtig, wenn der NodeJs Code wieder zu AWS Lambda hochgeladen werden. Jetzt haben wir ein Ordner namens Code welches Node.js, node module, node parser html modul, NodeJS Code vom Alexa Skill beeinhaltet.
+Anschließend gehen wir auf Exportfunktion und klicken auf Bereitstellungspaket herunterladen. Der Code wird in Form eines Downloads heruntergeladen. In den Downloads wird dann die serverless-alexa-skill-kit kopiert und in einen neu erstellten Order eingefügt. Das Paket wird anschließend noch gezippt. (ZIP- kompromierter Ordner). Der ZIP-kompromierte Ordner wird später wichtig, wenn der NodeJs Code wieder zu AWS Lambda hochgeladen werden. Jetzt haben wir ein Ordner namens Code welches index.js, node module, node parser html modul, NodeJS Code vom Alexa Skill beeinhaltet.
 => Jetzt kann in dem Programm Atom der Ordner Code geöffnet werden und wir können am Computer unser Projekt fortführen.
+
+Die Inhalte hiervon konnten wir uns im Atom editor angucken.  Atom ist ein Open-Source-Texteditor auf Basis von Electron, der von dem Projekt-Hosting-Dienst GitHub für Windows, macOS und Linux entwickelt wird. Electron besteht aus dem Webbrowser Chromium und dem JavaScript-Framework Node.js und erlaubt es, beliebige Anwendungen mit JavaScript, HTML und CSS zu erstellen. ( Daher haben wir der Datei den Namen index.js gegeben.  .... Als wir Nonpm install --save node-html-parserdeJS heruntergeladen haben, wurden die Node Modules automatisch mit heruntergeladen. )(https://www.w3schools.com/whatis/whatis_npm.asp)
+
+Zuvor haben wir gesagt, dass wir nur einen Teil der Daten der Stormarnschul-Webseite benötigen. Man braucht also nur ein Teil der HTML Daten. Wir schreiben jetzt aber eine Funktion in NodeJS. Vielleicht gibt es ja auch ein Node Js Modul, um HTML Text zu ordern bzw. herauszufiltern. (https://www.npmjs.com/package/node-html-parser)
+
+Es gibt ein node.js Modul, welches genau dies tut namens HTML parser. Diesen kann man ganz einfach installieren, indem man den Code (siehe unten) in die Kommandozeilenbefehle (cmd) eingibt.(https://www.npmjs.com/package/node-html-parser) (ganz simpel gegooglelt node js module html das erste war parser, der erste suchvorschlag von google)
+```
+npm install --save node-html-parser
+```
+Um sicher zu gehen, dass Node Js Module in den gewünschten Ordner installiert werden können, muss man in der Eingabeaufforderung /(cmd)/Kommandozeilenbefehle zunächst mit dem cd-(Change Directory)-Befehl zu dem Projektordner des zuvor heruntergeladenen Alexa Skills navigieren. 
+In diesem kann man anschließend mit dem Befehl ,npm install—save node-html-parser‘ das Modul zum Editieren von HTML Inhalten zu dem Projekt hinzufügen. Folgend ist die Befehlfolge für unseren skill aufgezeigt:
+
+```
+ cd documents 
+ cd code
+ npm install--save node-html-parser
+
+```
+(alles nacheinander zuerst cd documents- dann warten und dann in den Documents die Datei Code holen und dann diesen npm installieren und es wird aktualisiert auf den neuesten Stand).
+
 
 Jetzt können wir unsere Funktion schreiben.
 Die erste und zweite Zeile waren schon vorgegeben. Die erste Zeile sagt soviel aus wie, dass Alexa mit eingebunden ist und benötigt wird, die zweite Zeile sagt, dass die http von unsere Webseite stormarnschule.de benötigt wird und zuletzt wird noch das Node Modul HTML parser mit eingebunden, welches die zurückkommenden Daten sortiert, sodass nur der Speiseplan übrig bleibt. 
@@ -287,12 +291,14 @@ const https = require("https");
 const HTMLParser = require("node-html-parser");
 ```
 https://entwickler.de/online/javascript/html-parser-184537.html
+(https://www.youtube.com/watch?v=LoziivfAAjE)
+
 Wenn du Alexa die Frage stellst: " Was gibt es Mittwoch zu essen" , dann springt der Code zum Essen handler.
 
 ```
 const Essen_Handler =  {
 ```
-Dort gibt der Code an, was er antworten soll. Zunächst prüft der Code nach dem slotvalue.Tag.herdAs (in diesem Fall Mittwoch). Wenn [if (slotValues.Tag.heardAs)] er Mittwoch verstanden hat, wird gewartet (await) bis die Stormarnschul-Webseite wo der Speiseplan ist, erreicht worden ist und die Informationen mithilfe von const html = HTMLParser.parse(speise); strukturiert und herausgefiltert wurde, indem nur der Mittwoch vorgelesen wird. Falls keine Internetverbindung besteht oder man Mittwoch falsch geschrieben hat, tritt die else Funktion ein und es wird eine andere Antwort herausgegeben. 
+Dort gibt der Code an, was er antworten soll. Zunächst prüft der Code nach dem slotvalue.Tag.herdAs (in diesem Fall Mittwoch). Wenn [if (slotValues.Tag.heardAs)] er Mittwoch verstanden hat, wird gewartet (await) bis die Stormarnschul-Webseite wo der Speiseplan ist, erreicht worden ist und die Informationen mithilfe von const html = HTMLParser.parse(speise); strukturiert und herausgefiltert wurde, indem nur der Mittwoch vorgelesen wird. Falls Samstag oder Sonntag erfragt wird oder man Mittwoch falsch geschrieben hat, tritt die else Funktion ein und es wird eine andere Antwort herausgegeben. 
  (else {paragraphs = "an diesem Tag kein Essen in der Cafeteria";})
 ```
   let say = 'Hello from Stormarn Cafeteria. Es gibt ';
@@ -324,6 +330,37 @@ Dort gibt der Code an, was er antworten soll. Zunächst prüft der Code nach dem
           paragraphs = "an diesem Tag kein Essen in der Cafeteria";
           }
 ```
+Als nächstes muss aber auch noch die leseSpeiseplan abgelesen werden.
+
+```
+async function leseSpeiseplan(){
+
+    return new Promise((resolve, reject) => {
+    https.get("https://www.stormarnschule.de/aktuelles/speiseplan", (res) => {
+      if (res.statusCode.toString() !== '200') {
+        reject(new Error(`http statuse ${res.statusCode.toString()}`));
+      }
+
+      res.setEncoding("utf8");
+      let body = "";
+      res.on("data", (chunk) => { body += chunk; });
+      res.on("end", () => {
+        try {
+          resolve(body);
+        } catch (e) {
+          console.error(e.message);
+          reject(e);
+        }
+      });
+    }).on("error", (e) => {
+      console.error(`https.get error: ${e.message}`);
+      reject(e);
+    }).end();
+  });
+}
+
+```
+
 Diese Funktion haben wir dann gespeichert. Als nächstes wollten wir ausprobieren, ob unsere neu bearbeitete Funktion funktioniert. Wir haben unsere Funktion wieder einmal in einen Zip-komprimierten Ordner umgewandelt, damit dieser auf AWS hochgeladen werden kann. Wenn dieser hochgeladen wurde und die Funktion in AWS gespeichert wurde, kann der Skill in der Amazon Developer Console getestet werden.
 
 
@@ -335,8 +372,8 @@ https://www.w3schools.com/nodejs/nodejs_modules.asp
 1. HelpIntent
 Der HelpIntent hat ab und zu funktioniert, aber ist im Endeffekt nicht sehr zuverlässig. 
 
-2. Limitierte Funktion
-Unsere neu erstellte Funktion (leseSpeiseplan), die den Stundenplan von der Stormarnschule Webseite abliest funktioniert nicht, wenn ein nicht bekanntes Zeichen wie ein & auf dem Speiseplan steht. Da Alexa das Zeichen nicht kennt, bricht es den Vorgang ab.
+2. Alexa mag keine Sonderzeichen
+Unsere neu erstellte Funktion (leseSpeiseplan), die den Stundenplan von der Stormarnschule Webseite abliest funktioniert nicht, wenn ein nicht bekanntes Zeichen wie ein & auf dem Speiseplan steht. Da Alexa das Sonderzeichen nicht kennt, bricht es den Vorgang ab.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68030426-bce84a00-fcb9-11e9-950c-620b1ffa28bf.png)
 ***
@@ -345,7 +382,7 @@ Unsere neu erstellte Funktion (leseSpeiseplan), die den Stundenplan von der Stor
 Die Funktion (leseSpeiseplan) funktionierte nur mit dem HTML Parser Modul von NodeJS, weshalb wir daher NodeJS heruntergeladen haben und dazu den HTML Parser Modul. Wir wussten nicht ob man auch ein Node JS Modul in AWS LAmbda hinzufügen konnten. Im Internet sind wir nur auf die Weise gestoßen Node JS herunterzuladen.
 
 4. Fehlermeldungen
-Natürlich hat unsere Funktion nicht beim ersten Mal schon funktioniert. Nach vielen Versuchen und Anläufen hat er uns endlich mal keine Fehlermeldung gezeigt. Zum Ende hin haben wir herausgefunden, wo wir die Gründe der Fehlermeldung auf AWS Lambda nachschauen können. screenshot!
+Natürlich hat unsere Funktion nicht beim ersten Mal schon funktioniert. Nach vielen Versuchen und Anläufen hat er uns endlich mal keine Fehlermeldung gezeigt. Zum Ende hin haben wir herausgefunden, wo wir die Gründe der Fehlermeldung auf AWS Lambda nachschauen können. Neben der Konfiguration kann man Überwachung auswählen und die Protokolle in der Cloud Watch anzeigen lassen, wodurch mam alle Fehlermeldungen sehen kann und sehen warum der Test fehlgeschlagen hat.
 
 # Ergebnis
 ***
@@ -353,6 +390,8 @@ Natürlich hat unsere Funktion nicht beim ersten Mal schon funktioniert. Nach vi
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68023590-dda7a400-fca7-11e9-9c5b-4c2c3355cb2b.png)
 ***
-Der Alexa Cafeteria Speiseplan mit dem Invocation Name stormarn speise ist unser fertiger Alexa Skill. Mithilfe von einer Spracherkennungssoftware von Amazon kann man Alexa nach dem Speiseplan der Cafeteria von Montag bis Sonntag fragen. 
+Der Alexa Cafeteria Speiseplan mit dem Invocation Name stormarn speise ist unser fertiger Alexa Skill. Mithilfe von einer Spracherkennungssoftware von Amazon kann man Alexa nach dem Speiseplan der Cafeteria von Montag bis Sonntag fragen.
+
+Am Ende haben wir diesen Code geschrieben.
 
 ##Das Testen des Skills auf anderen Geräten
