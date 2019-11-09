@@ -312,37 +312,103 @@ const Essen_Handler =  {
 Dort gibt der Code an, was er antworten soll. Zunächst prüft der Code nach dem slotvalue.Tag.herdAs (in diesem Fall Mittwoch). Wenn [if (slotValues.Tag.heardAs)] er Mittwoch verstanden hat, wird gewartet (await) bis die Stormarnschul-Webseite wo der Speiseplan ist, erreicht worden ist und die Informationen mithilfe von const html = HTMLParser.parse(speise); strukturiert und herausgefiltert wurde, indem nur der Mittwoch vorgelesen wird. Falls Samstag oder Sonntag erfragt wird oder man Mittwoch falsch geschrieben hat, tritt die else Funktion ein und es wird eine andere Antwort herausgegeben. 
  (else {paragraphs = "an diesem Tag kein Essen in der Cafeteria";})
 Genauer:
-Nach let/var/const kann jeder beliebige Name stehen. Denn Namen definiert man für sich selber. var ist eine Variable und kann sich verändern, während eine const eine Konstante ist, die immer gleich/konstant bleibt. Der Essen Handler gibt..an.
+Nach let/var/const kann jeder beliebige Name stehen. Denn Namen definiert man für sich selber. var ist eine Variable und kann sich verändern, während eine const eine Konstante ist, die immer gleich/konstant bleibt. Der Essen Handler enthält alle Information die Alexa benötigt, sobald ein Schlüsselsatz wie z.B "was gibt es Montag zu essen" registriert hat und was darauf geantwortet werden soll. Das Ausführen der Handler Methoden übernimmt AWS Lambda.
 Der html.querySelectorAll ("p")[2].structuredText; gibt an in welchem p Text (Html Text) der Inhalt des Speiseplans für den Tag z.B Montag angibt. Das konnten wir nur durch ausprobieren herausfinden. Wir haben zuerst die Zahlen 0 eingesetzt ,wonach Alexa mit der Überschrift antwortete. Und erst die 2 gb den Inhalt des Gerichtes/Speiseplans für Montag an. Nach 8 haben wir ein Muster erkannt und haben festgestellt das die Tage/der p Text immer mit einem Unterschied von +3 zwischeneinander agieren(unterscheiden).
 ```
-  let say = 'Hello from Stormarn Cafeteria. Es gibt ';
+ // nur beim Essen_Handler und leseSpeiseplan habe ich Änderungen vorgenommen.
+const Essen_Handler =  {
+    canHandle(handlerInput) {
+        const request = handlerInput.requestEnvelope.request;
+        return request.type === 'IntentRequest' && request.intent.name === 'Essen' ;
+    },
+    // Funktion ist asynchron, da wir mit HTTP hantieren und dies eine asynchrones Protokoll ist
+    // Sonst kann await siehe Zeile 185 nicht benutzt werden. Deshalb vor handle das Wort asnyc.
+    // Hiermit warnen wir quasi schonmal vor. Mehr wurde an dieser Stelle nicht verändert.
+    async handle(handlerInput) {
+        const request = handlerInput.requestEnvelope.request;
+        const responseBuilder = handlerInput.responseBuilder;
+        let sessionAttributes = handlerInput.attributesManager.getSessionAttributes();
 
-   
+        // Definition einer Variable (say), welche den Text enthält, den Alexa spricht.
+        let say = 'Hello from Stormarn Cafeteria. Es gibt ';
 
+        let slotStatus = '';
+        let resolvedSlot;
+
+        let slotValues = getSlotValues(request.intent.slots);
+
+
+         // Prüfung ob der angegebene Tag ein gültiger Wert ist bzw. gesetzt ist.
         if (slotValues.Tag.heardAs) {
-          const speise = await leseSpeiseplan();
-          const html = HTMLParser.parse(speise);
+          // Aufruf der Helfer Methode leseSpeiseplan().
+          // Diese ruft die Stormarnschul-Webseite (des Speiseplans) auf und
+          // gibt den HTMl Text dieser zurück.
+          // await sagt, dass der Code auf eine Antwort der Methode aktiv wartet
+          const speiseplanText = await leseSpeiseplan();
+          // Html Text wird mit dem node_module HTML_Parser in eine strukturierte Form gebracht.
+          const structuredHtml = HTMLParser.parse(speiseplanText);
+          // Wir speichern uns den Tag aus dem Eingabetext ab.
           const tag = slotValues.Tag.heardAs;
 
-          var paragraphs;
+          // var ausgabe reserviert Speicherplatz für unsere Ausgabe.
+          var ausgabe;
+          // folgend prüfen wir welcher tag eingegeben wurde
+          // wird ein Treffer gefunden, ermitteln wir aus dem Html text, die zu dem Wochentag zugehörige Passage
+          // aus dem Speiseplan. Diese speichern wir in unserer Ausgabe ab.
           if(tag == "montag") {
-          paragraphs = html.querySelectorAll("p")[2].structuredText;
+            // in dem strukturierten Html suchen wir zunächst nach allen Texten.
+            // in Html wird ein Text immer mit einem p tag umschlossen.
+            // [querySelectorAll ist ein Element aus dem Node Html Parser (https://www.npmjs.com/package/node-html-parser)]
+            // nun haben wir eine Liste aller Textelemte der Speiseplan Seite
+            // Die Zahl hinter der Methode beschreibt welches Textelement ausgegeben werden soll.
+            // Die richtigen Zahleb haben wir durch Ausprobieren gefunden
+            // 'structuredText' am Ende wandelt unsere Auswahl in menschlich lesbaren Text zurück um.
+          ausgabe = structuredHtml.querySelectorAll("p")[2].structuredText;
           }
           else if (tag == "dienstag"){
-          paragraphs = html.querySelectorAll("p")[5].structuredText;
+          ausgabe = structuredHtml.querySelectorAll("p")[5].structuredText;
           }
           else if (tag == "mittwoch"){
-          paragraphs = html.querySelectorAll("p")[8].structuredText;
+          ausgabe = structuredHtml.querySelectorAll("p")[8].structuredText;
           }
           else if (tag == "donnerstag"){
-          paragraphs = html.querySelectorAll("p")[11].structuredText;
+          ausgabe = structuredHtml.querySelectorAll("p")[11].structuredText;
           }
           else if (tag == "freitag"){
-          paragraphs = html.querySelectorAll("p")[14].structuredText;
+          ausgabe = structuredHtml.querySelectorAll("p")[14].structuredText;
           }
           else {
-          paragraphs = "an diesem Tag kein Essen in der Cafeteria";
+            // Ausgabe falls kein gültiger Wochentag genannt wurde
+            ausgabe = "an diesem Tag kein Essen in der Cafeteria";
           }
+
+          // Ausgabe wird in der Console ausgegeben, um im Fehlerfall analysieren zu können
+          console.log(ausgabe);
+          // Ausgabe wird an den Alexa Sprech-Text (gespeichert in say) angehangen
+          say += ausgabe;
+
+        // Fehlerbehandlung falls falsche Eingaben kommen
+        // Wurde von Alexa Lambda erzeugt. Wir haben hier nur Texte angepasst.
+        } else {
+            slotStatus += 'Der angegebene Tag war ungültig. ';
+        }
+
+
+        if( (slotValues.Tag.ERstatus === 'ER_SUCCESS_NO_MATCH') ||  (!slotValues.Tag.heardAs) ) {
+            slotStatus += 'A few valid values are, ' + sayArray(getExampleSlotValues('Essen','Tag'), 'or');
+        }
+
+        say += slotStatus;
+
+        // say beeinhaltet den Text für unsere Ausgabe. Diese soll von Alexa gesprochen werden.
+        // Alexa spricht den Text nur dann, wenn wir unsere say-Variable in den speak-baustein mit einbinden.
+        // Der unten dafür dargestellte Code war schon in der AWS Funktion mit beeinhltet.
+        return responseBuilder
+            .speak(say)
+            .reprompt('try again, ' + say)
+            .getResponse();
+    },
+};
 ```
 Als nächstes muss aber auch noch die leseSpeiseplan abgelesen werden.
 Die Funktion für den Speiseplan ist asynchron, da das http Protokoll von der Stormarnschul webseite auch asynchron ist. Asynchron bedeuted, dass der Server nicht Bescheid sagt, wenn das http Protokoll da ist. Deshalb muss auch die Funktion lese Speiseplan gewartet werden. (await leseSpeiseplan)
@@ -353,17 +419,37 @@ Die Funktion leseSpeisepln gibt ein Versprechen, den Webseiteninhalt zu holen.
 ![image](https://user-images.githubusercontent.com/54152589/68405387-4b5c4000-0180-11ea-9d3c-5fe87285697a.png)
 ***
 ```
+
+// Hilfsfunktion für das Abrufen der Stormarnschule-Speiseplan-Webseite
+// Async da es sich bei HTTP um ein asynchrones Protokoll handelt.
+// Die Funktion basiert auf den Anleitungen zum schrieben einer HTTP Request Funktion zweier Webseiten:
+// https://docs.aws.amazon.com/de_de/lambda/latest/dg/nodejs-prog-model-handler.html
+// https://developer.amazon.com/de/blogs/alexa/post/a9ef18b2-ef68-44d4-86eb-dbdb293853bb/alexa-skill-recipe-making-http-requests-to-get-data-from-an-external-api
 async function leseSpeiseplan(){
-
+    // Da Http nicht direkt eine Antwort gibt, kann unsere Methode nur ein
+    //'Verprechen' zurückgeben, dass es die Daten weitergibt, sobald sie da sind.
     return new Promise((resolve, reject) => {
+    // https ist ein Node Modul, welches ganz oben eingebunden ist (bereits von Alexa Lambda gemacht)
+    // Mit https setzen wir einen GET Request auf die URL der Stormarnschule ab.
+    // res steht für Response und enthält die Antwort, sobald diese eintrifft.
     https.get("https://www.stormarnschule.de/aktuelles/speiseplan", (res) => {
+      // Prüfung auf HTTP Status code. 200 steht für ok. Kommt etwas anderes soll ein Fehler ausgegeben werden.
       if (res.statusCode.toString() !== '200') {
-        reject(new Error(`http statuse ${res.statusCode.toString()}`));
+        // Falls der Status Code nicht 200 ist, wird für die Fehleranalyse im Log der Status Code angezeigt.
+        // Ohne diese Zeile könnte man Fehler nicht im Amazon Lambda Cloudwatch Log sehen.
+        // ${} wird gebraucht um den status code zusammen mit dem Text auszugeben
+        // (https://stackoverflow.com/questions/35835362/what-does-dollar-sign-and-curly-braces-mean-in-a-string-in-javascript)
+        reject(new Error(`http status ${res.statusCode.toString()}`));
       }
-
+      // Übernommen aus Alexa Webseiten, siehe Kommentar an Funktionskopf (leseSpeiseplan())
       res.setEncoding("utf8");
       let body = "";
+      // wenn Daten ankommen, kommen die evenutell in mehreren Paketen?
+      // folgend werden die Daten aneinandergehängt
       res.on("data", (chunk) => { body += chunk; });
+      // Wird das Ende der Daten erreicht soll versucht werden die Daten an den Aufrufer dieser Funktion weiterzugeben,
+      // im Fehlerfall wird wieder eine Nachricht in die Console AMAZON Cloudwatch gestellt.
+      // Rest aus Internetquellen übernommen.
       res.on("end", () => {
         try {
           resolve(body);
@@ -372,12 +458,11 @@ async function leseSpeiseplan(){
           reject(e);
         }
       });
-    }).on("error", (e) => {
-      console.error(`https.get error: ${e.message}`);
-      reject(e);
     }).end();
-  });
+      });
 }
+    
+
 
 ```
 
