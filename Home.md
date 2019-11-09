@@ -419,3 +419,7 @@ Der Alexa Cafeteria Speiseplan mit dem Invocation Name stormarn speise ist unser
 Am Ende haben wir diesen Code geschrieben.
 
 ##Das Testen des Skills auf anderen Geräten
+
+
+Alexa Promise http request
+https://docs.aws.amazon.com/de_de/lambda/latest/dg/nodejs-prog-model-handler.html
