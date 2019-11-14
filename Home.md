@@ -43,6 +43,7 @@ Das **Bauen** eines eigenen Skills mithilfe des Alexa Skill Kits:
 ***
 Es braucht nur **vier Schritte** zum Erstellen eines Alexa Skills. Zuerst wird der Aufrufname (Invocation Name) festgelegt. Den Namen kann man sich selbst aussuchen (muss aber zwei Wörter lang sein) und wird später genutzt zum Aufrufen unseres Skills. So wie z.B **Alexa**, sag mir...
 Unser Aufrufname heißt **cafe speise**, was gibt es morgen ...
+Unser Kalender Skill wird genau so wie der Speiseplan Skill erstellt. Nur wird er mit **schul kalender** aufgerufen und und wir geben natürlich andere Fragen vor. Erst an der AWS Lambda Schnittstelle wird es Unterschiede geben. 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66555638-4be8c300-eb4f-11e9-8fe7-552670399a4b.png)
 ***
