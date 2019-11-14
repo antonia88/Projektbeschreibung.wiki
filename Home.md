@@ -87,24 +87,23 @@ Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560160-147e1480-eb57-11e9-9c61-5c47ba07a23a.png)
 ***
-***
 ![image](https://user-images.githubusercontent.com/54152589/66560356-89e9e500-eb57-11e9-8d41-55e6f75e0ed4.png)
 ***
-An dem Screenshot kann man die **Funktion des Endpoints** graphisch gut darstellen. Man sieht den Alexa Skill Kit von dem wir den Skill gebaut haben. Dann sieht man die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa cloud watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server. ...
+In dem Screenshot kann man die **Funktion des Endpoints** graphisch gut erkennen. Man sieht das Alexa Skill Kit von der wir den Skill gebaut haben und man sieht die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa Cloud Watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server. ...
 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
 ***
-Danach passieren nur noch 3 Sachen:
+Danach passieren nur noch 3 Schritte:
 1. der Code des Jason Editors wird in die AWS Funktion eingesetzt
 2. die Quaifikations ID wird in AWS eingesetzt (somit kennt AWS den Alexa Skill Kit Console)
-3. der AWS Link wird als Endpoint in die Developer Console eingesetzt (somit kennt die Alexa Skill Kit Console die Funktion AWS)
+3. der AWS Link wird als Endpoint in die Developer Console eingesetzt (so erkennt die Alexa Skill Kit Console die Funktion AWS)
 
 
 
 ## **1.**
 
-Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Der initiate **Funktionscode** bietet ein Gerüst in welchem man seinen Skill aufbauen kann. Amazon stellt einen Generator zur Verfügung(https://s3.amazonaws.com/webappvui/skillcode/v2/index.html) mit den sich ein weitaus spezifischeres Gerüst erstellen lässt. Wir nutzen diesen, um den initiaten Code zu ersetzen. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funktionscode. 
+Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Der initiierte **Funktionscode** bietet ein Gerüst in welchem man seinen Skill aufbauen kann. Amazon stellt einen Generator zur Verfügung (https://s3.amazonaws.com/webappvui/skillcode/v2/index.html) mit den sich ein weitaus spezifischeres Grundgerüst erstellen lässt. Wir nutzen diesen, um den initiierten Code zu ersetzen. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funktionscode. 
 Stattdessen **löschen** wir den **Funktionscode** unserer AWS Lambda Funktion und ersetzen den Code mit dem Code aus dem Jason Editor aus der Amazon Developer Console.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png) 
@@ -114,23 +113,20 @@ Wir gehen zurück in den Alexa Skill Kit und **kopieren** den Code des **Jason E
 ![image](https://user-images.githubusercontent.com/54152589/66563169-7ccff480-eb5d-11e9-8559-893261e94746.png) 
 ***
 Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der Webseite **amazon aws eingesetzt** und übersetzt. (https://s3.amazonaws.com/webappvui/skillcode/v2/index.html)
-Dabei ist es wichtig die richtige Webseite zu nehmen ansonsten kann es am Ende nicht funktionieren. Zuerst haben wir die Webseite skillinator genommen, welche aber den Code aus dem Jason Editor nicht richtig übersetzt hat.
+Dabei ist es wichtig die richtige Webseite zu nehmen ansonsten funktioniert es am Ende nicht richtig. Zuerst haben wir die Webseite skillinator genommen, die aber den Code aus dem Jason Editor nicht richtig übersetzt hat.
 (https://skillinator.io/)
-Die Webseite amazon aws wird zumal von Amazon bereitgestellt. Der Jason Code wird in Lambda verständliche Sprache also in NodeJS (Node Java Script) übersetzt. Der NodeJS Code wird anschließend kopiert und in die AWS Lambda Funktion eingesetzt.
+Die Webseite amazon aws wird außerdem von Amazon bereitgestellt. Der Jason Code wird in Lambda verständliche Sprache also in NodeJS (Node Java Script) übersetzt. Der NodeJS Code wird anschließend kopiert und in die AWS Lambda Funktion eingesetzt.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png) 
 ***
-Der übersetzte/generierte Code wird nun **in** die serverlose AWS Lambda **Funktion** in den leeren Funktionscode **eingefügt.**
-
-
-
+Der übersetzte/generierte Code wird nun **in** die serverlose AWS Lambda **Funktion**, also in den leeren Funktionscode **eingefügt.**
 
 
 
 ## **2.**
 Damit die AWS Funktion und die Alexa Skill Kit Console miteinander kommunizieren können muss die **Qualifikations ID** der Alexa Skill Kit Console in die AWS Funktion eingefügt werden.  
 
-Die Qualifikations ID findet man unter Bereich des Endpoints.
+Die Qualifikations ID findet man unter Bereich des Endpoints in der Alexa Developer Console.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66564350-15677400-eb60-11e9-8ba6-e97226498442.png) 
 ***
@@ -138,7 +134,7 @@ Nachdem die Qualifikations ID und der Funktionscode eingesetzt wurde kann die Fu
 
 ## **3.**
 
-Danach hat die Funktion ein Link oben rechts in der Ecke entwickelt. Diesen **Link** musste nur noch **kopiert** und als Endpoint in die Alexa Skill Kit Developer Console eingesetzt werden.
+Danach hat die Funktion ein Link oben rechts in der Ecke entwickelt. Diesen **Link** musste nur noch **kopiert** und als Endpoint in die Alexa Skill Kit Developer Console eingesetzt werden. Dieser "Link" fungiert als Pfadweg, mit der die Verknüpfung der Developer Console und der AWS Funktion gewährleistet wird.
 Wenn der kopierte Link von der AWS Funktion als Endpoint in den Alexa Skill Kit Console eingesetzt wurde, kann der Endpoint gesaved(gespeichert) werden und das Modell neu bearbeiten und auf den neusten Stand gebracht werden.
 Link kopieren.
 
