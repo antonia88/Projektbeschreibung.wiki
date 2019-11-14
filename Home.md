@@ -227,7 +227,7 @@ Bei dem Skill Cafe Speise war dann aber die Herausforderung, dass wir nicht die 
     },
     
 ```
-Zusammengefasst haben wir jetzt einen Skill bei Amazon Alexa mithilfe des Alexa Skill Kit gebaut. Als Endpoint/Host-Programmierung haben wir wiederum eine von Alexa bereitgestellten Webservices (AWS) benutzt. Nachdem wir unseren Skill in der Console unter Test getestet haben, haben wir weitere Funktionen erstellt um unterschiedliche Funktionen auszuprobieren. 
+Zusammengefasst haben wir jetzt einen Skill bei Amazon Alexa mithilfe des Alexa Skill Kit gebaut. Als Endpoint/Host-Programmierung haben wir wiederum eine von Alexa bereitgestellten Webservices (AWS) benutzt. In der Developer Console können wir diesen SkillNachdem wir unseren Skill in der Console unter Test getestet haben, haben wir weitere Funktionen erstellt um unterschiedliche Funktionen auszuprobieren. 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68012889-a9be8580-fc8b-11e9-8570-27961106afd9.png)
 ***
