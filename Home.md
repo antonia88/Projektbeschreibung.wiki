@@ -96,7 +96,7 @@ In dem Screenshot kann man die **Funktion des Endpoints**  erkennen. Man sieht d
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
 ***
 Danach müssen nur noch 3 Schritte durchgeführt werden:
-1. der Code des Jason Editors wird in die AWS Funktion eingesetzt, nachdem er durch die Webseite übersetzt wurde
+1. der Code des Jason Editors wird in die AWS Funktion eingesetzt, nachdem er durch die Webseite https://s3.amazonaws.com/webappvui/skillcode/v2/index.html# übersetzt wurde
 2. die Quaifikations ID wird in AWS eingesetzt (somit kennt AWS die Alexa Skill Kit Console)
 3. der AWS Link wird als Endpoint in die Developer Console eingesetzt (somit kennt die Alexa Skill Kit Console die Funktion AWS)
 
@@ -133,16 +133,17 @@ Die Qualifikations ID findet man unter Bereich des Endpoints in der Alexa Develo
 ***
 Nachdem die Qualifikations ID und der Funktionscode eingesetzt wurde kann die Funktion gespeichert werden. 
 
+
+
 ## **3.**
 
 Danach hat die Funktion ein Link oben rechts in der Ecke entwickelt. Diesen **Link** musste nur noch **kopiert** und als Endpoint in die Alexa Skill Kit Developer Console eingesetzt werden. Dieser "Link" fungiert als Pfadweg, mit der die Verknüpfung der Developer Console und der AWS Funktion gewährleistet wird.
-Wenn der kopierte Link von der AWS Funktion als Endpoint in den Alexa Skill Kit Console eingesetzt wurde, kann der Endpoint gesaved(gespeichert) werden und das Modell neu bearbeiten und auf den neusten Stand gebracht werden.
+Wenn der kopierte Link von der AWS Funktion als Endpoint in den Alexa Skill Kit Console eingesetzt wurde, kann der Endpoint gesaved (gespeichert) werden und das Modell neu bearbeiten und auf den neusten Stand gebracht werden.
 Link kopieren.
 
-In den Endpoint in der Alexa Skill Kit Console einsetzen und **Endpoint speichern**.
+Der Endpoint wird in der Alexa Skill Kit Console einsetzen und als **Endpoint gespeichert**.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/67042108-76c2b080-f127-11e9-8afb-ecf93dcb86ed.png) 
-***
 ***
 ![image](https://user-images.githubusercontent.com/54152589/67042196-a83b7c00-f127-11e9-851a-805864f899d7.png) 
 ***
@@ -155,7 +156,7 @@ Auf der Hauptkonsole kann man sehen, dass alle vier Schritte beendet und abgehak
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66563770-ccfb8680-eb5e-11e9-90d4-28218cb052c0.png) 
 ***
-Als nächstes kann das Modell unter **"Test"**ausprobiert werden. Dabei wird der Invocation Name (Aufrufname) eingetragen(oder ausgesprochen wenn Mikrofon vorhanden) Wenn alles richtig gemacht wurde, gibt es eine kurze Antwort und der Programmiercode wird angezeigt. In dem Code können weitere Veränderungen vorgenommen werden, wie z.B die Fragen und Antworten.
+Als nächstes kann das Modell unter **"Test"**ausprobiert werden. Dabei wird der Invocation Name (Aufrufname) eingetragen (oder ausgesprochen wenn Mikrofon vorhanden). Wenn alles richtig gemacht wurde, gibt es eine kurze Antwort und der Programmiercode wird angezeigt. In dem Code können weitere Veränderungen vorgenommen werden, wie z.B die Fragen und Antworten.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66565905-e94df200-eb63-11e9-914a-9e0f133a822c.png)
 ***
@@ -164,26 +165,27 @@ Als nächstes kann das Modell unter **"Test"**ausprobiert werden. Dabei wird der
 
 Der Aufrufname hat uns länger beschäftigt und wir fanden ihn sehr interessant also sind wir dem Invocation Code auf die Schliche gekommen.
 
-Als erstes taucht der Invocation Name nach der Generation des Jason Editor in die Lambda Funktion auf. Die Webseite erkennt beim Übersetzen des Codes den Invocation Name und die Anzahl der Intents.
+Als Erstes taucht der Invocation Name nach der Generation des Jason Editor in die Lambda Funktion auf. Die Webseite erkennt beim Übersetzen des Codes den Invocation Name und die Anzahl der Intents.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66566028-38942280-eb64-11e9-8c02-fb8cf4e8c45b.png)
 ***
-Der übersetzte und eingesetzte Code in die AWS Funktion hat den invocation name auch im Code.
+Der übersetzte und eingesetzte Code in die AWS Funktion hat den Invocation Name auch im Code.
 ```
 cafe speise
 ``` 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66566089-5d889580-eb64-11e9-8bf1-3f31c0e2d86e.png)
 ***
-Wenn man weiter runter geht im Code sieht man auch die Antwort auf den invocation name. Dies kann man auch gut in den nächsten Graphiken sehen.
+Wenn man im Code weiter runter geht, sieht man auch die Antwort auf den Invocation Name. Dies ist auch im nächsten Bild zu erkennen.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66566144-814bdb80-eb64-11e9-9ad0-3cfbef709bf9.png)
 ***
-***
 ![image](https://user-images.githubusercontent.com/54152589/66566201-9cb6e680-eb64-11e9-8635-992bbfaead2a.png) 
 ***
-Im folgenden haben wir im Code die Antworten auf unseren gestellten Fragen ausgebessert und ein bisschen komplexer gemacht, damit am Ende ein richtiges Gespräch zwischen dem Nutzer und dem Cafe Speise entsteht.
-Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen geben, sondern dass wir den Speiseplan von der Stormarnschule Webseite ablesen.
+Im Folgenden haben wir im Code die Antworten auf unseren gestellten Fragen ausgebessert und ein bisschen komplexer gemacht, damit am Ende ein Gespräch zwischen dem Nutzer und dem Skill entstehen kann. 
+Bei unserem Kalender Skill mussten wir nun im Code die verschiedenen Antworten vorgeben. Dazu gehören Sätze wie: "Wie kann ich behilflich sein? Sag Hilfe um mehr zu erfahren", aber auch die Ferienzeiten und die Klausurtermine. Bei den schon vorgegebenen Intents, wie der Help Intent sind Antwortfelder freigelassen worden, bzw. es war eine Standardantwort vorgegeben. Um den Skill zu personalisieren haben wir diese dann umgeändert. Bei den Ferien- und Klausurterminen wollten wir, dass Alexa auf jeden Slot, den wir zuvor in der Alexa Developer Console definiert haben, eine spezifische Antwort hat. Dafür mussten wir  
+Cafe Speise entstehen kann.
+Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen geben, sondern dass wir den Speiseplan von der Stormarnschule Webseite ablesen wollen.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/67042474-40396580-f128-11e9-8c4a-feb41e37e784.png)
 ***
