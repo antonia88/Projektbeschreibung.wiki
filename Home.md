@@ -5,11 +5,11 @@
 * [Vorwort](#Vorwort)
 * [Einführung](#Einführung)
 * [Durchführung](#Durchführung)
-* [Schwierigkeiten](#Schwierigkeiten)
+* [Herausforderungen](#Herausforderungen)
 * [Ergebnis](#Ergebnis)
 
 ## Vorwort
-Als wir uns überlegen sollten, was für ein Projekt wir dieses Halbjahr in Informatik bearbeiten wollten, hatten wir zunächst die Idee einer Spracherkennung. Da wir beide nicht sehr viel Erfahrung über Spracherkennung aufweisen konnten/hatten und keine Vorstellung darüber hatten wie wir dies realisieren können, haben wir weitere Recherchen unternommen. In unseren Recherchen sind wir auf mehrere Möglichkeiten gestoßen eine Spracherkennung zu bauen und zu programmieren. Wir haben uns zuletzt dafür entschieden, den von Amazon bereitgestellten Alexa Skill Kit zu nutzen, um eine Spracherkennung zu bauen. Genau genommen bauen wir keine Spracherkennung, sondern wir nutzen die von Amazon bereitgestellte Spracherkennung und programmieren dazu unseren eigenen Alexa Skill. Wir nutzen Alexa, aber bauen uns unsere eigene Funktion. Alexa weiß zwar wie das Wetter ist und wo die Stadt Riga liegt, aber wir programmieren etwas, was Alexa nicht wissen kann wie zum Beispiel den Speiseplan der Cafeteria der Stormarnschule.
+Als wir uns überlegen sollten, an was für einem Projekt wir dieses Halbjahr in Informatik arbeiten wollten, hatten wir sofort die Idee einer Spracherkennung. Im Alltag werden Sprachassistenssysteme immer populärer. Sie sind in fast jedem elektronischen Gerät verbaut, wie dem Handy, dem Computer sogar im Auto finden wir Sprachassistenten. Uns beiden war der Umgang mit diesen Systemen geläufig, aber wir wussten beide nicht wie so etwas funktioniert, oder ob wir sogar eine Funktion selber machen können. Stundien zu folge nutzen rund 15% der Deutschen mit Internetzugang bereits Sprachlautsprecher mit digitalen Sprachassistenten, wie z.B. Amazon Echo, Google Home und Apple HomePod. 32% der Bürger haben generelles Interesse an solchen Systemen. (Quelle: https://www.destinet.de/) Da wir beide nicht sehr viel Erfahrung über Spracherkennung aufweisen konnten/hatten und keine Vorstellung darüber hatten wie wir dies realisieren können, haben wir weitere Recherchen unternommen. In unseren Recherchen sind wir auf mehrere Möglichkeiten gestoßen eine Spracherkennung zu bauen und zu programmieren. Wir haben uns zuletzt dafür entschieden, den von Amazon bereitgestellten Alexa Skill Kit zu nutzen, um eine Spracherkennung zu bauen. Genau genommen bauen wir keine Spracherkennung, sondern wir nutzen die von Amazon bereitgestellte Spracherkennung und programmieren dazu unseren eigenen Alexa Skill. Wir nutzen Alexa, aber bauen uns unsere eigene Funktion. Alexa weiß zwar wie das Wetter ist und wo die Stadt Riga liegt, aber wir programmieren etwas, was Alexa nicht wissen kann wie zum Beispiel den Speiseplan der Cafeteria der Stormarnschule.
 
 ***
  ![image](https://user-images.githubusercontent.com/54152589/66549999-c7914280-eb44-11e9-8cff-d657cd61c035.png)
@@ -513,7 +513,7 @@ Diese Funktion haben wir dann gespeichert. Als nächstes wollten wir ausprobiere
 
 
 
-## Schwierigkeiten
+## Herausforderungen
 
 1. HelpIntent
 Der HelpIntent hat ab und zu funktioniert, aber ist im Endeffekt nicht sehr zuverlässig. 
