@@ -54,7 +54,7 @@ Anschließend müssen mögliche **Fragen formuliert** werden, die der Benutzer s
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66556390-6b342000-eb50-11e9-9bd9-6e7b6f10bb1b.png)
 ***
-Nachdem der Invocation Name und die Intents erstellt worden sind, kann man zum dritten Schritt kommen und das **Modell bauen** lassen. Dies kann einige Zeit dauern.
+Nachdem der Invocation Name und die Intents erstellt worden sind, kann man zum dritten Schritt kommen und das **Modell bauen** lassen. Dies kann einige Minuten dauern.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66556623-e564a480-eb50-11e9-9104-e5bd0a816565.png)
 ***
@@ -67,7 +67,7 @@ Der **Jason Editor** zeigt die vorherig gemachten Schritte in Form von Code wied
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560564-f95fd480-eb57-11e9-9b04-2f4332ccf764.png)
 ***
-Zum Schluss muss nur noch der Endpoint verwaltet werden. Endpunkte sorgen für eine kontrollierte Kopplung zweier Systeme. In einen Endpunkt stellt ein System in einem Netzwerk (z.B Internet) seine Dienste zur Verfügung. Mithilfe von vielen verschiedenen Videos auf Youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen **AWS Account erstellen**. (https://www.youtube.com/watch?v=BB3wwxgqPOU)
+Zum Schluss muss nur noch der Endpoint verwaltet werden. Endpunkte sorgen für eine kontrollierte Kopplung zweier Systeme. In einen Endpunkt stellt ein System in einem Netzwerk (z.B Internet) seine Dienste zur Verfügung. Mithilfe von verschiedenen Videos auf Youtube haben wir einen Weg gefunden mithilfe von AWS Lambda Funktionen einen Endpoint zu erstellen. Als erstes muss man einen **AWS Account erstellen**. (https://www.youtube.com/watch?v=BB3wwxgqPOU)
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66559713-21e6cf00-eb56-11e9-8f1a-3ab24e237808.png)
 ***
@@ -79,11 +79,11 @@ Als nächstes erstellen wir uns eine neue Funktion.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66559961-a9344280-eb56-11e9-9c04-c838157a7f0c.png)
 ***
-Man kann aus unterschiedlichen **Funktionen wählen** .  Wir haben uns für die Amazon Infrastruktur für das hosten unseres Skills genutzt, um nicht selbst einen Server mit NodeJS (Node Java Script) einrichten zu müssen, sowie Endpunkte konfigurieren zu müssen. NodeJs ist eine Laufzeitumgebung für JavaScript.(Der serverlose ist am besten, da wir zum**** einen keinen Server**** haben und zum anderen da es eine serverlose alexa skill kit funktion gibt.) Ein Blueprint hätte man auch nehmen können, aber es gab leider keinen Alexa skill kit blueprint, wie wir es in einen der Videos gesehen haben. Zuletzt gäbe es noch Funktionen ohne Vorgabe, aber diese müsste man von null selber programmieren und einrichten.
+Man kann aus unterschiedlichen **Funktionen wählen** .  Wir haben uns für die Amazon Infrastruktur für das Hosten unseres Skills genutzt, um nicht selbst einen Server mit NodeJS (Node Java Script) einrichten zu müssen, sowie Endpunkte konfigurieren zu müssen. NodeJs ist eine Laufzeitumgebung für JavaScript.(Der serverlose Webservice ist für uns am besten, da wir zum**** einen keinen Server**** haben und zum anderen da es eine serverlose Alexa Skill Kit Funktion gibt.) Ein Blueprint hätte man auch nehmen können, aber es gab leider keinen Alexa Skill Kit Blueprint, wie wir es in einen der Videos gesehen haben. Zuletzt gäbe es noch Funktionen ohne Vorgabe, aber diese müsste man von Anfang an selber programmieren und einrichten.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560060-e567a300-eb56-11e9-8cfc-c1c3f7cc99ff.png)
 ***
-Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren Projektnamen zugeteilt und danach bereitgestellt (**deployed**). Das Bereitstellen kann einige Minuten dauern.
+Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren Projektnamen zugeteilt und danach bereitgestellt (**deployed**). Das Bereitstellen hat einige Minuten dauern.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560160-147e1480-eb57-11e9-9c61-5c47ba07a23a.png)
 ***
