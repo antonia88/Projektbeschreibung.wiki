@@ -183,12 +183,28 @@ Wenn man im Code weiter runter geht, sieht man auch die Antwort auf den Invocati
 ![image](https://user-images.githubusercontent.com/54152589/66566201-9cb6e680-eb64-11e9-8635-992bbfaead2a.png) 
 ***
 Im Folgenden haben wir im Code die Antworten auf unseren gestellten Fragen ausgebessert und ein bisschen komplexer gemacht, damit am Ende ein Gespräch zwischen dem Nutzer und dem Skill entstehen kann. 
-Bei unserem Kalender Skill mussten wir nun im Code die verschiedenen Antworten vorgeben. Dazu gehören Sätze wie: "Wie kann ich behilflich sein? Sag Hilfe um mehr zu erfahren", aber auch die Ferienzeiten und die Klausurtermine. Bei den schon vorgegebenen Intents, wie der Help Intent sind Antwortfelder freigelassen worden, bzw. es war eine Standardantwort vorgegeben. Um den Skill zu personalisieren haben wir diese dann umgeändert. Bei den Ferien- und Klausurterminen wollten wir, dass Alexa auf jeden Slot, den wir zuvor in der Alexa Developer Console definiert haben, eine spezifische Antwort hat. Dafür mussten wir  
-Cafe Speise entstehen kann.
-Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen geben, sondern dass wir den Speiseplan von der Stormarnschule Webseite ablesen wollen.
+Bei unserem Kalender Skill mussten wir nun im Code die verschiedenen Antworten vorgeben. Dazu gehören Sätze wie: "Wie kann ich behilflich sein? Sag Hilfe um mehr zu erfahren", aber auch die Ferienzeiten und die Klausurtermine. Bei den schon vorgegebenen Intents, wie der Help Intent sind Antwortfelder freigelassen worden, bzw. es war eine Standardantwort vorgegeben. Um den Skill zu personalisieren haben wir diese dann umgeändert. Bei den Ferien- und Klausurterminen wollten wir, dass Alexa auf jeden Slot, den wir zuvor in der Alexa Developer Console definiert haben, eine spezifische Antwort 
+hat. Der Ausgangscode sah ungefähr so aus:
+```
+if (slotValues.Jahreszeit.heardAs) {
+            slotStatus +=' ... ' + slotValues.Jahreszeit.heardAs + '...';
+        } else {
+            slotStatus += '';
+        }
+```
+Um jeden Ferien aber ein eigenes Datum zuzuweisen mussten wir den Code oben vervielfachen und die slotvalues definieren. 
+```
+if (slotValues.Jahreszeit.heardAs === 'herbst') {
+            slotStatus +=' Die ' + slotValues.Jahreszeit.heardAs + ' Ferien sind vom 5. Oktober bis zum 18. Oktober.';
+        } else {
+            slotStatus += '';
+        }
+```
+So weiß Alexa, wenn sie z.B. herbst versteht, dass sie diese Antwort geben muss. Da wir nur eine spezielle Antwort auf die Frage, wann die Herbst Ferien sind brauchen ist das else undefiniert und einfach leer.
+
+Bei dem Skill Cafe Speise war dann aber die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen selber geben, sondern, dass wir den Speiseplan von der Stormarnschule Webseite ablesen wollen.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/67042474-40396580-f128-11e9-8c4a-feb41e37e784.png)
-***
 ***
 ![image](https://user-images.githubusercontent.com/54152589/67117128-2eb49400-f1e2-11e9-915f-4be9d9b7b5ad.png)
 ***
