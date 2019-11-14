@@ -51,7 +51,7 @@ Als nächstes muss man Intents erstellen. Ein **Intent** ist eine **Absicht** un
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66556253-2c9e6580-eb50-11e9-93b3-581717ca75f0.png)
 ***
-Anschließend müssen mögliche **Fragen formuliert** werden, die der Benutzer stellen könnte. Dabei müssen aber alle Fragen synonyme für die eigentliche Frage sein, die später beantwortet werden soll. Intents können optional Argumente haben, die als Slots bezeichnet werden. Slots könnten bei unserem Beispiel zum Beispiel die Wochentage sein oder die Uhrzeit. Wir haben die Slots aber zuerst einmal weggelassen. Die Beispielaussagen sind eine Reihe von wahrscheinlich gesprochenen Phrasen, die den Absichten zugeordnet sind.
+Anschließend müssen mögliche **Fragen formuliert** werden, die der Benutzer stellen könnte. Dabei müssen aber alle Fragen synonyme für die eigentliche Frage sein, die später beantwortet werden soll. Intents können optional Argumente haben, die als Slots bezeichnet werden. Slots könnten bei unserem Beispiel zum Beispiel die Wochentage sein oder die Uhrzeit. Diese Slot-Funktion haben wir in unserem Kalender Skill benutzt. Die Beispielaussagen sind eine Reihe von wahrscheinlich gesprochenen Phrasen, die den Absichten zugeordnet sind.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66556390-6b342000-eb50-11e9-9bd9-6e7b6f10bb1b.png)
 ***
@@ -90,13 +90,13 @@ Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560356-89e9e500-eb57-11e9-8d41-55e6f75e0ed4.png)
 ***
-In dem Screenshot kann man die **Funktion des Endpoints** graphisch gut erkennen. Man sieht das Alexa Skill Kit von der wir den Skill gebaut haben und man sieht die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa Cloud Watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server. 
+In dem Screenshot kann man die **Funktion des Endpoints**  erkennen. Man sieht das Alexa Skill Kit von der wir den Skill gebaut haben und man sieht die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa Cloud Watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server. 
 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
 ***
-Danach passieren nur noch 3 Schritte:
-1. der Code des Jason Editors wird in die AWS Funktion eingesetzt
+Danach müssen nur noch 3 Schritte durchgeführt werden:
+1. der Code des Jason Editors wird in die AWS Funktion eingesetzt, nachdem er durch die Webseite übersetzt wurde
 2. die Quaifikations ID wird in AWS eingesetzt (somit kennt AWS die Alexa Skill Kit Console)
 3. der AWS Link wird als Endpoint in die Developer Console eingesetzt (somit kennt die Alexa Skill Kit Console die Funktion AWS)
 
