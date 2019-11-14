@@ -112,10 +112,10 @@ Wir gehen zurück in den Alexa Skill Kit und **kopieren** den Code des **Jason E
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66563169-7ccff480-eb5d-11e9-8559-893261e94746.png) 
 ***
-Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der Webseite **amazon aws eingesetzt** und übersetzt. (https://s3.amazonaws.com/webappvui/skillcode/v2/index.html)
+Der kopierte Jason Editor Code wird in Lambda verständliche Sprache, auf der Webseite **s3 amazon aws eingesetzt** und übersetzt. (https://s3.amazonaws.com/webappvui/skillcode/v2/index.html)
 Dabei ist es wichtig die richtige Webseite zu nehmen ansonsten funktioniert es am Ende nicht richtig. Zuerst haben wir die Webseite skillinator genommen, die aber den Code aus dem Jason Editor nicht richtig übersetzt hat.
 (https://skillinator.io/)
-Die Webseite amazon aws wird außerdem von Amazon bereitgestellt. Der Jason Code wird in Lambda verständliche Sprache also in NodeJS (Node Java Script) übersetzt. Der NodeJS Code wird anschließend kopiert und in die AWS Lambda Funktion eingesetzt.
+Die Webseite s3 amazon aws wird außerdem von Amazon bereitgestellt. Der Jason Code wird in Lambda verständliche Sprache also in NodeJS (Node Java Script) übersetzt. Der NodeJS Code wird anschließend kopiert und in die AWS Lambda Funktion eingesetzt.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66563224-9ec97700-eb5d-11e9-8eb9-c6c879215fa2.png) 
 ***
@@ -161,20 +161,20 @@ Als nächstes kann das Modell unter **"Test"**ausprobiert werden. Dabei wird der
 
 ### Der Invocation Name : cafe speise 
 
-Der Aufrufname hat uns länger beschäft und wir fanden ihn sehr interessant also sind wir dem Invocation Code auf die Schliche gekommen
+Der Aufrufname hat uns länger beschäftigt und wir fanden ihn sehr interessant also sind wir dem Invocation Code auf die Schliche gekommen.
 
-Als erstes taucht der Invocation Name nach der Genration des Jason Editor in die Lambda Funktion auf. Die Webseite erkennt beim Übersetzen des Codes den Invocation Name und die Anzahl der Intents.
+Als erstes taucht der Invocation Name nach der Generation des Jason Editor in die Lambda Funktion auf. Die Webseite erkennt beim Übersetzen des Codes den Invocation Name und die Anzahl der Intents.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66566028-38942280-eb64-11e9-8c02-fb8cf4e8c45b.png)
 ***
-Der übersetzte und eingesetzte Code in die AWS Funktion hat den invocation name auch im code .
+Der übersetzte und eingesetzte Code in die AWS Funktion hat den invocation name auch im Code.
 ```
-cafe speisen
+cafe speise
 ``` 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66566089-5d889580-eb64-11e9-8bf1-3f31c0e2d86e.png)
 ***
-Wenn man weiter runter geht im Code sieht man auch die Antwort auf den invokation name. Dies kann man auch gut in den nächsten graphiken sehen.
+Wenn man weiter runter geht im Code sieht man auch die Antwort auf den invocation name. Dies kann man auch gut in den nächsten Graphiken sehen.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66566144-814bdb80-eb64-11e9-9ad0-3cfbef709bf9.png)
 ***
@@ -182,7 +182,7 @@ Wenn man weiter runter geht im Code sieht man auch die Antwort auf den invokatio
 ![image](https://user-images.githubusercontent.com/54152589/66566201-9cb6e680-eb64-11e9-8635-992bbfaead2a.png) 
 ***
 Im folgenden haben wir im Code die Antworten auf unseren gestellten Fragen ausgebessert und ein bisschen komplexer gemacht, damit am Ende ein richtiges Gespräch zwischen dem Nutzer und dem Cafe Speise entsteht.
-Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen gaben, sondern dass wir den Speiseplan von der Stormarnschule Webseite abgelesen wird.
+Zuletzt kam die Herausforderung, dass wir nicht die Antworten auf unsere gestellten Fragen geben, sondern dass wir den Speiseplan von der Stormarnschule Webseite ablesen.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/67042474-40396580-f128-11e9-8c4a-feb41e37e784.png)
 ***
@@ -512,19 +512,23 @@ Diese Funktion haben wir dann gespeichert. Als nächstes wollten wir ausprobiere
 ## Herausforderungen
 
 1. HelpIntent
+
 Der HelpIntent hat ab und zu funktioniert, aber ist im Endeffekt nicht sehr zuverlässig. 
 
 2. Alexa mag keine Sonderzeichen
+
 Unsere neu erstellte Funktion (leseSpeiseplan), die den Stundenplan von der Stormarnschule Webseite abliest funktioniert nicht, wenn ein nicht bekanntes Zeichen wie ein & auf dem Speiseplan steht. Da Alexa das Sonderzeichen nicht kennt, bricht es den Vorgang ab.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/68030426-bce84a00-fcb9-11e9-950c-620b1ffa28bf.png)
 ***
 
 3. Der Umweg des Herunterladen des NodeJS auf den Computer
+
 Die Funktion (leseSpeiseplan) funktionierte nur mit dem HTML Parser Modul von NodeJS, weshalb wir daher NodeJS heruntergeladen haben und dazu den HTML Parser Modul. Wir wussten nicht ob man auch ein Node JS Modul in AWS LAmbda hinzufügen konnten. Im Internet sind wir nur auf die Weise gestoßen Node JS herunterzuladen.
 
 4. Fehlermeldungen
-Natürlich hat unsere Funktion nicht beim ersten Mal schon funktioniert. Nach vielen Versuchen und Anläufen hat er uns endlich mal keine Fehlermeldung gezeigt. Zum Ende hin haben wir herausgefunden, wo wir die Gründe der Fehlermeldung auf AWS Lambda nachschauen können. Neben der Konfiguration kann man Überwachung auswählen und die Protokolle in der Cloud Watch anzeigen lassen, wodurch mam alle Fehlermeldungen sehen kann und sehen warum der Test fehlgeschlagen hat.
+
+Natürlich hat unsere Funktion nicht beim ersten Mal schon funktioniert. Nach vielen Versuchen und Anläufen hat er uns endlich mal keine Fehlermeldung gezeigt. Zum Ende hin haben wir herausgefunden, wo wir die Gründe der Fehlermeldung auf AWS Lambda nachschauen können. Neben der Konfiguration kann man Überwachung auswählen und die Protokolle in der Cloud Watch anzeigen lassen, wodurch mam alle Fehlermeldungen sehen kann und man kann sehen warum der Test fehlgeschlagen hat.
 
 # Ergebnis
 ***
