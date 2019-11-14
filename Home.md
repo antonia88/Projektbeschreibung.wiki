@@ -47,7 +47,7 @@ Unser Kalender Skill wird genau so wie der Speiseplan Skill erstellt. Nur wird e
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66555638-4be8c300-eb4f-11e9-8fe7-552670399a4b.png)
 ***
-Als nächstes muss man Intents erstellen. Ein **Intent** ist eine **Absicht** und stellt eine Aktion dar, die die gesprochene Anforderung eines Benutzers erfüllt. Unser Intent soll die Frage beantworten, was es zum Essen in der Cafeteria gibt. Daher geben wir dem Intent den namen Cafespeise. 
+Als nächstes muss man Intents erstellen. Ein **Intent** ist eine **Absicht** und stellt eine Aktion dar, die die gesprochene Anforderung eines Benutzers erfüllt. Unser Intent soll die Frage beantworten, was es zum Essen in der Cafeteria gibt. Daher geben wir dem Intent den namen Cafespeise bzw. Klausuren und Ferien, da unser zweiter Skill die Klausurentermine und die Ferienzeiten kennen soll.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66556253-2c9e6580-eb50-11e9-93b3-581717ca75f0.png)
 ***
@@ -64,7 +64,7 @@ Man kann jederzeit auf die **Hauptkonsole** zurückgreifen, um die Fortschritte 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66556680-fe6d5580-eb50-11e9-917b-8cd099c8952a.png)
 ***
-Der **Jason Editor** zeigt die vorherigen gemachten Schritte in Form von Code wieder.  Wir haben selber einige Veränderungen im Jason Editor vorgenommen anstatt der graphisch vorgegebenen Einstellungen und gesehen, dass es kein Unterschied macht im Code zu arbeiten und Veränderungen vorzunehmen oder in den vorgegeben gut bildlich dargestellten Einstellungen.
+Der **Jason Editor** zeigt die vorherigen gemachten Schritte in Form von Code wieder.  Wir haben selber einige Veränderungen im Jason Editor vorgenommen um zu testen, ob es einen Unterschied zu den Angaben in der Developer Console macht. Die Developer Console verändert nur unsere Intents etc. direkt in einen Code. Wenn man diese im Code direkt angibt, muss man nur auf Dinge wie Klammern achtet. Später wird aber die Arbeit in einem Quellcode wichtiger.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560564-f95fd480-eb57-11e9-9b04-2f4332ccf764.png)
 ***
@@ -80,7 +80,7 @@ Als nächstes erstellen wir uns eine neue Funktion.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66559961-a9344280-eb56-11e9-9c04-c838157a7f0c.png)
 ***
-Man kann aus unterschiedlichen **Funktionen wählen** .  Wir haben uns für die Amazon Infrastruktur für das Hosten unseres Skills genutzt, um nicht selbst einen Server mit NodeJS (Node Java Script) einrichten zu müssen, sowie Endpunkte konfigurieren zu müssen. NodeJs ist eine Laufzeitumgebung für JavaScript.(Der serverlose Webservice ist für uns am besten, da wir zum**** einen keinen Server**** haben und zum anderen da es eine serverlose Alexa Skill Kit Funktion gibt.) Ein Blueprint hätte man auch nehmen können, aber es gab leider keinen Alexa Skill Kit Blueprint, wie wir es in einen der Videos gesehen haben. Zuletzt gäbe es noch Funktionen ohne Vorgabe, aber diese müsste man von Anfang an selber programmieren und einrichten.
+Man kann aus unterschiedlichen **Funktionen wählen** .  Wir haben uns die Amazon Infrastruktur für das Hosten unseres Skills genutzt, um nicht selbst einen Server mit NodeJS (Node Java Script) einrichten zu müssen, sowie Endpunkte zu konfigurieren. NodeJs ist eine Laufzeitumgebung für JavaScript.(Der serverlose Webservice ist für uns am besten, da wir zum einen ****keinen Server**** haben und zum anderen da es eine serverlose Alexa Skill Kit Funktion gibt.)Es bestand die Möglichkeit einen Blueprint zu nehmen, aber es gab leider keinen Alexa Skill Kit Blueprint, wie wir es in einem Turorial  gesehen haben. Zuletzt gäbe es noch Funktionen ohne Vorgabe, aber diese müsste man von Anfang an selber programmieren und einrichten.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560060-e567a300-eb56-11e9-8cfc-c1c3f7cc99ff.png)
 ***
