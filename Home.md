@@ -315,6 +315,9 @@ https://www.google.com/search?q=atom&oq=atom&aqs=chrome..69i57j0l5.1310j0j7&sour
 
 Jetzt können wir unsere Funktion schreiben.
 Die erste und zweite Zeile waren schon vorgegeben. Die erste Zeile sagt soviel aus wie, dass Alexa mit eingebunden ist und benötigt wird, die zweite Zeile sagt, dass die http von unsere Webseite stormarnschule.de benötigt wird und zuletzt wird noch das Node Modul HTML parser mit eingebunden, welches die zurückkommenden Daten sortiert, sodass nur der Speiseplan übrig bleibt. 
+
+https://www.twilio.com/blog/2017/08/http-requests-in-node-js.html
+
 ```
 const Alexa = require("ask-sdk");
 const https = require("https");
