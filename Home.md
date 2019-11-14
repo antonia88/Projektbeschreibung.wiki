@@ -11,7 +11,7 @@
 
 ## Vorwort
 Als wir uns überlegen sollten, an was für einem Projekt wir dieses Halbjahr in Informatik arbeiten wollten, hatten wir sofort die Idee einer Spracherkennung. Im Alltag werden Sprachassistenssysteme immer populärer. Sie sind in fast jedem elektronischen Gerät verbaut, wie dem Handy, dem Computer sogar im Auto finden wir Sprachassistenten. Uns beiden war der Umgang mit diesen Systemen geläufig, aber wir wussten beide nicht wie so etwas funktioniert oder ob wir sogar eine Funktion selber erstellen können. Studien zu Folge nutzen rund 15% der Deutschen mit Internetzugang bereits Sprachlautsprecher mit digitalen Sprachassistenten, wie z.B. Amazon Echo, Google Home und Apple HomePod. 32% der Bürger haben generelles Interesse an solchen Systemen. (Quelle: https://www.destinet.de/) 
-Da wir beide nicht sehr viel Erfahrung mit dem programmieren von Spracherkennung hatten, hatten wir auch nur begrenzt Vorstellungen über die Realisierbarkeit. Aus diesem Grund haben wir zunächst recherchiert. In unseren Recherchen sind wir auf mehrere Möglichkeiten gestoßen eine Spracherkennung zu bauen und zu programmieren. Wir haben uns letztendlich dafür entschieden, das von Amazon bereitgestellten Alexa Skill Kit zu nutzen, um eine Spracherkennung zu bauen. Genau genommen bauen wir keine Spracherkennung, sondern wir nutzen die von Amazon bereitgestellte Spracherkennung und programmieren dazu unseren eigenen Alexa Skill. Wir nutzen Alexa, aber bauen uns unsere eigene Funktion. Alexa weiß zwar bereits, wie das Wetter ist und wo die Stadt Riga liegt, aber wir wollen etwas programmieren, was Alexa nicht wissen kann wie zum Beispiel den Speiseplan der Cafeteria der Stormarnschule oder unsere Klausurtermine bzw. unsere Ferienzeiten.
+Da wir beide nicht sehr viel Erfahrung mit dem Programmieren von Spracherkennung hatten, hatten wir auch nur begrenzt Vorstellungen über die Realisierbarkeit. Aus diesem Grund haben wir zunächst recherchiert. In unseren Recherchen sind wir auf mehrere Möglichkeiten gestoßen eine Spracherkennung zu bauen und zu programmieren. Wir haben uns letztendlich dafür entschieden, das von Amazon bereitgestellten Alexa Skill Kit zu nutzen, um eine Spracherkennung zu bauen. Genau genommen bauen wir keine Spracherkennung, sondern wir nutzen die von Amazon bereitgestellte Spracherkennung und programmieren dazu unseren eigenen Alexa Skill. Wir nutzen Alexa, aber bauen uns unsere eigene Funktion. Alexa weiß zwar bereits, wie das Wetter ist und wo die Stadt Riga liegt, aber wir wollen etwas programmieren, was Alexa nicht wissen kann wie zum Beispiel den Speiseplan der Cafeteria der Stormarnschule oder unsere Klausurtermine bzw. unsere Ferienzeiten.
 
 ***
  ![image](https://user-images.githubusercontent.com/54152589/66549999-c7914280-eb44-11e9-8cff-d657cd61c035.png)
@@ -33,7 +33,7 @@ Ein Endpoint ist ein Kommunikationsendpunkt/ Kommunikationsnetzknoten. Es ist ei
 
 Als Endpoint/Host-Programmierung haben wir uns entschieden eine von Alexa bereitgestellten Webservices (AWS) benutzt.
 
-Das Alexa Skill Kit gehört zu einen der öffentlichen Webservices von Amazon. Ein weiterer Webservice von Amazon ist der AWS Webservice, der als AWS Lambda Funktion als Endpoint bereitgestellt werden kann. Der Endpoint wird am Ende wichtig werden, wenn man den Skill ferig gebaut hat, diesem Antworten vorgeben möchte und als Spracherkennung testen möchte.
+Das Alexa Skill Kit gehört zu einen der öffentlichen Webservices von Amazon. Ein weiterer Webservice von Amazon ist der AWS Webservice, der unter AWS Lambda Funktion als Endpoint bereitgestellt werden kann. Der Endpoint wird am Ende wichtig werden, wenn man den Skill ferig gebaut hat, diesem Antworten vorgeben möchte und als Spracherkennung testen möchte.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66553423-61f48480-eb4b-11e9-98e3-850e93be51e6.png)
 ***
@@ -41,7 +41,7 @@ Das **Bauen** eines eigenen Skills mithilfe des Alexa Skill Kits:
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66555037-4b036180-eb4e-11e9-9a1b-a51f4b61f354.png)
 ***
-Es braucht nur **vier Schritte** zur Erstellen eines Alexa Skills. Zuerst wird der Aufrufname (Invocation Name) festgelegt. Den Namen kann man sich selbst aussuchen (muss aber zwei Wörter lang sein) und wird später genutzt zum Aufrufen unseres Skills. So wie z.B **Alexa**, sag mir...
+Es braucht nur **vier Schritte** zum Erstellen eines Alexa Skills. Zuerst wird der Aufrufname (Invocation Name) festgelegt. Den Namen kann man sich selbst aussuchen (muss aber zwei Wörter lang sein) und wird später genutzt zum Aufrufen unseres Skills. So wie z.B **Alexa**, sag mir...
 Unser Aufrufname heißt **cafe speise**, was gibt es morgen ...
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66555638-4be8c300-eb4f-11e9-8fe7-552670399a4b.png)
@@ -59,11 +59,11 @@ Nachdem der Invocation Name und die Intents erstellt worden sind, kann man zum d
 ![image](https://user-images.githubusercontent.com/54152589/66556623-e564a480-eb50-11e9-9104-e5bd0a816565.png)
 ***
 
-Man kann jeder Zeit auf die **Hauptkonsole** zurückgreifen, um die Fortschritte zu beobachten. Es wird automatisch grün abgehakt, wenn man einen Schritt fertig gestellt hat.
+Man kann jederzeit auf die **Hauptkonsole** zurückgreifen, um die Fortschritte zu beobachten. Es wird automatisch grün abgehakt, wenn man einen Schritt fertig gestellt hat.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66556680-fe6d5580-eb50-11e9-917b-8cd099c8952a.png)
 ***
-Der **Jason Editor** zeigt die vorherig gemachten Schritte in Form von Code wieder. Wir haben selber einige Veränderungen im Jason Editor vorgenommen anstatt der graphisch vorgegebenen Einstellungen und gesehen, dass es kein Unterschied macht im Code zu arbeiten und Veränderungen vorzunehmen oder in den vorgegeben gut bildlich dargestellten Einstellungen.
+Der **Jason Editor** zeigt die vorherigen gemachten Schritte in Form von Code wieder.  Wir haben selber einige Veränderungen im Jason Editor vorgenommen anstatt der graphisch vorgegebenen Einstellungen und gesehen, dass es kein Unterschied macht im Code zu arbeiten und Veränderungen vorzunehmen oder in den vorgegeben gut bildlich dargestellten Einstellungen.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560564-f95fd480-eb57-11e9-9b04-2f4332ccf764.png)
 ***
@@ -89,21 +89,21 @@ Nachdem wir die Funktion ausgewählt haben, haben wir der Funktion noch unseren 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560356-89e9e500-eb57-11e9-8d41-55e6f75e0ed4.png)
 ***
-In dem Screenshot kann man die **Funktion des Endpoints** graphisch gut erkennen. Man sieht das Alexa Skill Kit von der wir den Skill gebaut haben und man sieht die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa Cloud Watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server. ...
+In dem Screenshot kann man die **Funktion des Endpoints** graphisch gut erkennen. Man sieht das Alexa Skill Kit von der wir den Skill gebaut haben und man sieht die Schnittstelle zwischen dem Alexa Skill Kit und dem Alexa Cloud Watch. Die serverlose Lambda Funktion fungiert als Übersetzer zwischen dem ALexa Skill Kit und dem Alexa Server. 
 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560492-cc132680-eb57-11e9-8dd7-64dd15f5a7b4.png)
 ***
 Danach passieren nur noch 3 Schritte:
 1. der Code des Jason Editors wird in die AWS Funktion eingesetzt
-2. die Quaifikations ID wird in AWS eingesetzt (somit kennt AWS den Alexa Skill Kit Console)
-3. der AWS Link wird als Endpoint in die Developer Console eingesetzt (so erkennt die Alexa Skill Kit Console die Funktion AWS)
+2. die Quaifikations ID wird in AWS eingesetzt (somit kennt AWS die Alexa Skill Kit Console)
+3. der AWS Link wird als Endpoint in die Developer Console eingesetzt (somit kennt die Alexa Skill Kit Console die Funktion AWS)
 
 
 
 ## **1.**
 
-Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Der initiierte **Funktionscode** bietet ein Gerüst in welchem man seinen Skill aufbauen kann. Amazon stellt einen Generator zur Verfügung (https://s3.amazonaws.com/webappvui/skillcode/v2/index.html) mit den sich ein weitaus spezifischeres Grundgerüst erstellen lässt. Wir nutzen diesen, um den initiierten Code zu ersetzen. Man kann auch selber Veränderungen im Code vornehmen. Wir haben zwar jetzt die AWS Lambda Serverless Funktion die zwischen der Schnittstelle agiert, dadurch brauchen wir aber nicht essentiell den Funktionscode. 
+Nachdem die Funktion bereitgestellt wurde, ist der Code der Funktion sichtbar. Der initiierte **Funktionscode** bietet ein Gerüst in welchem man seinen Skill aufbauen kann. Wir brauchen diesen Code aber nicht und ersetzen den Funktionscode der serverlosen Funktion. 
 Stattdessen **löschen** wir den **Funktionscode** unserer AWS Lambda Funktion und ersetzen den Code mit dem Code aus dem Jason Editor aus der Amazon Developer Console.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66560535-e2b97d80-eb57-11e9-8081-c6ffedd393c6.png) 
