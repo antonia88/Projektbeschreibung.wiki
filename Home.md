@@ -5,6 +5,10 @@
 
 * [Vorwort](#Vorwort)
 * [Durchführung](#Durchführung)
+   * [Allgemein](#0.)
+   * [1.](#1.)
+   * [2.](#2.)
+   * [3.](#3.)
 * [Ablesen des Speiseplans](#Ablesen)
 * [Herausforderungen](#Herausforderungen)
 * [Ergebnis](#Ergebnis)
@@ -19,6 +23,7 @@ Da wir beide nicht sehr viel Erfahrung mit dem Programmieren von Spracherkennung
 
 
 ## Durchführung
+### Allgemein<a name="0."></a>
 Um eine eigene Spracherkennung mithilfe eines Alexa Skill Kit zu programmieren, benötigt man zunächst einen Amazon Developer Account. Auf diesem Account kann man auf der eigenen Amazon Developer Console zu dem Alexa Skill Kit gelangen, um dort einen **neuen Skill zu entwickeln**. 
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66551132-25268e80-eb47-11e9-8282-2829dd8db59a.png)
@@ -47,7 +52,7 @@ Unser Kalender Skill wird genau so wie der Speiseplan Skill erstellt. Nur wird e
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66555638-4be8c300-eb4f-11e9-8fe7-552670399a4b.png)
 ***
-Als nächstes muss man Intents erstellen. Ein **Intent** ist eine **Absicht** und stellt eine Aktion dar, die die gesprochene Anforderung eines Benutzers erfüllt. Unser Intent soll die Frage beantworten, was es zum Essen in der Cafeteria gibt. Daher geben wir dem Intent den namen Cafespeise bzw. Klausuren und Ferien, da unser zweiter Skill die Klausurentermine und die Ferienzeiten kennen soll.
+Als Nächstes muss man Intents erstellen. Ein **Intent** ist eine **Absicht** und stellt eine Aktion dar, die die gesprochene Anforderung eines Benutzers erfüllt. Unser Intent soll die Frage beantworten, was es zum Essen in der Cafeteria gibt. Daher geben wir dem Intent den namen Cafespeise bzw. Klausuren und Ferien, da unser zweiter Skill die Klausurentermine und die Ferienzeiten kennen soll.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66556253-2c9e6580-eb50-11e9-93b3-581717ca75f0.png)
 ***
@@ -76,7 +81,7 @@ Anschließend loggen wir uns ein und **suchen den Lambda AWS Webservice aus** vo
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66559899-86a22980-eb56-11e9-8a63-9500cf2074bf.png)
 ***
-Als nächstes erstellen wir uns eine neue Funktion.
+Als Nächstes erstellen wir uns eine neue Funktion.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66559961-a9344280-eb56-11e9-9c04-c838157a7f0c.png)
 ***
@@ -156,7 +161,7 @@ Auf der Hauptkonsole kann man sehen, dass alle vier Schritte beendet und abgehak
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66563770-ccfb8680-eb5e-11e9-90d4-28218cb052c0.png) 
 ***
-Als nächstes kann das Modell unter **Test** ausprobiert werden. Dabei wird der Invocation Name (Aufrufname) eingetragen (oder ausgesprochen wenn Mikrofon vorhanden). Wenn alles richtig gemacht wurde, gibt es eine kurze Antwort und der Programmiercode wird angezeigt. In dem Code können weitere Veränderungen vorgenommen werden, wie z.B die Fragen und Antworten.
+Als Nächstes kann das Modell unter **Test** ausprobiert werden. Dabei wird der Invocation Name (Aufrufname) eingetragen (oder ausgesprochen wenn Mikrofon vorhanden). Wenn alles richtig gemacht wurde, gibt es eine kurze Antwort und der Programmiercode wird angezeigt. In dem Code können weitere Veränderungen vorgenommen werden, wie z.B die Fragen und Antworten.
 ***
 ![image](https://user-images.githubusercontent.com/54152589/66565905-e94df200-eb63-11e9-914a-9e0f133a822c.png)
 ***
@@ -255,7 +260,7 @@ Da sich der Cafeteria Speiseplan jedoch jede Woche aktualisiert, hatten wir die 
 ![image](https://user-images.githubusercontent.com/54152589/68016735-754fc700-fc95-11e9-8e2c-56b8aa39bc07.png)
 ***
 
-Als nächstes haben wir eine eigene Funktion gebaut, die auf den Server zugreift, auf dem die Stormarnschule-Webseite liegt. Und von dieser Webseite wird nur der Cafeteria Speiseplan ab- und vorgelesen. Nun stellt sich jetzt wie wir dies umsetzen wollen. Bei unseren Recherchen sind wir zunächst auf eine Website gekommen, die erklärt wie Server und Computer interagieren und wie es zustande kommt, dass eine Webseite aufgerufen wird.
+Als Nächstes haben wir eine eigene Funktion gebaut, die auf den Server zugreift, auf dem die Stormarnschule-Webseite liegt. Und von dieser Webseite wird nur der Cafeteria Speiseplan ab- und vorgelesen. Nun stellt sich jetzt wie wir dies umsetzen wollen. Bei unseren Recherchen sind wir zunächst auf eine Website gekommen, die erklärt wie Server und Computer interagieren und wie es zustande kommt, dass eine Webseite aufgerufen wird.
 
 https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works
 
