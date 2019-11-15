@@ -5,6 +5,7 @@
 
 * [Vorwort](#Vorwort)
 * [Durchführung](#Durchführung)
+* [Ablesen des Speiseplans](#Ablesen)
 * [Herausforderungen](#Herausforderungen)
 * [Ergebnis](#Ergebnis)
 
@@ -233,7 +234,7 @@ Zusammengefasst haben wir jetzt einen Skill bei Amazon Alexa mithilfe des Alexa 
 ![image](https://user-images.githubusercontent.com/54152589/68012889-a9be8580-fc8b-11e9-8570-27961106afd9.png)
 ***
 
-# Ablesen des Speiseplans von der Stormarnschule-Webseite
+# Ablesen des Speiseplans von der Stormarnschule-Webseite<a name="Ablesen"></a>
 
 In diesem Abschnitt soll es noch einmal um den Skill gehen, der sich mit der Frage:"Was gibt es am (Tag) zu essen in der Cafeteria?" beschäftigt.
 Für unseren Speiseplan Skill definieren wir den (Tag) unter den Slots als Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag und Sonntag. Jetzt können wir nicht nur die Frage stellen was gibt es morgen zu essen, sondern wir können es auf jeden Tag definieren.
