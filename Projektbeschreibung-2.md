@@ -23,5 +23,9 @@
 
 ---
 
+![image](https://user-images.githubusercontent.com/54152589/74823571-335f9500-5307-11ea-9103-a11706740e56.png)
+
+---
+
 ## Das Endergebnis <a name="Ergebnis"></a>
 kurze reflexion
