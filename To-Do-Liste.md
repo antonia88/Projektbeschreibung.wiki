@@ -2,7 +2,8 @@
   Charlotte Arens & Antonia Pieper
   12g
 
-<summary> Inhalt </summary> 
+## Inhalt
+<summary> </summary> 
 
  * [Vorwort](#Vorwort)
  * [Die App](#App)
