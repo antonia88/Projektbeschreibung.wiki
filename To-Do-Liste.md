@@ -15,7 +15,10 @@
 
 ## Die App<a name="App"></a>
 ### Grundgerüst
-
+* activity_main
+* strings
+* MainActivity
+* FileHelper
 ## Andriod Emulator
 
 ---
