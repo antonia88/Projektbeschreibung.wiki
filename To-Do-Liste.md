@@ -2,23 +2,360 @@
   Charlotte Arens & Antonia Pieper
   12g
 
-## Inhalt
-<summary> </summary> 
+<details>
+<summary> Inhalt </summary> 
 
  * [Vorwort](#Vorwort)
+ * [Das Grundgerüst](#Grundgerüst)
+ * [Der Code](#Code)
  * [Die App](#App)
- * [Das Endergebnis](#Ergebnis)
+ * [Das Ergebnis](#Ergebnis)
+ * [Die Schwierigkeiten](#Schwierigkeiten)
+
+</details>  <hr>
+
+<details>
+<summary> Grundgerüst </summary> 
+
+* Java Class
+  - Main Activity
+  - ListArrayAdapter
+  - ListItem
+* Layout Rescource File
+  - activity_main.xml
+  - list_item_layout.xml 
+
+(activity_main, strings, MainActivity, FileHelper) 
+
+ </details>  <hr>
 
 ## Vorwort <a name="Vorwort"></a>
 
 
 
-## Die App<a name="App"></a>
-### Grundgerüst
-* activity_main
-* strings
-* MainActivity
-* FileHelper
+## Die App <a name="Vorwort"></a>
+
+## Das Grundgerüst <a name="Vorwort"></a>
+
+ ##### Java Class : 
+
+ ##### Main Activity :
+ ##### ListArrayAdapter:
+ ##### ListItem:
+ ##### Layout Rescource File:
+ ##### activity_main.xml:
+ ##### list_item_layout.xml:
+
+## Der Code <a name="Vorwort"></a>
+
+##### Java Class: 
+
+ ##### Main Activity :
+
+```
+package com.example.todoliste;
+
+import android.os.Bundle;
+
+
+import android.view.View;
+import android.widget.Adapter;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity implements View.OnClickListener, AdapterView.OnItemClickListener {
+
+    private EditText itemET;
+    private Button btn;
+    private ListView itemsList;
+    //private CheckBox checkBox;
+    public static ArrayList<ListItem> items;
+    private ListArrayAdapter adapter;
+    //private ArrayAdapter<String> adapter;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        items = new ArrayList<>();
+
+        itemET = findViewById(R.id.item_edit_text);
+        btn = findViewById(R.id.add_btn);
+        itemsList = findViewById(R.id.items_list);
+
+        //items = FileHelper.readData ( this);
+
+        adapter = new ListArrayAdapter(getApplicationContext(), items);
+    //new ArrayAdapter<String>(  this, android.R.layout.simple_list_item_1, items);
+
+        itemsList.setAdapter(adapter);
+
+
+        btn.setOnClickListener(this);
+        itemsList.setOnItemClickListener(this);
+
+    }
+
+    @Override
+    public void onClick(View v) {
+        switch(v.getId()) {
+            case (R.id.add_btn):
+                String itemEntered = itemET.getText().toString();
+                if(itemEntered.equals("") || itemEntered == null){
+                    Toast.makeText(this, "Empty Task cannot be added", Toast.LENGTH_SHORT).show();
+                    break;
+                }
+                items.add(new ListItem(itemEntered, false));
+                itemET.setText("");
+                //FileHelper.writeData(items, this);
+                adapter.notifyDataSetChanged();
+                Toast.makeText(this, "Item Added", Toast.LENGTH_SHORT).show();
+                break;
+            case (R.id.td_item_checkbox):
+                Toast.makeText(this, "Checked", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+        items.remove(position);
+        adapter.notifyDataSetChanged();
+        Toast.makeText(  this, "Delete", Toast.LENGTH_SHORT).show();
+    }
+
+
+}
+
+
+```
+
+ ##### ListArrayAdapter:
+
+```
+package com.example.todoliste;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.ImageView;
+import android.widget.ListView;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+
+public class ListArrayAdapter extends BaseAdapter {
+
+    static class ViewHolder {
+        public TextView td_item_name;
+        public CheckBox td_checkbox;
+    }
+
+    //private ListView todoList;
+
+    Context context;
+    LayoutInflater inflater;
+    private ArrayList<ListItem> items;
+
+    public ListArrayAdapter(Context applicationContext, ArrayList<ListItem> items) {
+        this.context = context;
+        inflater = (LayoutInflater.from(applicationContext));
+        this.items = items;
+    }
+
+    @Override
+    public View getView(int i, View view, ViewGroup viewGroup) {
+        final ViewHolder holder;
+        if (view == null) {
+            view = inflater.inflate(R.layout.list_item_layout, null);
+            holder = new ViewHolder();
+            holder.td_item_name = (TextView) view.findViewById(R.id.td_item_name);
+            holder.td_checkbox = (CheckBox) view.findViewById(R.id.td_item_checkbox);
+            view.setTag(holder);
+        }
+        else {
+            holder = (ViewHolder) view.getTag();
+        }
+            holder.td_item_name.setText(items.get(i).getName());
+            holder.td_checkbox.setChecked(items.get(i).isChecked());
+            holder.td_checkbox.setTag(i);
+
+        return view;
+    }
+
+    @Override
+    public int getCount() {
+        if(items == null){
+            return 0;
+        }
+        return items.size();
+    }
+
+    @Override
+    public Object getItem(int i) {
+        return items.get(i);
+    }
+
+    @Override
+    public long getItemId(int i) {
+        return i;
+    }
+}
+
+
+```
+
+ ##### ListItem:
+
+```
+package com.example.todoliste;
+
+import java.util.List;
+
+public class ListItem {
+    private String name;
+    private boolean checked;
+
+    ListItem(String name, boolean checked){
+        this.name = name;
+        this.checked = checked;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public boolean isChecked() {
+        return checked;
+    }
+
+    public void setChecked(boolean checked) {
+        this.checked = checked;
+    }
+
+    public void changeChecked(){
+        if(this.checked = false){
+            checked = true;
+        }
+        else{
+            checked = false;
+        }
+    }
+}
+
+```
+
+** ##### Layout Rescource File:**
+
+
+ ##### activity_main.xml:
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/item_edit_text"
+            android:inputType="text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="4"
+            android:hint="@string/item_edit_text"
+            android:importantForAutofill="no" />
+
+        <Button
+            android:id="@+id/add_btn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/add_btn" />
+
+    </LinearLayout>
+
+        <ListView
+            android:id="@+id/items_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:divider="#ff00ff"
+            android:dividerHeight="2dp"
+            android:listSelector="#0f0"
+            />
+
+
+
+ </LinearLayout>
+
+```
+ ##### list_item_layout.xml:
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <CheckBox
+        android:id="@+id/td_item_checkbox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true"
+
+        />
+    <TextView
+        android:id="@+id/td_item_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="24sp"
+        android:layout_toEndOf="@id/td_item_checkbox"
+        android:layout_toRightOf="@+id/td_item_checkbox"
+        />
+
+
+</RelativeLayout>
+
+```
+
 ---
 ## Andriod Emulator
 
@@ -33,4 +370,8 @@
 ---
 
 ## Das Endergebnis <a name="Ergebnis"></a>
-kurze reflexion
+
+
+
+
+Kurze Reflexion:
