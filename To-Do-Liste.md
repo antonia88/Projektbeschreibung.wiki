@@ -41,7 +41,7 @@
 
  ##### Main Activity :
 
-Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildschirm der App. In einer App mit mehreren verschiedenen Anzeigen und Seiten gibt es für jede Seite eine "Activity". Da unsere App, die TODO-Liste, nur eine Seite hat, gibt es auch nur eine Activity. In der "Main Activity" beschrieben wie daher die Funktionen welche unsere App erfüllen muss. Hier definieren wir, welche Objekte angezeigt werden, wenn die App geöffnet wird und beschrieben die Aktione, welche ausgeführt werden, wenn die Buttons auf der Oberfläche gedrückt werden.
+Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildschirm der App. In einer App mit mehreren verschiedenen Anzeigen und Seiten gibt es für jede Seite eine "Activity". Da unsere App, die TODO-Liste, nur eine Seite hat, gibt es auch nur eine Activity. In der "Main Activity" beschrieben wie daher die Funktionen welche unsere App erfüllen muss. Hier definieren wir, welche Objekte angezeigt werden, wenn die App geöffnet wird und beschrieben die Aktionen, welche ausgeführt werden, wenn die Buttons auf der Oberfläche gedrückt werden.
 
  ##### ListArrayAdapter:
 
