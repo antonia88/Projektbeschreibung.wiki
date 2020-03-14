@@ -43,6 +43,8 @@
 
  ##### ListArrayAdapter:
 
+Adapter: Um die Daten in einem ListView zu füllen, verwenden wir einfach Adapter. Listenelemente werden automatisch in eine Liste eingefügt, wobei ein Adapter verwendet wird, der den Inhalt aus einer Quelle wie einer Arrayliste, einem Array oder einer Datenbank bezieht.
+
 Adapter: Ein Adapter ist eine Brücke zwischen UI-Komponente und Datenquelle, die uns hilft, Daten in die UI-Komponente zu füllen. Er hält die Daten und sendet die Daten an den Adapter-View, dann kann der View die Daten aus dem Adapter-View übernehmen und die Daten auf verschiedenen Views wie z.B. als Listen-View, Grid-View, Spinner usw. anzeigen.
 
 In Android werden häufig Adapter verwendet:
@@ -54,16 +56,27 @@ ListView ist eine Unterklasse von AdapterView und kann durch Bindung an einen Ad
 
 Wann immer man eine Liste von einzelnen Elementen hat, die durch ein Array gesichert ist, kann ein ArrayAdapter verwendet werden. Zum Beispiel eine Liste von Telefonkontakten, Ländern oder Namen.
 
- ##### ListItem:
+ (##### ListItem:)
+
  ##### Layout Rescource File:
+
  ##### activity_main.xml:
- ##### list_item_layout.xml:
+
+ (##### list_item_layout.xml: )
+
+ ##### listview: 
+
+Die Liste der blätterbaren Elemente kann in Android mit ListView angezeigt werden. Es hilft Ihnen, die Daten in Form einer blätterbaren Liste anzuzeigen. Benutzer können dann jedes beliebige Listenelement durch Anklicken auswählen. ListView ist standardmäßig scrollbar, so dass wir keine Scroll-Ansicht oder etwas anderes mit ListView verwenden müssen.
+
+ListView wird häufig in Android-Anwendungen verwendet. Ein sehr häufiges Beispiel für ListView ist Ihr Telefon-Kontaktbuch, bei dem Sie eine Liste Ihrer Kontakte in einer ListView anzeigen lassen, und wenn Sie darauf klicken, werden Benutzerinformationen angezeig
 
 ## Der Code <a name="Vorwort"></a>
 
 ##### Java Class: 
 
  ##### Main Activity :
+
+Die MainActivity beschreibt/beeinhaltet was die seite der App machen soll we (Startseite wir haben nur eine Seite)
 
 ```
 package com.example.todoliste;
