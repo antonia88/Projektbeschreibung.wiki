@@ -40,7 +40,20 @@
  ##### Java Class : 
 
  ##### Main Activity :
+
  ##### ListArrayAdapter:
+
+Adapter: Ein Adapter ist eine Brücke zwischen UI-Komponente und Datenquelle, die uns hilft, Daten in die UI-Komponente zu füllen. Er hält die Daten und sendet die Daten an den Adapter-View, dann kann der View die Daten aus dem Adapter-View übernehmen und die Daten auf verschiedenen Views wie z.B. als Listen-View, Grid-View, Spinner usw. anzeigen.
+
+In Android werden häufig Adapter verwendet:
+
+Array-Adapter
+Basis-Adapter
+
+ListView ist eine Unterklasse von AdapterView und kann durch Bindung an einen Adapter gefüllt werden, der die Daten aus einer externen Quelle abruft und eine View erstellt, die jeden Dateneintrag darstellt.
+
+Wann immer man eine Liste von einzelnen Elementen hat, die durch ein Array gesichert ist, kann ein ArrayAdapter verwendet werden. Zum Beispiel eine Liste von Telefonkontakten, Ländern oder Namen.
+
  ##### ListItem:
  ##### Layout Rescource File:
  ##### activity_main.xml:
