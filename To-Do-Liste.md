@@ -108,6 +108,8 @@ Die MainActivity beschreibt/beeinhaltet was die seite der App machen soll we (St
 ```
 package com.example.todoliste;
 
+// Hier importieren wir alle Elemente, wie Buttons und Textanzeigen, welche wir verwenden.
+// Der Import ermöglicht es Java die Definition aller von uns genutzten Elemente zu finden.
 import android.os.Bundle;
 
 
@@ -126,17 +128,21 @@ import java.util.List;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+// Wir definieren eine Activity, welche auf AppCompatActivity basiert und Methoden von 
+// View.OnClickListener und AdapterView.OnItemClickListener definiert
 public class MainActivity extends AppCompatActivity implements View.OnClickListener, AdapterView.OnItemClickListener {
 
+    // Definition der Objektinstanzen für die Speicherung der Daten und Anzeige der graphischen Elemente benötigt 
+    // werden
     private EditText itemET;
     private Button btn;
     private ListView itemsList;
     //private CheckBox checkBox;
-    public static ArrayList<ListItem> items;
+    private ArrayList<ListItem> items;
     private ListArrayAdapter adapter;
     //private ArrayAdapter<String> adapter;
 
-
+    // Überschreiben der Methode onCreate(). Android ruft diese Methode auf, wenn die App gestartet wird
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -144,25 +150,29 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         items = new ArrayList<>();
 
+        // Referenzierung der graphischen Objekte
         itemET = findViewById(R.id.item_edit_text);
         btn = findViewById(R.id.add_btn);
         itemsList = findViewById(R.id.items_list);
 
-        //items = FileHelper.readData ( this);
 
         adapter = new ListArrayAdapter(getApplicationContext(), items);
-    //new ArrayAdapter<String>(  this, android.R.layout.simple_list_item_1, items);
 
         itemsList.setAdapter(adapter);
-
-
+ 
+        // Registrierung von "Listenern". Diese ermöglichen die Benachrichtigung, wenn ein Element geklickt wird.
+        // Listener werden benötigt, damit die Methoden onClick() und onItemClick() bei Nutzeraktionen 
+        // benachrichtigt werden
         btn.setOnClickListener(this);
         itemsList.setOnItemClickListener(this);
 
     }
 
+    // Überschreiben der Methode onClick(). Android ruft diese Methode auf, wenn ein Element auf der Oberfläche 
+    // angeklickt wird
     @Override
     public void onClick(View v) {
+        // Abfrage welches Element geklickt wurde
         switch(v.getId()) {
             case (R.id.add_btn):
                 String itemEntered = itemET.getText().toString();
@@ -181,6 +191,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         }
     }
 
+    // Überschreiben der Methode onItemClick(). Android ruft diese Methode auf, wenn ein Element der TODO-Liste 
+    // angeklickt wird
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
         items.remove(position);
