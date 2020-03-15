@@ -52,7 +52,7 @@ Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildsch
 
 Die Klasse "MainActivitiy" erweitert die Klasse "AppCompatActivity". Diese ist eine. Standard-Klasse in Android, welche das Grundgerüst einer App bereitstellt. In Java können wir durch Vererbung auf dieser Klasse aufbauen und mit @Overide von Android definierte Funktionen mit eigener Logik versehen:
 
-onCreate(): Diese Methode ruft das Android betriebssystem auf, wenn eine App gestartet werden. (Wir müssen und daher nicht weiter darum kümmern, dass unsere Logik ausgeführt wird. Das übernimmt alles Android für uns) In der Methode definieren wir die Startzustände unserer App und initialisieren alle später benötigten Objekte. Hierzu gehört auch die Liste, welche die Elemente unserer TODO-Aufgaben speichert.
+onCreate(): Diese Methode ruft das Android Betriebssystem auf, wenn eine App gestartet werden. (Wir müssen und daher nicht weiter darum kümmern, dass unsere Logik ausgeführt wird. Das übernimmt alles Android für uns) In der Methode definieren wir die Startzustände unserer App und initialisieren alle später benötigten Objekte. Hierzu gehört auch die Liste, welche die Elemente unserer TODO-Aufgaben speichert.
 
 Unsere Klasse definiert darüber hinaus weitere vererbte Methoden, welche benötigt werden, um auf Nutzereingaben zu reagieren. Android definiert eine Schnittstelle hierfür. View.OnClickListener und AdapterView.OnItemClickListener definieren dabei Methoden, welche wir definieren:
 
