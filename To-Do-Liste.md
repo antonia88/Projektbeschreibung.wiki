@@ -50,7 +50,7 @@ Darüber hinaus haben wir herausgefunden, dass Android einen Adapter zur Verfüg
 
 Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildschirm der App. In einer App mit mehreren verschiedenen Anzeigen und Seiten gibt es für jede Seite eine "Activity". Da unsere App, die TODO-Liste, nur eine Seite hat, gibt es auch nur eine Activity. In der "Main Activity" beschrieben wie daher die Funktionen welche unsere App erfüllen muss. Hier definieren wir, welche Objekte angezeigt werden, wenn die App geöffnet wird und beschrieben die Aktionen, welche ausgeführt werden, wenn die Buttons auf der Oberfläche gedrückt werden.
 
-Die Klasse "MainActivitiy" erweitert die Klasse "AppCompatActivity". Diese ist eine. Standard-Klasse in Android, welche das Grundgerüst einer App bereitstellt. In Java können wir durch Vererbung auf dieser Klasse aufbauen und mit @Overide von Android definierte Funktionen mit eigener Logik versehen:
+Die Klasse "MainActivitiy" erweitert die Klasse "AppCompatActivity". Diese ist eine. Standard-Klasse in Android, welche das Grundgerüst einer App bereitstellt. In Java können wir durch Vererbung auf dieser Klasse aufbauen und mit @OverRide von Android definierte Funktionen mit eigener Logik versehen:
 
 onCreate(): Diese Methode ruft das Android Betriebssystem auf, wenn eine App gestartet werden. (Wir müssen und daher nicht weiter darum kümmern, dass unsere Logik ausgeführt wird. Das übernimmt alles Android für uns) In der Methode definieren wir die Startzustände unserer App und initialisieren alle später benötigten Objekte. Hierzu gehört auch die Liste, welche die Elemente unserer TODO-Aufgaben speichert.
 
