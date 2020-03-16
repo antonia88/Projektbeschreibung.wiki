@@ -211,6 +211,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 ```
 package com.example.todoliste;
 
+// Importieren graphischer Elemente
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -221,22 +222,26 @@ import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
-
+// Import einer Datenstruktur
 import java.util.ArrayList;
 
 public class ListArrayAdapter extends BaseAdapter {
 
+    // Datenstruktur als Zwischenspeicher für eine TODO-List Element
     static class ViewHolder {
         public TextView td_item_name;
         public CheckBox td_checkbox;
     }
 
-    //private ListView todoList;
-
+    // Objekte welche eine Referenzierung der Elemente der Oberfläche ermöglichen
+    // Context der App
     Context context;
+    // Werkzeug zum zusammenführen von ListView und eigens definieren Listenelement
     LayoutInflater inflater;
+    // Zwischenspeicher für die Listenelemente
     private ArrayList<ListItem> items;
 
+    // Konstruktor: Initialiseren des Contextes, des Inflaters und der Listenelemente
     public ListArrayAdapter(Context applicationContext, ArrayList<ListItem> items) {
         this.context = context;
         inflater = (LayoutInflater.from(applicationContext));
