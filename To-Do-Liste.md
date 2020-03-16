@@ -416,7 +416,7 @@ public class ListItem {
 
 ```
  ##### list_item_layout.xml:
-
+In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis die Elemente eines ListItems zueinander stehen. Die Checkbox soll ganz links sein und daneben der Text.
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -425,14 +425,22 @@ public class ListItem {
     android:orientation="horizontal"
     android:padding="8dp">
 
+    Der Checkbox geben wir Attribute mit, die besagen, dass dieses Objekt ganz links angeordnet sein soll.
+    Dies machen wir mit android:layout_alignParentLeft="true" und android:layout_alignParentStart="true". Die 
+    Größe des Elements soll den Inhalt vollumfänglich darstellen, daher "wrap_content".
+
     <CheckBox
         android:id="@+id/td_item_checkbox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
         android:layout_alignParentStart="true"
-
         />
+
+    Den Text View positionieren wir mit android:layout_toEndOf="@id/td_item_checkbox"
+    android:layout_toRightOf="@+id/td_item_checkbox" direkt rechts neben die Checkbox. Auch hier
+    soll das GUI Element genauso breit sein und hoch sein wie der Text Platz einnimmt, daher "wrap_content"
+
     <TextView
         android:id="@+id/td_item_name"
         android:layout_width="wrap_content"
