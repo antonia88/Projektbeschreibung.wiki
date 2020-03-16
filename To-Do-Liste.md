@@ -248,10 +248,14 @@ public class ListArrayAdapter extends BaseAdapter {
         this.items = items;
     }
 
+    // Methode mit der die MainActivity auf den Listview zugreifen kann
     @Override
     public View getView(int i, View view, ViewGroup viewGroup) {
+        // Erzeugen einer ListView Instanz
         final ViewHolder holder;
+        // Prüfung ob schon ein View angelegt wurde, also die graphischen Elemente schon referenziert sind
         if (view == null) {
+            // Graphische Objekte initialisieren
             view = inflater.inflate(R.layout.list_item_layout, null);
             holder = new ViewHolder();
             holder.td_item_name = (TextView) view.findViewById(R.id.td_item_name);
@@ -259,8 +263,10 @@ public class ListArrayAdapter extends BaseAdapter {
             view.setTag(holder);
         }
         else {
+            // Falls grafischen Oberfläche schon erzeugt und referenziert: Werte aus bestehendem View übernehmen
             holder = (ViewHolder) view.getTag();
         }
+            // Setzen der Inhalte aus der grafischen Oberfläche auf die übergebenen Werte
             holder.td_item_name.setText(items.get(i).getName());
             holder.td_checkbox.setChecked(items.get(i).isChecked());
             holder.td_checkbox.setTag(i);
@@ -268,6 +274,8 @@ public class ListArrayAdapter extends BaseAdapter {
         return view;
     }
 
+    // Da wir auf dem BaseAdapter aufbauen müssen wir definieren, welche Werte in den Standardmethoden übergeben 
+    // werden, welche der BaseAdapter definiert. Hier gewähren wir Zugriff auf die Daten unserer Liste.
     @Override
     public int getCount() {
         if(items == null){
