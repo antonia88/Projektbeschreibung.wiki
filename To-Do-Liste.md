@@ -359,9 +359,12 @@ public class ListItem {
 
 
  ##### activity_main.xml:
+In der ActivityMain.xml beschreiben wir das Aussehen unserer MainActivity, also unserer Startseite der App. Diese besteht aus einer Eingabezeile für neue Einträge, einem Button zum Hinzufügen dieser und einem Anzeigebereich, in welchem die Einträge der TODO-Liste angezeigt wird. Es wird ein Lineares Layout gewählt, da hiermit die Elemente simpel hintereinander positioniert werden können.
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
+
+<!-- Lineares Layout "vertikal" um die Liste der Aufgaben unter den Eingabeelementen anzuzeigen. -->
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -373,7 +376,8 @@ public class ListItem {
     tools:context=".MainActivity">
 
 
-
+    <!-- Verschachteltes "horizontales" Layout, um die Eingabeelemente weiter zu untergliedern und die 
+    Texteingabe und den Hinzufügen-Button nebeneinander darzustellen. -->
 
     <LinearLayout
         android:layout_width="match_parent"
