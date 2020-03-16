@@ -134,6 +134,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     // Definition der Objektinstanzen für die Speicherung der Daten und Anzeige der graphischen Elemente benötigt 
     // werden
+    // private, da wir die folgenden Objekte nur innerhalb dieser Klasse verwenden
     private EditText itemET;
     private Button btn;
     private ListView itemsList;
@@ -229,6 +230,9 @@ public class ListArrayAdapter extends BaseAdapter {
 
     // Datenstruktur als Zwischenspeicher für eine TODO-List Element
     static class ViewHolder {
+        // public, um den Zugriff auch außerhalb der Klammern zu ermöglichen. Dies ist ein Sonderfall, da wir mit 
+        // dem ViewHolder quasi eine neue Klasse definieren. Die Elemente td_item_name und td_checkbox wollen wir 
+        // aber in unserem Adapter benutzen und nicht im Viewholder
         public TextView td_item_name;
         public CheckBox td_checkbox;
     }
@@ -260,6 +264,7 @@ public class ListArrayAdapter extends BaseAdapter {
             holder = new ViewHolder();
             holder.td_item_name = (TextView) view.findViewById(R.id.td_item_name);
             holder.td_checkbox = (CheckBox) view.findViewById(R.id.td_item_checkbox);
+            // Setzen des Tags zum späteren wiederfinden des richtigen Views.
             view.setTag(holder);
         }
         else {
@@ -271,6 +276,7 @@ public class ListArrayAdapter extends BaseAdapter {
             holder.td_checkbox.setChecked(items.get(i).isChecked());
             holder.td_checkbox.setTag(i);
 
+        // Zurückgeben des Views (Wird vom BaseAdapter so vorgeschrieben)
         return view;
     }
 
@@ -305,15 +311,22 @@ package com.example.todoliste;
 
 import java.util.List;
 
+// Einfache Datenstruktur, welche den Inhalt eines ListItems, also eines Elementes aus unserer TODO-Liste 
+// beschreibt
 public class ListItem {
+
+    // private, da wir die Attribute nur in dieser Klasse benutzen. 
     private String name;
     private boolean checked;
 
+    // Konstruktor der beschreibt, wie man ein neues ListItem anlegen kann. 
     ListItem(String name, boolean checked){
         this.name = name;
         this.checked = checked;
     }
 
+    // Folgend definieren wir Getter- und Setter-Methode, welche von Außerhalb Zugriff auf unsere ListItem- 
+    // Attribute ermöglichen
     public String getName() {
         return name;
     }
