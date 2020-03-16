@@ -425,9 +425,9 @@ In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis 
     android:orientation="horizontal"
     android:padding="8dp">
 
-    Der Checkbox geben wir Attribute mit, die besagen, dass dieses Objekt ganz links angeordnet sein soll.
+    <!-- Der Checkbox geben wir Attribute mit, die besagen, dass dieses Objekt ganz links angeordnet sein soll.
     Dies machen wir mit android:layout_alignParentLeft="true" und android:layout_alignParentStart="true". Die 
-    Größe des Elements soll den Inhalt vollumfänglich darstellen, daher "wrap_content".
+    Größe des Elements soll den Inhalt vollumfänglich darstellen, daher "wrap_content". -->
 
     <CheckBox
         android:id="@+id/td_item_checkbox"
@@ -437,9 +437,9 @@ In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis 
         android:layout_alignParentStart="true"
         />
 
-    Den Text View positionieren wir mit android:layout_toEndOf="@id/td_item_checkbox"
+    <!-- Den Text View positionieren wir mit android:layout_toEndOf="@id/td_item_checkbox"
     android:layout_toRightOf="@+id/td_item_checkbox" direkt rechts neben die Checkbox. Auch hier
-    soll das GUI Element genauso breit sein und hoch sein wie der Text Platz einnimmt, daher "wrap_content"
+    soll das GUI Element genauso breit sein und hoch sein wie der Text Platz einnimmt, daher "wrap_content" -->
 
     <TextView
         android:id="@+id/td_item_name"
