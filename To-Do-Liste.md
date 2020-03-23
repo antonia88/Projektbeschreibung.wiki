@@ -363,7 +363,7 @@ public class ListItem {
     public void setChecked(boolean checked) {
         this.checked = checked;
     }
-
+    // Prüft welcher Wert gesetzt ist und schaltet auf den jeweils anderen Wert um
     public void changeChecked(){
         if(this.checked = false){
             checked = true;
