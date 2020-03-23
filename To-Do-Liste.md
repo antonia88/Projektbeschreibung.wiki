@@ -142,6 +142,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private ArrayList<ListItem> items;
     private ListArrayAdapter adapter;
     //private ArrayAdapter<String> adapter;
+    private ItemCallback callbackChecked;
 
     // Überschreiben der Methode onCreate(). Android ruft diese Methode auf, wenn die App gestartet wird
     @Override
@@ -156,9 +157,23 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         btn = findViewById(R.id.add_btn);
         itemsList = findViewById(R.id.items_list);
 
+  // hier definieren wir erneut eine Art Listener. Die Methode itemClicked führen wir nicht
+        // hier aus, sondern in dem ListArrayAdapter. Indem wir unser callbackChecked-Objekt an diesen
+        // übergeben, gewähren wir ihm indirekt Zugriff auf die Liste mit den TODOs
+callbackChecked = new ItemCallback() {
+            // Wenn wir von dem Adapter eine position eines angehakten Items erhalten, setzen wir
+            // auch in unserer Liste an der Position den geänderten Wert, bzw. schalten den Wert um
+            @Override
+            public void itemClicked(int position) {
+                items.get(position).changeChecked();
+            }
+        };
+
+
+        //items = FileHelper.readData ( this);
 
         adapter = new ListArrayAdapter(getApplicationContext(), items);
-
+       //adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, items);
         itemsList.setAdapter(adapter);
  
         // Registrierung von "Listenern". Diese ermöglichen die Benachrichtigung, wenn ein Element geklickt wird.
@@ -237,19 +252,22 @@ public class ListArrayAdapter extends BaseAdapter {
         public CheckBox td_checkbox;
     }
 
+     //private ListView todoList;
     // Objekte welche eine Referenzierung der Elemente der Oberfläche ermöglichen
     // Context der App
-    Context context;
+    private Context context;
     // Werkzeug zum zusammenführen von ListView und eigens definieren Listenelement
-    LayoutInflater inflater;
+    private LayoutInflater inflater;
     // Zwischenspeicher für die Listenelemente
     private ArrayList<ListItem> items;
+    private ItemCallback itemCallback;
 
     // Konstruktor: Initialiseren des Contextes, des Inflaters und der Listenelemente
     public ListArrayAdapter(Context applicationContext, ArrayList<ListItem> items) {
         this.context = context;
         inflater = (LayoutInflater.from(applicationContext));
         this.items = items;
+        this.itemCallback = itemCallback;
     }
 
     // Methode mit der die MainActivity auf den Listview zugreifen kann
@@ -275,7 +293,10 @@ public class ListArrayAdapter extends BaseAdapter {
             holder.td_item_name.setText(items.get(i).getName());
             holder.td_checkbox.setChecked(items.get(i).isChecked());
             holder.td_checkbox.setTag(i);
-
+            holder.td_checkbox.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    itemCallback.itemClicked(position);
         // Zurückgeben des Views (Wird vom BaseAdapter so vorgeschrieben)
         return view;
     }
