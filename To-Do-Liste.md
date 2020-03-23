@@ -499,7 +499,9 @@ In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis 
 
 ## Das Endergebnis <a name="Ergebnis"></a>
 
-
+---
+![image](https://user-images.githubusercontent.com/54152589/77313560-64672700-6d04-11ea-8800-eefdb9543a6b.png)
+---
 
 
 Kurze Reflexion:
