@@ -481,9 +481,11 @@ In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis 
 ```
 
 ---
-## Andriod Emulator
+## Andriod Emulator:
 
-### Fortschritt:
+Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu überprüfen. 
+
+### Entwicklung:
 
 ---
 
