@@ -483,6 +483,8 @@ In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis 
 ---
 ## Andriod Emulator
 
+### Fortschritt:
+
 ---
 
 ![image](https://user-images.githubusercontent.com/54152589/72661698-b8405180-39dd-11ea-9c7b-708e3fadcc3f.png)
@@ -492,6 +494,8 @@ In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis 
 ![image](https://user-images.githubusercontent.com/54152589/74823571-335f9500-5307-11ea-9103-a11706740e56.png)
 
 ---
+
+
 
 ## Das Endergebnis <a name="Ergebnis"></a>
 
