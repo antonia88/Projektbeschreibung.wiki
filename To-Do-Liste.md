@@ -497,15 +497,14 @@ Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu üb
 
 ---
 
-## Quellen <a name="Quellen"></a>
-* https://developer.android.com/reference/android/R.drawable
-* 
-
 ## Das Endergebnis <a name="Ergebnis"></a>
 
 ---
 ![image](https://user-images.githubusercontent.com/54152589/77313560-64672700-6d04-11ea-8800-eefdb9543a6b.png)
 ---
 
+## Quellen <a name="Quellen"></a>
+* https://developer.android.com/reference/android/R.drawable
+* 
 
 Kurze Reflexion:
