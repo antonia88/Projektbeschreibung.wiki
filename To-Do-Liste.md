@@ -497,7 +497,9 @@ Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu üb
 
 ---
 
-
+## Quellen <a name="Quellen"></a>
+* https://developer.android.com/reference/android/R.drawable
+* 
 
 ## Das Endergebnis <a name="Ergebnis"></a>
 
