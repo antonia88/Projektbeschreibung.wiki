@@ -497,10 +497,20 @@ Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu üb
 
 ---
 
+![image](https://user-images.githubusercontent.com/54152589/77313560-64672700-6d04-11ea-8800-eefdb9543a6b.png)
+
+---
+
+![image](https://user-images.githubusercontent.com/54152589/78458665-7016fe00-76b3-11ea-9b33-4ac40590d54b.png)
+
+---
+
 ## Das Endergebnis <a name="Ergebnis"></a>
 
 ---
-![image](https://user-images.githubusercontent.com/54152589/77313560-64672700-6d04-11ea-8800-eefdb9543a6b.png)
+
+![image](https://user-images.githubusercontent.com/54152589/78458665-7016fe00-76b3-11ea-9b33-4ac40590d54b.png)
+
 ---
 
 ## Quellen <a name="Quellen"></a>
