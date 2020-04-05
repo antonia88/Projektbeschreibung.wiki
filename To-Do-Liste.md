@@ -34,9 +34,16 @@
 
 Checkbox:
 
-Items:
+![image](https://user-images.githubusercontent.com/54152589/78472184-0a6c5580-7737-11ea-915d-b1b2320c726e.png)
+![image](https://user-images.githubusercontent.com/54152589/78472189-10facd00-7737-11ea-9173-58c22675e883.png)
+
+Leiste:
+
+![image](https://user-images.githubusercontent.com/54152589/78472162-f0cb0e00-7736-11ea-843a-084790ba67ed.png)
 
 Mülleimer/DeleteButton:
+
+![image](https://user-images.githubusercontent.com/54152589/78472146-e14bc500-7736-11ea-9e3c-b65a554b4819.png)
 
 ## Das Grundgerüst <a name="Grundgerüst"></a>
 
