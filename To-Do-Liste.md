@@ -33,7 +33,7 @@
 
 ## Die App <a name="Vorwort"></a>
 
-## Das Grundgerüst <a name="Vorwort"></a>
+## Das Grundgerüst <a name="Grundgerüst"></a>
 
  ##### Java Class : 
 
@@ -91,7 +91,7 @@ Die Liste der blätterbaren Elemente kann in Android mit ListView angezeigt werd
 ListView wird häufig in Android-Anwendungen verwendet. Ein sehr häufiges Beispiel für ListView ist z.B ein Telefon-Kontaktbuch, bei dem Sie eine Liste Ihrer Kontakte in einer ListView anzeigen lassen, und wenn Sie darauf klicken, werden Benutzerinformationen angezeigt.
 
 
-## Der Code <a name="Vorwort"></a>
+## Der Code <a name="Code"></a>
 
 
 ```
@@ -514,7 +514,7 @@ In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis 
 
 Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu überprüfen. 
 
-### Entwicklung:
+### Entwicklung <a name="Entwicklung"></a>
 
 ---
 
@@ -534,7 +534,7 @@ Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu üb
 
 ---
 
-## Das Endergebnis <a name="Ergebnis"></a>
+## Das Endergebnis <a name="Endergebnis"></a>
 
 ---
 
