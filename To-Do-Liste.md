@@ -130,7 +130,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 // Wir definieren eine Activity, welche auf AppCompatActivity basiert und Methoden von 
 // View.OnClickListener und AdapterView.OnItemClickListener definiert
-public class MainActivity extends AppCompatActivity implements View.OnClickListener, AdapterView.OnItemClickListener {
+public class MainActivity extends AppCompatActivity implements View.OnClickListener {
 
     // Definition der Objektinstanzen für die Speicherung der Daten und Anzeige der graphischen Elemente benötigt 
     // werden
@@ -143,6 +143,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private ListArrayAdapter adapter;
     //private ArrayAdapter<String> adapter;
     private ItemCallback callbackChecked;
+    private ItemCallback deleteCallback;
 
     // Überschreiben der Methode onCreate(). Android ruft diese Methode auf, wenn die App gestartet wird
     @Override
@@ -160,12 +161,30 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
   // hier definieren wir erneut eine Art Listener. Die Methode itemClicked führen wir nicht
         // hier aus, sondern in dem ListArrayAdapter. Indem wir unser callbackChecked-Objekt an diesen
         // übergeben, gewähren wir ihm indirekt Zugriff auf die Liste mit den TODOs
-callbackChecked = new ItemCallback() {
+            // Wenn wir von dem Adapter eine position eines angehakten Items erhalten, setzen wir
+            // auch in unserer Liste an der Position den geänderten Wert, bzw. schalten den Wert um
+          
+// Hier definieren wir Objekte, die wir an den ListArrayAdapter übergeben, um Benachrichtigungen
+        // von der GUI zu ermöglichen.
+        // Der Listarray Adapter kann auf den übergebenen Objekten Methoden ausführen,
+        // welche wir hier definieren.
+
+        // Objektdefinition für das checken der Boxen unserer Liste
+        callbackChecked = new ItemCallback() {
             // Wenn wir von dem Adapter eine position eines angehakten Items erhalten, setzen wir
             // auch in unserer Liste an der Position den geänderten Wert, bzw. schalten den Wert um
             @Override
-            public void itemClicked(int position) {
+            public void action(int position) {
                 items.get(position).changeChecked();
+            }
+        };
+
+        // Objektdefinition für das löschen von Elementen
+        deleteCallback = new ItemCallback() {
+            @Override
+            public void action(int position) {
+                items.remove(position);
+                adapter.notifyDataSetChanged();
             }
         };
 
@@ -180,7 +199,7 @@ callbackChecked = new ItemCallback() {
         // Listener werden benötigt, damit die Methoden onClick() und onItemClick() bei Nutzeraktionen 
         // benachrichtigt werden
         btn.setOnClickListener(this);
-        itemsList.setOnItemClickListener(this);
+        
 
     }
 
@@ -206,16 +225,6 @@ callbackChecked = new ItemCallback() {
                 Toast.makeText(this, "Checked", Toast.LENGTH_SHORT).show();
         }
     }
-
-    // Überschreiben der Methode onItemClick(). Android ruft diese Methode auf, wenn ein Element der TODO-Liste 
-    // angeklickt wird
-    @Override
-    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-        items.remove(position);
-        adapter.notifyDataSetChanged();
-        Toast.makeText(  this, "Delete", Toast.LENGTH_SHORT).show();
-    }
-
 
 }
 
@@ -250,6 +259,7 @@ public class ListArrayAdapter extends BaseAdapter {
         // aber in unserem Adapter benutzen und nicht im Viewholder
         public TextView td_item_name;
         public CheckBox td_checkbox;
+        public ImageView td_delete_button;
     }
 
      //private ListView todoList;
@@ -261,18 +271,19 @@ public class ListArrayAdapter extends BaseAdapter {
     // Zwischenspeicher für die Listenelemente
     private ArrayList<ListItem> items;
     private ItemCallback itemCallback;
-
+    private ItemCallback deleteCallback;
     // Konstruktor: Initialiseren des Contextes, des Inflaters und der Listenelemente
-    public ListArrayAdapter(Context applicationContext, ArrayList<ListItem> items) {
+    public ListArrayAdapter(Context applicationContext, ArrayList<ListItem> items ItemCallback checkCallback, ItemCallback deleteCallback) {
         this.context = context;
         inflater = (LayoutInflater.from(applicationContext));
         this.items = items;
-        this.itemCallback = itemCallback;
+        this.checkCallback = checkCallback;
+        this.deleteCallback = deleteCallback;
     }
 
     // Methode mit der die MainActivity auf den Listview zugreifen kann
     @Override
-    public View getView(int i, View view, ViewGroup viewGroup) {
+    public View getView(final int position, View view, ViewGroup viewGroup) {
         // Erzeugen einer ListView Instanz
         final ViewHolder holder;
         // Prüfung ob schon ein View angelegt wurde, also die graphischen Elemente schon referenziert sind
@@ -283,23 +294,43 @@ public class ListArrayAdapter extends BaseAdapter {
             holder.td_item_name = (TextView) view.findViewById(R.id.td_item_name);
             holder.td_checkbox = (CheckBox) view.findViewById(R.id.td_item_checkbox);
             // Setzen des Tags zum späteren wiederfinden des richtigen Views.
+ holder.td_delete_button = view.findViewById(R.id.td_delete_button);
             view.setTag(holder);
+           
         }
         else {
             // Falls grafischen Oberfläche schon erzeugt und referenziert: Werte aus bestehendem View übernehmen
             holder = (ViewHolder) view.getTag();
         }
             // Setzen der Inhalte aus der grafischen Oberfläche auf die übergebenen Werte
-            holder.td_item_name.setText(items.get(i).getName());
-            holder.td_checkbox.setChecked(items.get(i).isChecked());
-            holder.td_checkbox.setTag(i);
+            holder.td_item_name.setText(items.get(position).getName());
+            holder.td_checkbox.setChecked(items.get(position).isChecked());
+            holder.td_checkbox.setTag(position);
+holder.td_delete_button.setImageResource(R.drawable.ic_delete_red);
+
+            // Definiton von Listenern, welche von der graphischen Oberfläche automatisch
+            // aufgerufen werden.
+
+            // Aufruf des Callback Objekts, welcher eine Methode in der MainActivity auslöst.
+            // Wird ausgeführt, wenn eine Checkbox angehakt wird.
             holder.td_checkbox.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    itemCallback.itemClicked(position);
-        // Zurückgeben des Views (Wird vom BaseAdapter so vorgeschrieben)
+                    checkCallback.action(position);
+
+    });
+    // Aufruf des Callback Objekts, welcher eine Methode in der MainActivity auslöst.
+            // Wird ausgelöst wenn das Mülleimer.Icon angeklickt wird
+            holder.td_delete_button.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    deleteCallback.action(position);
+                }
+            });
+
         return view;
     }
+
 
     // Da wir auf dem BaseAdapter aufbauen müssen wir definieren, welche Werte in den Standardmethoden übergeben 
     // werden, welche der BaseAdapter definiert. Hier gewähren wir Zugriff auf die Daten unserer Liste.
@@ -448,6 +479,7 @@ In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis 
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
+    android:descendantFocusability="blocksDescendants"
     android:padding="8dp">
 
     <!-- Der Checkbox geben wir Attribute mit, die besagen, dass dieses Objekt ganz links angeordnet sein soll.
@@ -475,6 +507,14 @@ In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis 
         android:layout_toRightOf="@+id/td_item_checkbox"
         />
 
+   <ImageView
+        android:id="@+id/td_delete_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="10dip"
+        android:layout_centerVertical="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true" />
 
 </RelativeLayout>
 
