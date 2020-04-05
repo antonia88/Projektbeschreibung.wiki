@@ -32,6 +32,12 @@
 
 ## Die App <a name="Vorwort"></a>
 
+Checkbox:
+
+Items:
+
+Mülleimer/DeleteButton:
+
 ## Das Grundgerüst <a name="Grundgerüst"></a>
 
  ##### Java Class : 
@@ -538,6 +544,10 @@ Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu üb
 ---
 
 ![image](https://user-images.githubusercontent.com/54152589/78458665-7016fe00-76b3-11ea-9b33-4ac40590d54b.png)
+
+---
+
+![image](https://user-images.githubusercontent.com/54152589/78471991-c167d180-7735-11ea-88fd-65ad5aead8f1.png)
 
 ---
 
