@@ -8,9 +8,8 @@
  * [Vorwort](#Vorwort)
  * [Das Grundgerüst](#Grundgerüst)
  * [Der Code](#Code)
- * [Die App](#App)
  * [Das Ergebnis](#Ergebnis)
- * [Die Schwierigkeiten](#Schwierigkeiten)
+ * [Die Quellen](#Quellen)
 
 </details>  <hr>
 
@@ -534,7 +533,7 @@ Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu üb
 
 ---
 
-## Das Endergebnis <a name="Endergebnis"></a>
+## Das Ergebnis <a name="Ergebnis"></a>
 
 ---
 
@@ -542,7 +541,7 @@ Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu üb
 
 ---
 
-## Quellen <a name="Quellen"></a>
+## Die Quellen <a name="Quellen"></a>
 
 * https://developer.android.com/reference/android/R.drawable
 * https://developer.android.com/reference/android/widget/BaseAdapter
