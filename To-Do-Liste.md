@@ -25,8 +25,6 @@
   - activity_main.xml
   - list_item_layout.xml 
 
-(activity_main, strings, MainActivity, FileHelper) 
-
  </details>  <hr>
 
 ## Vorwort <a name="Vorwort"></a>
@@ -38,17 +36,10 @@
 ## Das Grundgerüst <a name="Vorwort"></a>
 
  ##### Java Class : 
-Wir haben herausgefunden, dass wir für das Einbinden der Checkboxen den Aufbau der graphischen Elemente der Liste verändern müssen. Wir haben daher nach dem in dem Artikel ... aufgezeigten Prinzip zwei neue Dateien eingeführt:
-
-1. Die "list_item_layout.xml" beschreibt den Aufbau eines Listenelements der TODO-Liste. In einem relationalem Layout wird beschrieben, dass ein Eintrag aus einer Checkbox und einem Textfeld besteht. Durch das relationale Layout ist es möglich zu definieren, dass eine Checkbox ganz links angezeigt wird und direkt daneben der Text der Aufgabe.
-
-2. Das "ListItem.java" definiert in Java die zu dem Layout gehörige Datenstruktur einer Aufgabe aus der Liste. In ihr wird der Wert der Checkbox in einem boolschen-Wert (True, False) gespeichert und der Text in einem String hinterlegt.
-
-Darüber hinaus haben wir herausgefunden, dass Android einen Adapter zur Verfügung stellt, mit dem man in einer Liste eigens definierte Strukturen anzeigen kann. Der Adapter ermöglicht damit eine Steuerung des "ListViews". (https://developer.android.com/reference/android/widget/BaseAdapter) Der Adapter wird in der Klasse "BaseAdapter" von Android definiert. Wir müssen daher diese Klasse nutzen und erweitern, um eine Liste von Einträgen mit CheckBoxen und Texten zu definieren.
 
  ##### Main Activity :
 
-Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildschirm der App. In einer App mit mehreren verschiedenen Anzeigen und Seiten gibt es für jede Seite eine "Activity". Da unsere App, die TODO-Liste, nur eine Seite hat, gibt es auch nur eine Activity. In der "Main Activity" beschrieben wie daher die Funktionen welche unsere App erfüllen muss. Hier definieren wir, welche Objekte angezeigt werden, wenn die App geöffnet wird und beschrieben die Aktionen, welche ausgeführt werden, wenn die Buttons auf der Oberfläche gedrückt werden.
+Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildschirm der App. In einer App mit mehreren verschiedenen Anzeigen und Seiten gibt es für jede Seite eine "Activity". Da unsere App, die TODO-Liste, nur eine Seite hat, gibt es auch nur eine Activity. In der "Main Activity" beschreiben wir daher die Funktionen, welche unsere App erfüllen muss. Hier definieren wir, welche Objekte angezeigt werden, wenn die App geöffnet wird und beschreiben die Aktionen, welche ausgeführt werden, wenn die Buttons auf der Oberfläche gedrückt werden.
 
 Die Klasse "MainActivitiy" erweitert die Klasse "AppCompatActivity". Diese ist eine. Standard-Klasse in Android, welche das Grundgerüst einer App bereitstellt. In Java können wir durch Vererbung auf dieser Klasse aufbauen und mit @OverRide von Android definierte Funktionen mit eigener Logik versehen:
 
@@ -86,6 +77,8 @@ Das "ListItem.java" definiert in Java die zu dem Layout gehörige Datenstruktur 
 
  ##### activity_main.xml:
 
+Das Layout steuert das Erscheinungsbild der App. Java gibt an, dass es das für uns erstellte Layout Android Studio namens activity_main. xml verwendet. Das Layout gibt an, wie die Anwendung aussieht. Wir wollen das Aussehen der App ändern, indem wir den angezeigten Text ändern
+
  ##### list_item_layout.xml: 
 
  Die "list_item_layout.xml" beschreibt den Aufbau eines Listenelements der TODO-Liste. In einem relationalem Layout wird beschrieben, dass ein Eintrag aus einer Checkbox und einem Textfeld besteht. Durch das relationale Layout ist es möglich zu definieren, dass eine Checkbox ganz links angezeigt wird und direkt daneben der Text der Aufgabe.
@@ -93,17 +86,13 @@ Das "ListItem.java" definiert in Java die zu dem Layout gehörige Datenstruktur 
 
  ##### listview: 
 
-Die Liste der blätterbaren Elemente kann in Android mit ListView angezeigt werden. Es hilft Ihnen, die Daten in Form einer blätterbaren Liste anzuzeigen. Benutzer können dann jedes beliebige Listenelement durch Anklicken auswählen. ListView ist standardmäßig scrollbar, so dass wir keine Scroll-Ansicht oder etwas anderes mit ListView verwenden müssen.
+Die Liste der blätterbaren Elemente kann in Android mit ListView angezeigt werden. Es hilft dabei, die Daten in Form einer blätterbaren Liste anzuzeigen. Benutzer können dann jedes beliebige Listenelement durch Anklicken auswählen. ListView ist standardmäßig scrollbar, so dass wir keine Scroll-Ansicht oder etwas anderes mit ListView verwenden müssen.
 
-ListView wird häufig in Android-Anwendungen verwendet. Ein sehr häufiges Beispiel für ListView ist Ihr Telefon-Kontaktbuch, bei dem Sie eine Liste Ihrer Kontakte in einer ListView anzeigen lassen, und wenn Sie darauf klicken, werden Benutzerinformationen angezeig
+ListView wird häufig in Android-Anwendungen verwendet. Ein sehr häufiges Beispiel für ListView ist z.B ein Telefon-Kontaktbuch, bei dem Sie eine Liste Ihrer Kontakte in einer ListView anzeigen lassen, und wenn Sie darauf klicken, werden Benutzerinformationen angezeigt.
+
 
 ## Der Code <a name="Vorwort"></a>
 
-##### Java Class: 
-
- ##### Main Activity :
-
-Die MainActivity beschreibt/beeinhaltet was die seite der App machen soll we (Startseite wir haben nur eine Seite)
 
 ```
 package com.example.todoliste;
@@ -555,6 +544,6 @@ Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu üb
 
 ## Quellen <a name="Quellen"></a>
 * https://developer.android.com/reference/android/R.drawable
-* 
+* https://developer.android.com/reference/android/widget/BaseAdapter
 
 Kurze Reflexion:
