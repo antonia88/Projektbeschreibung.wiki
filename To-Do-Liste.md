@@ -265,10 +265,10 @@ public class ListArrayAdapter extends BaseAdapter {
     }
 
      //private ListView todoList;
-    // Objekte welche eine Referenzierung der Elemente der Oberfläche ermöglichen
+    // Objekte, die eine Referenzierung der Elemente der Oberfläche ermöglichen
     // Context der App
     private Context context;
-    // Werkzeug zum zusammenführen von ListView und eigens definieren Listenelement
+    // Werkzeug zum zusammenführen von ListView und eines eigens definierten Listenelements
     private LayoutInflater inflater;
     // Zwischenspeicher für die Listenelemente
     private ArrayList<ListItem> items;
@@ -288,7 +288,7 @@ public class ListArrayAdapter extends BaseAdapter {
     public View getView(final int position, View view, ViewGroup viewGroup) {
         // Erzeugen einer ListView Instanz
         final ViewHolder holder;
-        // Prüfung ob schon ein View angelegt wurde, also die graphischen Elemente schon referenziert sind
+        // Prüfung ob schon ein View angelegt wurde, also ob die graphischen Elemente schon referenziert sind
         if (view == null) {
             // Graphische Objekte initialisieren
             view = inflater.inflate(R.layout.list_item_layout, null);
@@ -313,7 +313,7 @@ holder.td_delete_button.setImageResource(R.drawable.ic_delete_red);
             // Definiton von Listenern, welche von der graphischen Oberfläche automatisch
             // aufgerufen werden.
 
-            // Aufruf des Callback Objekts, welcher eine Methode in der MainActivity auslöst.
+            // Aufruf des Callback Objekts, die eine Methode in der MainActivity auslöst.
             // Wird ausgeführt, wenn eine Checkbox angehakt wird.
             holder.td_checkbox.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -334,8 +334,8 @@ holder.td_delete_button.setImageResource(R.drawable.ic_delete_red);
     }
 
 
-    // Da wir auf dem BaseAdapter aufbauen müssen wir definieren, welche Werte in den Standardmethoden übergeben 
-    // werden, welche der BaseAdapter definiert. Hier gewähren wir Zugriff auf die Daten unserer Liste.
+    // Da wir auf dem BaseAdapter aufbauen, müssen wir definieren, welche Werte in den Standardmethoden übergeben 
+    // werden, die der BaseAdapter definiert. Hier gewähren wir Zugriff auf die Daten unserer Liste.
     @Override
     public int getCount() {
         if(items == null){
