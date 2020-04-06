@@ -409,7 +409,7 @@ public class ListItem {
 
 ```
 
-** ##### Layout Rescource File:**
+**##### Layout Rescource File:**
 
 
  ##### activity_main.xml:
