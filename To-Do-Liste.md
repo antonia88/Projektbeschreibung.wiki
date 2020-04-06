@@ -67,13 +67,13 @@ onItemCLick() aus AdapterView.OnItemClickListener: Dies ist eine spezielle Metho
 
  ##### ListArrayAdapter:
 
-Darüber hinaus haben wir herausgefunden, dass Android einen Adapter zur Verfügung stellt, mit dem man in einer Liste eigens definierte Strukturen anzeigen kann. Der Adapter ermöglicht damit eine Steuerung des "ListViews". (https://developer.android.com/reference/android/widget/BaseAdapter) Der Adapter wird in der Klasse "BaseAdapter" von Android definiert. Wir müssen daher diese Klasse nutzen und erweitern, um eine Liste von Einträgen mit CheckBoxen und Texten zu definieren.
+Darüber hinaus haben wir herausgefunden, dass Android einen Adapter zur Verfügung stellt, mit dem man in einer Liste eigens definierte Strukturen anzeigen kann. Der Adapter ermöglicht damit eine Steuerung des "ListViews" (https://developer.android.com/reference/android/widget/BaseAdapter). Der Adapter wird in der Klasse "BaseAdapter" von Android definiert. Wir müssen daher diese Klasse nutzen und erweitern, um eine Liste von Einträgen mit CheckBoxen und Texten zu definieren.
 
-Adapter: Um die Daten in einem ListView zu füllen, verwenden wir einfach Adapter. Listenelemente werden automatisch in eine Liste eingefügt, wobei ein Adapter verwendet wird, der den Inhalt aus einer Quelle wie einer Arrayliste, einem Array oder einer Datenbank bezieht.
+Adapter: Um die Daten in einem ListView zu füllen verwenden wir einfach Adapter. Listenelemente werden automatisch in eine Liste eingefügt, wobei ein Adapter verwendet wird, der den Inhalt aus einer Quelle wie einer Arrayliste, einem Array oder einer Datenbank bezieht.
 
-Adapter: Ein Adapter ist eine Brücke zwischen UI-Komponente und Datenquelle, die uns hilft, Daten in die UI-Komponente zu füllen. Er hält die Daten und sendet die Daten an den Adapter-View, dann kann der View die Daten aus dem Adapter-View übernehmen und die Daten auf verschiedenen Views wie z.B. als Listen-View, Grid-View, Spinner usw. anzeigen.
+Adapter: Ein Adapter ist eine Brücke zwischen UI-Komponente und Datenquelle, die uns hilft Daten in die UI-Komponente zu füllen. Er hält die Daten und sendet die Daten an den Adapter-View, dann kann der View die Daten aus dem Adapter-View übernehmen und die Daten auf verschiedenen Views wie z.B. als Listen-View, Grid-View, Spinner usw. anzeigen.
 
-In Android werden häufig Adapter verwendet:
+In Android werden häufig Adapter verwendet, z.B.:
 
 Array-Adapter
 Basis-Adapter
@@ -84,24 +84,24 @@ Wann immer man eine Liste von einzelnen Elementen hat, die durch ein Array gesic
 
  ##### ListItem:
 
-Das "ListItem.java" definiert in Java die zu dem Layout gehörige Datenstruktur einer Aufgabe aus der Liste. In ihr wird der Wert der Checkbox in einem boolschen-Wert (True, False) gespeichert und der Text in einem String hinterlegt.
+Das "ListItem.java" definiert in Java, die zu dem Layout gehörige Datenstruktur einer Aufgabe aus der Liste. In ihr wird der Wert der Checkbox in einem boolschen-Wert (True, False) gespeichert und der Text in einem String hinterlegt.
 
  ##### Layout Rescource File:
 
  ##### activity_main.xml:
 
-Das Layout steuert das Erscheinungsbild der App. Java gibt an, dass es das für uns erstellte Layout Android Studio namens activity_main. xml verwendet. Das Layout gibt an, wie die Anwendung aussieht. Wir wollen das Aussehen der App ändern, indem wir den angezeigten Text ändern
+Das Layout steuert das Erscheinungsbild der App. Java gibt an, dass es das für uns erstellte Layout Android Studio namens activity_main. xml verwendet. Das Layout gibt an, wie die Anwendung aussieht. Wir wollen das Aussehen der App ändern, indem wir den angezeigten Text ändern.
 
  ##### list_item_layout.xml: 
 
- Die "list_item_layout.xml" beschreibt den Aufbau eines Listenelements der TODO-Liste. In einem relationalem Layout wird beschrieben, dass ein Eintrag aus einer Checkbox und einem Textfeld besteht. Durch das relationale Layout ist es möglich zu definieren, dass eine Checkbox ganz links angezeigt wird und direkt daneben der Text der Aufgabe.
+Die "list_item_layout.xml" beschreibt den Aufbau eines Listenelements der TODO-Liste. In einem relationalem Layout wird beschrieben, dass ein Eintrag aus einer Checkbox und einem Textfeld besteht. Durch das relationale Layout ist es möglich zu definieren, dass eine Checkbox ganz links angezeigt wird und direkt daneben der Text der Aufgabe.
  
 
  ##### listview: 
 
-Die Liste der blätterbaren Elemente kann in Android mit ListView angezeigt werden. Es hilft dabei, die Daten in Form einer blätterbaren Liste anzuzeigen. Benutzer können dann jedes beliebige Listenelement durch Anklicken auswählen. ListView ist standardmäßig scrollbar, so dass wir keine Scroll-Ansicht oder etwas anderes mit ListView verwenden müssen.
+Die Liste, der blätterbaren Elemente, kann in Android mit ListView angezeigt werden. Es hilft dabei die Daten in Form einer blätterbaren Liste anzuzeigen. Benutzer können dann jedes beliebige Listenelement durch Anklicken auswählen. ListView ist standardmäßig scrollbar, so dass wir keine Scroll-Ansicht oder etwas anderes zu ListView hinzufügen müssen.
 
-ListView wird häufig in Android-Anwendungen verwendet. Ein sehr häufiges Beispiel für ListView ist z.B ein Telefon-Kontaktbuch, bei dem Sie eine Liste Ihrer Kontakte in einer ListView anzeigen lassen, und wenn Sie darauf klicken, werden Benutzerinformationen angezeigt.
+ListView wird häufig in Android-Anwendungen verwendet. Ein sehr häufiges Beispiel für ListView ist z.B ein Telefon-Kontaktbuch, bei dem eine Liste der Kontakte in einer ListView anzeigt wird und wenn man darauf klicken, werden Benutzerinformationen angezeigt.
 
 
 ## Der Code <a name="Code"></a>
@@ -130,7 +130,7 @@ import java.util.List;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-// Wir definieren eine Activity, welche auf AppCompatActivity basiert und Methoden von 
+// Wir definieren eine Activity, die auf AppCompatActivity basiert und Methoden von 
 // View.OnClickListener und AdapterView.OnItemClickListener definiert
 public class MainActivity extends AppCompatActivity implements View.OnClickListener {
 
