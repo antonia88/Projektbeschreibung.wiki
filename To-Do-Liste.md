@@ -565,4 +565,5 @@ Den Android Emulator haben wir genutzt, um unsere App auszuprobieren und um unse
 * https://developer.android.com/reference/android/widget/BaseAdapter
 * https://www.tippscom.de/wie-du-eine-to-do-listen-app-in-android-programmierst-teil-1/
 * https://samderlust.com/dev-blog/mobile-development/create-a-simple-todo-app-in-android
+* https://de.wikibooks.org/wiki/Java_Standard:_Klassen#private
 
