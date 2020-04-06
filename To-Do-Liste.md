@@ -523,9 +523,9 @@ In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis 
 ```
 
 ---
-## Andriod Emulator:
+## Android Emulator:
 
-Haben wir genutzt um unsere App auszuprobieren und um unseren Fortschritt zu überprüfen. 
+Den Android Emulator haben wir genutzt, um unsere App auszuprobieren und um unseren Fortschritt zu überprüfen. 
 
 ### Entwicklung <a name="Entwicklung"></a>
 
