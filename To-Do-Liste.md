@@ -48,7 +48,7 @@ Mülleimer/DeleteButton:
 ## Das Grundgerüst <a name="Grundgerüst"></a>
 
  ##### Java Class : 
-Die Java Class dient als eine Art Bauplan und definiert die grundlegenden Eigenschaften und Fähigkeiten eines Objektes. Außerdem ist es die oberste Organisationseinheit im Quelltext.
+Die Java Class dient als eine Art Bauplan und definiert die grundlegenden Eigenschaften und Fähigkeiten eines Objektes. Außerdem ist es die oberste Organisationseinheit im Quelltext. So haben wir zum Beispiel eine public class verwendet. Wenn eine Klasse public ist, kann auch von anderen Klassen erkannt werden und zugegriffen werden. Weitere Java Classes sind protected (Zugriff ist nicht aus Klassen des selben Package, wie "default" sondern auch Subklassen erlaubt), Default (Zugriffbarkeit obwohl keine Zugriffsmodifikation festgelegt wurde) und private (nur sichtbar für die Klasse in der sie erstellt wurde).
  ##### Main Activity :
 
 Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildschirm der App. In einer App mit mehreren verschiedenen Anzeigen und Seiten gibt es für jede Seite eine "Activity". Da unsere App, die TODO-Liste, nur eine Seite hat, gibt es auch nur eine Activity.
