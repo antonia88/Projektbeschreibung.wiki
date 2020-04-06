@@ -31,7 +31,7 @@
 
 
 ## Die App <a name="Vorwort"></a>
-
+Diese Elemente haben wir in unsere App eingebaut:
 Checkbox:
 
 ![image](https://user-images.githubusercontent.com/54152589/78472184-0a6c5580-7737-11ea-915d-b1b2320c726e.png)
@@ -48,7 +48,7 @@ Mülleimer/DeleteButton:
 ## Das Grundgerüst <a name="Grundgerüst"></a>
 
  ##### Java Class : 
-
+Die Java Class dient als eine Art Bauplan und definiert die grundlegenden Eigenschaften und Fähigkeiten eines Objektes. Außerdem ist es die oberste Organisationseinheit im Quelltext.
  ##### Main Activity :
 
 Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildschirm der App. In einer App mit mehreren verschiedenen Anzeigen und Seiten gibt es für jede Seite eine "Activity". Da unsere App, die TODO-Liste, nur eine Seite hat, gibt es auch nur eine Activity.
