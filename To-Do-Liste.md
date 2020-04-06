@@ -58,11 +58,11 @@ Die Klasse "MainActivitiy" erweitert die Klasse "AppCompatActivity". Dies ist ei
 
 onCreate(): Diese Methode ruft das Android Betriebssystem auf, wenn eine App gestartet werden (Wir müssen und daher nicht weiter darum kümmern, dass unsere Logik ausgeführt wird. Das übernimmt alles Android für uns). In der Methode definieren wir die Startzustände unserer App und initialisieren alle später benötigten Objekte. Hierzu gehört auch die Liste, die die Elemente unserer TODO-Aufgaben speichert.
 
-Unsere Klasse definiert darüber hinaus weitere vererbte Methoden, welche benötigt werden, um auf Nutzereingaben zu reagieren. Android definiert eine Schnittstelle hierfür. View.OnClickListener und AdapterView.OnItemClickListener definieren dabei Methoden, welche wir definieren:
+Unsere Klasse definiert darüber hinaus weitere vererbte Methoden, die benötigt werden, um auf Nutzereingaben zu reagieren. Android definiert eine Schnittstelle hierfür. View.OnClickListener und AdapterView.OnItemClickListener definieren dabei Methoden, welche wir definieren:
 
 onClick() aus View.OnClickListener: In dieser Methode definieren wir die Aktionen, welche ausgeführt werden, wenn der Nutzer der App Elemente wie Buttons auf dem Bildschirm antippt. In einer Abfrage suchen wir nach dem angeklickten Element und definieren für diese Aktionen.
 
-onItemCLick() aus AdapterView.OnItemClickListener: Dies ist eine spezielle Methode für unseren Listen-Adapter. Hier definieren wir die Aktionen, welche ausgeführt werden sollen, wenn auf ein Objekt unserer TODO-Liste geklickt wird.
+onItemCLick() aus AdapterView.OnItemClickListener: Dies ist eine spezielle Methode für unseren Listen-Adapter. Hier definieren wir die Aktionen, die ausgeführt werden sollen, wenn auf ein Objekt unserer TODO-Liste geklickt wird.
 
 
  ##### ListArrayAdapter:
