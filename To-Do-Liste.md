@@ -8,6 +8,8 @@
 <summary> Inhalt </summary> 
 
  * [Das Grundgerüst](#Grundgerüst)
+ * [Die App](#App)
+ * [Die Elemente](#Elemente)
  * [Der Code](#Code)
  * [Das Ergebnis](#Ergebnis)
  * [Die Quellen](#Quellen)
@@ -32,6 +34,10 @@
 
 
 ## Die App <a name="Vorwort"></a>
+
+Dieses Halbjahr haben wir eine To-Do-Liste mithilfe der Entwicklungsumgebung Android Studio gebaut. In einer sogenannten To Do Liste notiert man alle Aufgaben, die man erledigen möchte bzw. die Aufgaben die zu machen sind. Dazu gibt es eine Checkbox, um gemachte Aufgaben abzuhaken und gleichzeitig einen Mülleimer um diese gleich darauf zu löschen.
+
+## Die Elemente <a name="Elemente"></a>
 
 Diese Elemente haben wir in unsere App eingebaut:
 
