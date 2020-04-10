@@ -43,8 +43,8 @@ Leiste:
 
 Items:
 
+![image](https://user-images.githubusercontent.com/54152589/79008604-0b015380-7b5e-11ea-84aa-5f7469a9b4bd.png)
 ![image](https://user-images.githubusercontent.com/54152589/79008454-be1d7d00-7b5d-11ea-9b87-0e07369df994.png)
-
 
 
 Mülleimer/DeleteButton:
