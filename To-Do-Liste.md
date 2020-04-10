@@ -35,7 +35,7 @@
 
 ## Die App <a name="Vorwort"></a>
 
-Dieses Halbjahr haben wir eine To-Do-Liste mithilfe der Entwicklungsumgebung Android Studio gebaut. In einer sogenannten To Do Liste notiert man alle Aufgaben, die man erledigen möchte bzw. die Aufgaben die zu machen sind. Dazu gibt es eine Checkbox, um gemachte Aufgaben abzuhaken und gleichzeitig einen Mülleimer um diese gleich darauf zu löschen.
+Dieses Halbjahr haben wir eine To-Do-Liste mithilfe der Entwicklungsumgebung Android Studio gebaut. In einer sogenannten To Do Liste notiert man alle Aufgaben, die man erledigen möchte bzw. die Aufgaben die zu machen sind.Die App der To DO Liste beeinhaltet eine Eingabeliste, um die Aufgabe zu notieren und einen Knopf (Add Button) um diese hinzuzufügen. Dazu gibt es eine Checkbox, um gemachte Aufgaben abzuhaken und gleichzeitig einen Mülleimer um diese gleich darauf zu löschen.
 
 ## Die Elemente <a name="Elemente"></a>
 
