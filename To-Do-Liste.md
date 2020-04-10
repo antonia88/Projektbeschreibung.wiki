@@ -5,7 +5,6 @@
 <details>
 <summary> Inhalt </summary> 
 
- * [Vorwort](#Vorwort)
  * [Das Grundgerüst](#Grundgerüst)
  * [Der Code](#Code)
  * [Das Ergebnis](#Ergebnis)
@@ -31,6 +30,7 @@
 
 
 ## Die App <a name="Vorwort"></a>
+
 Diese Elemente haben wir in unsere App eingebaut:
 Checkbox:
 
@@ -40,6 +40,10 @@ Checkbox:
 Leiste:
 
 ![image](https://user-images.githubusercontent.com/54152589/78472162-f0cb0e00-7736-11ea-843a-084790ba67ed.png)
+
+Items:
+
+
 
 Mülleimer/DeleteButton:
 
