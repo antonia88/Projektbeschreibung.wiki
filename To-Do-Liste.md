@@ -2,6 +2,8 @@
   Charlotte Arens & Antonia Pieper
   12g
 
+![image](https://user-images.githubusercontent.com/54152589/79008835-8236e780-7b5e-11ea-80f0-0d023f2a1f11.png)
+
 <details>
 <summary> Inhalt </summary> 
 
@@ -12,7 +14,7 @@
 
 </details>  <hr>
 
-<details>
+
 <summary> Grundgerüst </summary> 
 
 * Java Class
@@ -32,6 +34,7 @@
 ## Die App <a name="Vorwort"></a>
 
 Diese Elemente haben wir in unsere App eingebaut:
+
 Checkbox:
 
 ![image](https://user-images.githubusercontent.com/54152589/78472184-0a6c5580-7737-11ea-915d-b1b2320c726e.png)
@@ -55,6 +58,7 @@ Mülleimer/DeleteButton:
 
  ##### Java Class : 
 Die Java Class dient als eine Art Bauplan und definiert die grundlegenden Eigenschaften und Fähigkeiten eines Objektes. Außerdem ist es die oberste Organisationseinheit im Quelltext. So haben wir zum Beispiel eine public class verwendet. Wenn eine Klasse public ist, kann diese auch von anderen Klassen erkannt werden und auf diese zugegriffen werden. Weitere Java Classes sind protected (Zugriff ist nicht aus Klassen des selben Package, wie "default" sondern auch Subklassen erlaubt), Default (Zugriffbarkeit obwohl keine Zugriffsmodifikation festgelegt wurde) und private (nur sichtbar für die Klasse in der sie erstellt wurde).
+
  ##### Main Activity :
 
 Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildschirm der App. In einer App mit mehreren verschiedenen Anzeigen und Seiten gibt es für jede Seite eine "Activity". Da unsere App, die TODO-Liste, nur eine Seite hat, gibt es auch nur eine Activity.
@@ -62,7 +66,7 @@ In der "Main Activity" beschreiben wir daher die Funktionen, die unsere App erf�
 
 Die Klasse "MainActivitiy" erweitert die Klasse "AppCompatActivity". Dies ist eine Standard-Klasse in Android, die das Grundgerüst einer App bereitstellt. In Java können wir durch Vererbung auf dieser Klasse aufbauen und mit @OverRide von Android definierte Funktionen mit eigener Logik versehen:
 
-onCreate(): Diese Methode ruft das Android Betriebssystem auf, wenn eine App gestartet werden (Wir müssen und daher nicht weiter darum kümmern, dass unsere Logik ausgeführt wird. Das übernimmt alles Android für uns). In der Methode definieren wir die Startzustände unserer App und initialisieren alle später benötigten Objekte. Hierzu gehört auch die Liste, die die Elemente unserer TODO-Aufgaben speichert.
+onCreate(): Diese Methode ruft das Android Betriebssystem auf, wenn eine App gestartet werden (Wir müssen uns daher nicht weiter darum kümmern, dass unsere Logik ausgeführt wird. Das übernimmt alles Android für uns). In der Methode definieren wir die Startzustände unserer App und initialisieren alle später benötigten Objekte. Hierzu gehört auch die Liste, die die Elemente unserer TODO-Aufgaben speichert.
 
 Unsere Klasse definiert darüber hinaus weitere vererbte Methoden, die benötigt werden, um auf Nutzereingaben zu reagieren. Android definiert eine Schnittstelle hierfür. View.OnClickListener und AdapterView.OnItemClickListener definieren dabei Methoden, welche wir definieren:
 
@@ -73,11 +77,9 @@ onItemCLick() aus AdapterView.OnItemClickListener: Dies ist eine spezielle Metho
 
  ##### ListArrayAdapter:
 
-Darüber hinaus haben wir herausgefunden, dass Android einen Adapter zur Verfügung stellt, mit dem man in einer Liste eigens definierte Strukturen anzeigen kann. Der Adapter ermöglicht damit eine Steuerung des "ListViews" (https://developer.android.com/reference/android/widget/BaseAdapter). Der Adapter wird in der Klasse "BaseAdapter" von Android definiert. Wir müssen daher diese Klasse nutzen und erweitern, um eine Liste von Einträgen mit CheckBoxen und Texten zu definieren.
+Darüber hinaus haben wir herausgefunden, dass Android einen Adapter zur Verfügung stellt, mit dem man in einer Liste eigens definierte Strukturen anzeigen kann. Der Adapter ermöglicht damit eine Steuerung des "ListViews" (https://developer.android.com/reference/android/widget/BaseAdapter). Der Adapter wird in der Klasse "BaseAdapter" von Android definiert. Wir haben daher diese Klasse genutzt und erweitert, um eine Liste von Einträgen mit CheckBoxen und Texten zu definieren.
 
-Adapter: Um die Daten in einem ListView zu füllen verwenden wir einfach Adapter. Listenelemente werden automatisch in eine Liste eingefügt, wobei ein Adapter verwendet wird, der den Inhalt aus einer Quelle wie einer Arrayliste, einem Array oder einer Datenbank bezieht.
-
-Adapter: Ein Adapter ist eine Brücke zwischen UI-Komponente und Datenquelle, die uns hilft Daten in die UI-Komponente zu füllen. Er hält die Daten und sendet die Daten an den Adapter-View, dann kann der View die Daten aus dem Adapter-View übernehmen und die Daten auf verschiedenen Views wie z.B. als Listen-View, Grid-View, Spinner usw. anzeigen.
+Adapter: Um die Daten in einem ListView zu füllen verwenden wir einfach einen Adapter. Listenelemente werden automatisch in eine Liste eingefügt, wobei ein Adapter verwendet wird, der den Inhalt aus einer Quelle wie einer Arrayliste, einem Array oder einer Datenbank bezieht.
 
 In Android werden häufig Adapter verwendet, z.B.:
 
@@ -94,9 +96,12 @@ Das "ListItem.java" definiert in Java, die zu dem Layout gehörige Datenstruktur
 
  ##### Layout Rescource File:
 
+Layout Rescource File ist eine XML-Datei in der man eine graphische Oberfläche beschreibt.
+
+
  ##### activity_main.xml:
 
-Das Layout steuert das Erscheinungsbild der App. Java gibt an, dass es das für uns erstellte Layout Android Studio namens activity_main. xml verwendet. Das Layout gibt an, wie die Anwendung aussieht. Wir wollen das Aussehen der App ändern, indem wir den angezeigten Text ändern.
+Das Layout steuert das Erscheinungsbild der App. Java gibt an, dass es das für uns erstellte Layout Android Studio namens activity_main. xml verwendet. Das Layout gibt an, wie die Anwendung aussieht. 
 
  ##### list_item_layout.xml: 
 
@@ -419,7 +424,8 @@ public class ListItem {
 
 
  ##### activity_main.xml:
-In der ActivityMain.xml beschreiben wir das Aussehen unserer MainActivity, also unserer Startseite der App. Diese besteht aus einer Eingabezeile für neue Einträge, einem Button zum Hinzufügen dieser und einem Anzeigebereich, in welchem die Einträge der TODO-Liste angezeigt wird. Es wird ein Lineares Layout gewählt, da hiermit die Elemente simpel hintereinander positioniert werden können.
+
+In der ActivityMain.xml beschreiben wir das Aussehen unserer Startseite der App. Diese besteht aus einer Eingabezeile für neue Einträge, einem Button zum Hinzufügen dieser und einem Anzeigebereich, in welchem die Einträge der TODO-Liste angezeigt wird. Es wird ein Lineares Layout gewählt, da hiermit die Elemente simpel hintereinander positioniert werden können.
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
