@@ -420,12 +420,6 @@ public class ListItem {
 
 ```
 
-**##### Layout Rescource File:**
-
-
- ##### activity_main.xml:
-
-In der ActivityMain.xml beschreiben wir das Aussehen unserer Startseite der App. Diese besteht aus einer Eingabezeile für neue Einträge, einem Button zum Hinzufügen dieser und einem Anzeigebereich, in welchem die Einträge der TODO-Liste angezeigt wird. Es wird ein Lineares Layout gewählt, da hiermit die Elemente simpel hintereinander positioniert werden können.
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
