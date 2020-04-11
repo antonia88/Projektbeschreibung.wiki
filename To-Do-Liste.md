@@ -102,7 +102,7 @@ Das "ListItem.java" definiert in Java, die zu dem Layout gehörige Datenstruktur
 
  ##### Layout Rescource File:
 
-Layout Rescource File ist eine XML-Datei in der man eine graphische Oberfläche beschreibt.
+Layout Rescource File ist eine XML-Datei, in der man eine graphische Oberfläche beschreibt.
 
 
  ##### activity_main.xml:
