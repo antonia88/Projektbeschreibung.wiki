@@ -7,9 +7,9 @@
 <details>
 <summary> Inhalt </summary> 
 
- * [Das Grundgerüst](#Grundgerüst)
  * [Die App](#App)
  * [Die Elemente](#Elemente)
+ * [Das Grundgerüst](#Grundgerüst)
  * [Der Code](#Code)
  * [Das Ergebnis](#Ergebnis)
  * [Die Quellen](#Quellen)
@@ -17,25 +17,10 @@
 </details>  <hr>
 
 
-<summary> Grundgerüst </summary> 
-
-* Java Class
-  - Main Activity
-  - ListArrayAdapter
-  - ListItem
-* Layout Rescource File
-  - activity_main.xml
-  - list_item_layout.xml 
-
- </details>  <hr>
-
-
-
-
 
 ## Die App <a name="Vorwort"></a>
 
-Dieses Halbjahr haben wir eine To-Do-Liste mithilfe der Entwicklungsumgebung Android Studio gebaut. In einer sogenannten To Do Liste notiert man alle Aufgaben, die man erledigen möchte bzw. die Aufgaben die zu machen sind.Die App der To DO Liste beeinhaltet eine Eingabeliste, um die Aufgabe zu notieren und einen Knopf (Add Button) um diese hinzuzufügen. Dazu gibt es eine Checkbox, um gemachte Aufgaben abzuhaken und gleichzeitig einen Mülleimer um diese gleich darauf zu löschen.
+Dieses Halbjahr haben wir eine To-Do-Liste mithilfe der Entwicklungsumgebung Android Studio gebaut. In unsere App, der To Do Liste notiert man alle Aufgaben, die man erledigen möchte bzw. die Aufgaben die zu machen sind. Die App "To Do Liste" beeinhaltet eine Eingabespalte, um die Aufgabe zu notieren und einen Knopf (Add Button) um diese hinzuzufügen. Dazu gibt es eine Checkbox, um gemachte Aufgaben abzuhaken und gleichzeitig einen Mülleimer, um die fertigen Aufgaben zu löschen.
 
 ## Die Elemente <a name="Elemente"></a>
 
@@ -60,9 +45,24 @@ Mülleimer/DeleteButton:
 
 ![image](https://user-images.githubusercontent.com/54152589/78472146-e14bc500-7736-11ea-9e3c-b65a554b4819.png)
 
+
+<details>
+<summary> Grundgerüst </summary> 
+
+* Java Class
+  - Main Activity
+  - ListArrayAdapter
+  - ListItem
+* Layout Rescource File
+  - activity_main.xml
+  - list_item_layout.xml 
+
+ </details>  <hr>
+
 ## Das Grundgerüst <a name="Grundgerüst"></a>
 
  ##### Java Class : 
+
 Die Java Class dient als eine Art Bauplan und definiert die grundlegenden Eigenschaften und Fähigkeiten eines Objektes. Außerdem ist es die oberste Organisationseinheit im Quelltext. So haben wir zum Beispiel eine public class verwendet. Wenn eine Klasse public ist, kann diese auch von anderen Klassen erkannt werden und auf diese zugegriffen werden. Weitere Java Classes sind protected (Zugriff ist nicht aus Klassen des selben Package, wie "default" sondern auch Subklassen erlaubt), Default (Zugriffbarkeit obwohl keine Zugriffsmodifikation festgelegt wurde) und private (nur sichtbar für die Klasse in der sie erstellt wurde).
 
  ##### Main Activity :
@@ -180,13 +180,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
   // hier definieren wir erneut eine Art Listener. Die Methode itemClicked führen wir nicht
         // hier aus, sondern in dem ListArrayAdapter. Indem wir unser callbackChecked-Objekt an diesen
         // übergeben, gewähren wir ihm indirekt Zugriff auf die Liste mit den TODOs
-            // Wenn wir von dem Adapter eine position eines angehakten Items erhalten, setzen wir
+            // Wenn wir von dem Adapter eine Position eines angehakten Items erhalten, setzen wir
             // auch in unserer Liste an der Position den geänderten Wert, bzw. schalten den Wert um
           
-// Hier definieren wir Objekte, die wir an den ListArrayAdapter übergeben, um Benachrichtigungen
-        // von der GUI zu ermöglichen.
-        // Der Listarray Adapter kann auf den übergebenen Objekten Methoden ausführen,
-        // welche wir hier definieren.
 
         // Objektdefinition für das checken der Boxen unserer Liste
         callbackChecked = new ItemCallback() {
@@ -207,6 +203,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             }
         };
 
+// Hier definieren wir Objekte, die wir an den ListArrayAdapter übergeben, um Benachrichtigungen
+        // von der GUI zu ermöglichen.
+        // Der Listarray Adapter kann auf den übergebenen Objekten Methoden ausführen,
+        // welche wir hier definieren.
 
         //items = FileHelper.readData ( this);
 
@@ -486,7 +486,7 @@ public class ListItem {
 
 ```
  ##### list_item_layout.xml:
-In einem Relativen Layout können wie einfach bestimmen, in welchem Verhältnis die Elemente eines ListItems zueinander stehen. Die Checkbox soll ganz links sein und daneben der Text.
+In einem Relativen Layout können wir einfach bestimmen, in welchem Verhältnis die Elemente eines ListItems zueinander stehen. Die Checkbox soll ganz links sein und daneben der Text.
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
