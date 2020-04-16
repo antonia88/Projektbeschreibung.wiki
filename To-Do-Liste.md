@@ -63,22 +63,22 @@ Mülleimer/DeleteButton:
 
  ##### Java Class : 
 
-Die Java Class dient als eine Art Bauplan und definiert die grundlegenden Eigenschaften und Fähigkeiten eines Objektes. Außerdem ist es die oberste Organisationseinheit im Quelltext. So haben wir zum Beispiel eine public class verwendet. Wenn eine Klasse public ist, kann diese auch von anderen Klassen erkannt werden und auf diese zugegriffen werden. Weitere Java Classes sind protected (Zugriff ist nicht aus Klassen des selben Package, wie "default" sondern auch Subklassen erlaubt), Default (Zugriffbarkeit obwohl keine Zugriffsmodifikation festgelegt wurde) und private (nur sichtbar für die Klasse in der sie erstellt wurde).
+Die Java Class dient als eine Art Bauplan und definiert die grundlegenden Eigenschaften und Fähigkeiten eines Objektes. Außerdem ist es die oberste Organisationseinheit im Quelltext. So haben wir zum Beispiel eine public class verwendet. Wenn eine Klasse public ist, kann diese auch von anderen Klassen erkannt werden und auf diese zugegriffen werden. Weitere Java Classes sind protected (Zugriff ist nicht nur aus Klassen des selben Package, wie "default" sondern auch aus Subklassen erlaubt), Default (Zugriffsmöglichkeit obwohl keine Zugriffsmodifikation festgelegt wurde) und private (nur sichtbar für die Klasse in der sie erstellt wurde).
 
  ##### Main Activity :
 
-Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildschirm der App. In einer App mit mehreren verschiedenen Anzeigen und Seiten gibt es für jede Seite eine "Activity". Da unsere App, die TODO-Liste, nur eine Seite hat, gibt es auch nur eine Activity.
+Die "Main Activitiy" beschreibt die Daten und Funktionen hinter dem Startbildschirm der App. In einer App mit mehreren verschiedenen Anzeigen und Seiten gibt es für jede Seite eine "Activity". Da unsere App, die ToDo-Liste, nur eine Seite hat, gibt es auch nur eine Activity.
 In der "Main Activity" beschreiben wir daher die Funktionen, die unsere App erfüllen muss. Hier definieren wir, welche Objekte angezeigt werden, wenn die App geöffnet wird und beschreiben die Aktionen, welche ausgeführt werden, wenn die Buttons auf der Oberfläche gedrückt werden.
 
 Die Klasse "MainActivitiy" erweitert die Klasse "AppCompatActivity". Dies ist eine Standard-Klasse in Android, die das Grundgerüst einer App bereitstellt. In Java können wir durch Vererbung auf dieser Klasse aufbauen und mit @OverRide von Android definierte Funktionen mit eigener Logik versehen:
 
-onCreate(): Diese Methode ruft das Android Betriebssystem auf, wenn eine App gestartet werden (Wir müssen uns daher nicht weiter darum kümmern, dass unsere Logik ausgeführt wird. Das übernimmt alles Android für uns). In der Methode definieren wir die Startzustände unserer App und initialisieren alle später benötigten Objekte. Hierzu gehört auch die Liste, die die Elemente unserer TODO-Aufgaben speichert.
+onCreate(): Diese Methode ruft das Android Betriebssystem auf, wenn eine App gestartet wird (Wir müssen uns daher nicht weiter darum kümmern, dass unsere Logik ausgeführt wird. Das übernimmt alles Android für uns). In der Methode definieren wir die Startzustände unserer App und initialisieren alle später benötigten Objekte. Hierzu gehört auch die Liste, die die Elemente unserer ToDo-Aufgaben speichert.
 
 Unsere Klasse definiert darüber hinaus weitere vererbte Methoden, die benötigt werden, um auf Nutzereingaben zu reagieren. Android definiert eine Schnittstelle hierfür. View.OnClickListener und AdapterView.OnItemClickListener definieren dabei Methoden, welche wir definieren:
 
 onClick() aus View.OnClickListener: In dieser Methode definieren wir die Aktionen, welche ausgeführt werden, wenn der Nutzer der App Elemente wie Buttons auf dem Bildschirm antippt. In einer Abfrage suchen wir nach dem angeklickten Element und definieren für diese Aktionen.
 
-onItemCLick() aus AdapterView.OnItemClickListener: Dies ist eine spezielle Methode für unseren Listen-Adapter. Hier definieren wir die Aktionen, die ausgeführt werden sollen, wenn auf ein Objekt unserer TODO-Liste geklickt wird.
+onItemCLick() aus AdapterView.OnItemClickListener: Dies ist eine spezielle Methode für unseren Listener-Adapter. Hier definieren wir die Aktionen, die ausgeführt werden sollen, wenn auf ein Objekt unserer ToDo-Liste geklickt wird.
 
 
  ##### ListArrayAdapter:
@@ -107,11 +107,11 @@ Layout Rescource File ist eine XML-Datei, in der man eine graphische Oberfläche
 
  ##### activity_main.xml:
 
-Das Layout steuert das Erscheinungsbild der App. Java gibt an, dass es das für uns erstellte Layout Android Studio namens activity_main. xml verwendet. Das Layout gibt an, wie die Anwendung aussieht. 
+Das Layout steuert das Erscheinungsbild der App. Java gibt an, dass es das für uns erstellte Layout Android Studio namens activity_main.xml verwendet. Das Layout gibt an, wie die Anwendung aussieht. 
 
  ##### list_item_layout.xml: 
 
-Die "list_item_layout.xml" beschreibt den Aufbau eines Listenelements der TODO-Liste. In einem relationalem Layout wird beschrieben, dass ein Eintrag aus einer Checkbox und einem Textfeld besteht. Durch das relationale Layout ist es möglich zu definieren, dass eine Checkbox ganz links angezeigt wird und direkt daneben der Text der Aufgabe.
+Die "list_item_layout.xml" beschreibt den Aufbau eines Listenelements der ToDo-Liste. In einem relationalem Layout wird beschrieben, dass ein Eintrag aus einer Checkbox und einem Textfeld besteht. Durch das relationale Layout ist es möglich zu definieren, dass eine Checkbox ganz links angezeigt wird und direkt daneben der Text der Aufgabe.
  
 
  ##### listview: 
